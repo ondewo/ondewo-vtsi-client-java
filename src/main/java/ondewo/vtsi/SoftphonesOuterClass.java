@@ -28,10 +28,7 @@ public final class SoftphonesOuterClass extends com.google.protobuf.GeneratedFil
   }
   /**
    * <pre>
-   * How a softphone account secures its SIP signalling to the project&amp;apos;s Asterisk. Both modes use TLS
-   * for signalling, SRTP for media and SIP digest authentication with the account&amp;apos;s own credentials;
-   * they differ in which TLS port the softphone connects to and whether it must present a client
-   * certificate.
+   * How a softphone account secures its SIP signalling to the project&amp;apos;s Asterisk. Both modes use TLS for signalling, SRTP for media and SIP digest authentication with the account&amp;apos;s own credentials; they differ in which TLS port the softphone connects to and whether it must present a client certificate.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.SoftphoneTransportSecurity}
@@ -394,8 +391,7 @@ public final class SoftphonesOuterClass extends com.google.protobuf.GeneratedFil
 
   /**
    * <pre>
-   * Reachability of one registered contact of a softphone account, as the project&amp;apos;s Asterisk
-   * qualifies it (SIP &lt;code&gt;OPTIONS&lt;/code&gt;).
+   * Reachability of one registered contact of a softphone account, as the project&amp;apos;s Asterisk qualifies it (SIP &lt;code&gt;OPTIONS&lt;/code&gt;).
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.SoftphoneContactStatus}
@@ -1329,8 +1325,7 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * A SIP account on a VTSI project&amp;apos;s Asterisk for a human using a softphone. Never carries a
-   * secret.
+   * A SIP account on a VTSI project&amp;apos;s Asterisk for a human using a softphone. Never carries a secret.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneAccount}
@@ -2851,8 +2846,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * A SIP account on a VTSI project&amp;apos;s Asterisk for a human using a softphone. Never carries a
-     * secret.
+     * A SIP account on a VTSI project&amp;apos;s Asterisk for a human using a softphone. Never carries a secret.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneAccount}
@@ -6297,9 +6291,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * A client certificate issued to a softphone account by the project&amp;apos;s SOFTPHONE certificate
-   * authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that
-   * was returned once when the certificate was issued. Every field is output only.
+   * A client certificate issued to a softphone account by the project&amp;apos;s SOFTPHONE certificate authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that was returned once when the certificate was issued. Every field is output only.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneCertificate}
@@ -7451,9 +7443,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * A client certificate issued to a softphone account by the project&amp;apos;s SOFTPHONE certificate
-     * authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that
-     * was returned once when the certificate was issued. Every field is output only.
+     * A client certificate issued to a softphone account by the project&amp;apos;s SOFTPHONE certificate authority. Carries public material only: the private key exists solely inside the PKCS#12 bundle that was returned once when the certificate was issued. Every field is output only.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneCertificate}
@@ -9900,10 +9890,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * ONE-TIME secrets of a softphone account, returned only by &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of
-   * &lt;code&gt;pkcs12_password&lt;/code&gt; and cannot return them again: store them now, or rotate later. Never log
-   * this message.
+   * ONE-TIME secrets of a softphone account, returned only by &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of &lt;code&gt;pkcs12_password&lt;/code&gt; and cannot return them again: store them now, or rotate later. Never log this message.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneCredentials}
@@ -10307,10 +10294,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * ONE-TIME secrets of a softphone account, returned only by &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-     * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of
-     * &lt;code&gt;pkcs12_password&lt;/code&gt; and cannot return them again: store them now, or rotate later. Never log
-     * this message.
+     * ONE-TIME secrets of a softphone account, returned only by &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of &lt;code&gt;pkcs12_password&lt;/code&gt; and cannot return them again: store them now, or rotate later. Never log this message.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneCredentials}
@@ -11440,8 +11424,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Everything needed to configure a softphone for one account, except the secrets. Every field is output
-   * only.
+   * Everything needed to configure a softphone for one account, except the secrets. Every field is output only.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneProvisioning}
@@ -12783,8 +12766,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Everything needed to configure a softphone for one account, except the secrets. Every field is output
-     * only.
+     * Everything needed to configure a softphone for one account, except the secrets. Every field is output only.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneProvisioning}
@@ -15518,9 +15500,7 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated
-   * field or map means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within
-   * one repeated field are combined with OR; the entries of &lt;code&gt;labels&lt;/code&gt; are combined with AND.
+   * Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated field or map means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR; the entries of &lt;code&gt;labels&lt;/code&gt; are combined with AND.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneAccountFilter}
@@ -16287,9 +16267,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated
-     * field or map means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within
-     * one repeated field are combined with OR; the entries of &lt;code&gt;labels&lt;/code&gt; are combined with AND.
+     * Narrows a softphone account listing. Every field is optional; an unset field or an empty repeated field or map means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR; the entries of &lt;code&gt;labels&lt;/code&gt; are combined with AND.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneAccountFilter}
@@ -17770,8 +17748,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Narrows a softphone certificate listing. Combined like
-   * &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountFilter"&gt;SoftphoneAccountFilter&lt;/a&gt;.
+   * Narrows a softphone certificate listing. Combined like &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountFilter"&gt;SoftphoneAccountFilter&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneCertificateFilter}
@@ -18189,8 +18166,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Narrows a softphone certificate listing. Combined like
-     * &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountFilter"&gt;SoftphoneAccountFilter&lt;/a&gt;.
+     * Narrows a softphone certificate listing. Combined like &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountFilter"&gt;SoftphoneAccountFilter&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneCertificateFilter}
@@ -20026,8 +20002,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CreateSoftphoneAccountRequest}
@@ -20433,8 +20408,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CreateSoftphoneAccountRequest}
@@ -21174,8 +21148,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CreateSoftphoneAccountResponse}
@@ -21486,8 +21459,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.CreateSoftphoneAccount"&gt;Softphones.CreateSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CreateSoftphoneAccountResponse}
@@ -22108,8 +22080,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount"&gt;Softphones.GetSoftphoneAccount&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount"&gt;Softphones.GetSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetSoftphoneAccountRequest}
@@ -22426,8 +22397,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount"&gt;Softphones.GetSoftphoneAccount&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneAccount"&gt;Softphones.GetSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetSoftphoneAccountRequest}
@@ -23030,8 +23000,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount"&gt;Softphones.UpdateSoftphoneAccount&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount"&gt;Softphones.UpdateSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateSoftphoneAccountRequest}
@@ -23387,8 +23356,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount"&gt;Softphones.UpdateSoftphoneAccount&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.UpdateSoftphoneAccount"&gt;Softphones.UpdateSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateSoftphoneAccountRequest}
@@ -24111,8 +24079,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteSoftphoneAccountRequest}
@@ -24368,8 +24335,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteSoftphoneAccountRequest}
@@ -24693,8 +24659,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteSoftphoneAccountResponse}
@@ -24974,8 +24939,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.DeleteSoftphoneAccount"&gt;Softphones.DeleteSoftphoneAccount&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteSoftphoneAccountResponse}
@@ -25469,8 +25433,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListSoftphoneAccountsRequest}
@@ -25997,8 +25960,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListSoftphoneAccountsRequest}
@@ -27092,8 +27054,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListSoftphoneAccountsResponse}
@@ -27427,8 +27388,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneAccounts"&gt;Softphones.ListSoftphoneAccounts&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListSoftphoneAccountsResponse}
@@ -28131,10 +28091,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
-   * At least one of &lt;code&gt;rotate_sip_password&lt;/code&gt; and &lt;code&gt;rotate_certificate&lt;/code&gt; must be
-   * &lt;code&gt;true&lt;/code&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;. At least one of &lt;code&gt;rotate_sip_password&lt;/code&gt; and &lt;code&gt;rotate_certificate&lt;/code&gt; must be &lt;code&gt;true&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RotateSoftphoneCredentialsRequest}
@@ -28445,10 +28402,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
-     * At least one of &lt;code&gt;rotate_sip_password&lt;/code&gt; and &lt;code&gt;rotate_certificate&lt;/code&gt; must be
-     * &lt;code&gt;true&lt;/code&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;. At least one of &lt;code&gt;rotate_sip_password&lt;/code&gt; and &lt;code&gt;rotate_certificate&lt;/code&gt; must be &lt;code&gt;true&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RotateSoftphoneCredentialsRequest}
@@ -28914,8 +28868,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RotateSoftphoneCredentialsResponse}
@@ -29223,8 +29176,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.RotateSoftphoneCredentials"&gt;Softphones.RotateSoftphoneCredentials&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RotateSoftphoneCredentialsResponse}
@@ -29950,8 +29902,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListSoftphoneCertificatesRequest}
@@ -30572,8 +30523,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListSoftphoneCertificatesRequest}
@@ -31674,8 +31624,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListSoftphoneCertificatesResponse}
@@ -32009,8 +31958,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Softphones.ListSoftphoneCertificates"&gt;Softphones.ListSoftphoneCertificates&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListSoftphoneCertificatesResponse}
@@ -32722,8 +32670,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate"&gt;Softphones.GetSoftphoneCertificate&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate"&gt;Softphones.GetSoftphoneCertificate&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetSoftphoneCertificateRequest}
@@ -33037,8 +32984,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate"&gt;Softphones.GetSoftphoneCertificate&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneCertificate"&gt;Softphones.GetSoftphoneCertificate&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetSoftphoneCertificateRequest}
@@ -33571,8 +33517,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate"&gt;Softphones.RevokeSoftphoneCertificate&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate"&gt;Softphones.RevokeSoftphoneCertificate&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RevokeSoftphoneCertificateRequest}
@@ -33888,8 +33833,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate"&gt;Softphones.RevokeSoftphoneCertificate&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.RevokeSoftphoneCertificate"&gt;Softphones.RevokeSoftphoneCertificate&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RevokeSoftphoneCertificateRequest}
@@ -34316,8 +34260,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning"&gt;Softphones.GetSoftphoneProvisioning&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning"&gt;Softphones.GetSoftphoneProvisioning&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetSoftphoneProvisioningRequest}
@@ -34573,8 +34516,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning"&gt;Softphones.GetSoftphoneProvisioning&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneProvisioning"&gt;Softphones.GetSoftphoneProvisioning&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetSoftphoneProvisioningRequest}
@@ -34926,8 +34868,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration"&gt;Softphones.GetSoftphoneRegistration&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration"&gt;Softphones.GetSoftphoneRegistration&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetSoftphoneRegistrationRequest}
@@ -35247,8 +35188,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration"&gt;Softphones.GetSoftphoneRegistration&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Softphones.GetSoftphoneRegistration"&gt;Softphones.GetSoftphoneRegistration&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetSoftphoneRegistrationRequest}
@@ -35853,8 +35793,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The live registrations of one softphone account on its project&amp;apos;s Asterisk. Every field is output
-   * only. Never carries a secret.
+   * The live registrations of one softphone account on its project&amp;apos;s Asterisk. Every field is output only. Never carries a secret.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SoftphoneRegistration}
@@ -36250,8 +36189,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The live registrations of one softphone account on its project&amp;apos;s Asterisk. Every field is output
-     * only. Never carries a secret.
+     * The live registrations of one softphone account on its project&amp;apos;s Asterisk. Every field is output only. Never carries a secret.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SoftphoneRegistration}

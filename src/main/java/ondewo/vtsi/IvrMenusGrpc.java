@@ -4,40 +4,14 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
- * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
- * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
- * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
- * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
- * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
- * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
- * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
- * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
- * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
- * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
- * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
- * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
- * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
- * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
- * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
- * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
- * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
- * Labels therefore must never carry a secret.&lt;/p&gt;
- * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
- * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
- * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
- * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
- * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
- * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
- * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
- * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
- * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
- * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
- * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
- * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
- * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
- * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
- * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+ * ONDEWO VTSI API
+ * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+ * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+ * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+ * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+ * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+ * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+ * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -481,40 +455,14 @@ public final class IvrMenusGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public interface AsyncService {
@@ -678,40 +626,14 @@ public final class IvrMenusGrpc {
   /**
    * Base class for the server implementation of the service IvrMenus.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static abstract class IvrMenusImplBase
@@ -725,40 +647,14 @@ public final class IvrMenusGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service IvrMenus.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class IvrMenusStub
@@ -945,40 +841,14 @@ public final class IvrMenusGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service IvrMenus.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class IvrMenusBlockingV2Stub
@@ -1153,40 +1023,14 @@ public final class IvrMenusGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service IvrMenus.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class IvrMenusBlockingStub
@@ -1361,40 +1205,14 @@ public final class IvrMenusGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service IvrMenus.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s
-   * inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for
-   * billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt),
-   * SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number),
-   * GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated
-   * dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is
-   * validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until
-   * &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s
-   * &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller
-   * inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted
-   * test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.&lt;/p&gt;
-   * &lt;p&gt;A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s
-   * display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g.
-   * &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s
-   * SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;,
-   * and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;.
-   * Labels therefore must never carry a secret.&lt;/p&gt;
-   * &lt;p&gt;Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service
-   * answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;
-   * switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project
-   * can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).&lt;/p&gt;
-   * &lt;p&gt;Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576),
-   * &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node
-   * entries per call across menus (50; the call is then hung up).&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a
-   * project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.&lt;/p&gt;
-   * &lt;p&gt;Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher
-   * for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List,
-   * Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt;
-   * event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the IVR MENUS of a VTSI project: keypad (DTMF) menus that a caller dialling one of the project&amp;apos;s inbound phone numbers goes through BEFORE a bot or a person takes the call (&amp;quot;press 1 for sales, 2 for billing&amp;quot;). A menu is a graph of nodes (&lt;code&gt;IvrNode&lt;/code&gt;): MENU (a prompt and one key), PLAY (a prompt), SCHEDULE (opening hours), ROUTE (to a listener, the listener queue, a softphone account or a phone number), GOTO_MENU (into another menu of the project) and HANGUP. The project&amp;apos;s Asterisk executes a menu as generated dialplan: a menu keeps running while VTSI is down, and no user text ever reaches the dialplan.
+   * Lifecycle: &lt;code&gt;CreateIvrMenu&lt;/code&gt; / &lt;code&gt;UpdateIvrMenu&lt;/code&gt; save a DRAFT revision (every save is validated; &lt;code&gt;ValidateIvrMenu&lt;/code&gt; returns every issue at once). Nothing routes until &lt;code&gt;PublishIvrMenu&lt;/code&gt; renders a revision into the project&amp;apos;s Asterisk and switches the menu&amp;apos;s &lt;code&gt;inbound_phone_numbers&lt;/code&gt; to it; a failed publish leaves the previous published revision live. A caller inside a menu during a publish finishes on the revision they entered. &lt;code&gt;TestIvrMenu&lt;/code&gt; runs a scripted test call through the published revision inside the Asterisk, and &lt;code&gt;GetIvrMenuTest&lt;/code&gt; reports it.
+   * A bot reached through a menu learns the path: the headers &lt;code&gt;X-ondewo-ivr-menu&lt;/code&gt; (the menu&amp;apos;s display name, sanitized), &lt;code&gt;X-ondewo-ivr-path&lt;/code&gt; (the option labels taken, e.g. &lt;code&gt;main:1&amp;gt;billing:2&lt;/code&gt;) and &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt; become parameters of the bot&amp;apos;s SIP context, and the call records them in &lt;code&gt;Call.ivr_menu_display_name&lt;/code&gt; / &lt;code&gt;Call.ivr_path&lt;/code&gt;, and the menu&amp;apos;s resource name in &lt;code&gt;Call.ivr_menu_name&lt;/code&gt;. Labels therefore must never carry a secret.
+   * Deployment switch: with &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE=false&lt;/code&gt; (the default) every RPC of this service answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; with &lt;code&gt;reason=ivr-disabled&lt;/code&gt;. &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt; switches the routes of one project off, and &lt;code&gt;VtsiProject.feature_availability.ivr&lt;/code&gt; says whether a project can use IVR menus at all (a project whose Asterisk is not run by this server cannot: Publish is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=asterisk-not-local&lt;/code&gt;).
+   * Limits: &lt;code&gt;ONDEWO_VTSI_IVR_MAX_NODES&lt;/code&gt; nodes per menu (100), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_MENUS_PER_PROJECT&lt;/code&gt; menus (50), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPT_BYTES&lt;/code&gt; per uploaded prompt (1048576), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_PROMPTS_TOTAL_BYTES&lt;/code&gt; per menu (52428800), &lt;code&gt;ONDEWO_VTSI_IVR_MAX_HOPS&lt;/code&gt; node entries per call across menus (50; the call is then hung up).
+   * Every RPC about ONE menu accepts its resource name; Get and Delete also accept its display name, unique within a project and resolved within &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is then REQUIRED.
+   * Authorization (Keycloak auth mode &lt;code&gt;ENFORCE&lt;/code&gt;, as Campaigns): &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher for Create, Update, Delete, Publish, Clone and Test; &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher for Get, List, Validate, ListRevisions, GetDialplan and GetIvrMenuTest. Every change emits its &lt;code&gt;VTSI_EVENT_IVR_MENU_*&lt;/code&gt; event; a request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class IvrMenusFutureStub

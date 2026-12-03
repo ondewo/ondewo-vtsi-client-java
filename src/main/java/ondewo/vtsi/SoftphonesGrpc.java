@@ -4,37 +4,13 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
- * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
- * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
- * by the project.&lt;/p&gt;
- * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
- * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
- * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
- * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
- * bundle carrying the client private key appear only in the responses of
- * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
- * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
- * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
- * recovered by rotating it.&lt;/p&gt;
- * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
- * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
- * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
- * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
- * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
- * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
- * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
- * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
- * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
- * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
- * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
- * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
- * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
- * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
- * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
- * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+ * ONDEWO VTSI API
+ * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+ * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+ * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+ * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+ * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+ * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -447,37 +423,13 @@ public final class SoftphonesGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public interface AsyncService {
@@ -706,37 +658,13 @@ public final class SoftphonesGrpc {
   /**
    * Base class for the server implementation of the service Softphones.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public static abstract class SoftphonesImplBase
@@ -750,37 +678,13 @@ public final class SoftphonesGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Softphones.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public static final class SoftphonesStub
@@ -1031,37 +935,13 @@ public final class SoftphonesGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Softphones.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public static final class SoftphonesBlockingV2Stub
@@ -1301,37 +1181,13 @@ public final class SoftphonesGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Softphones.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public static final class SoftphonesBlockingStub
@@ -1571,37 +1427,13 @@ public final class SoftphonesGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Softphones.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that
-   * a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached
-   * by the project.&lt;/p&gt;
-   * &lt;p&gt;A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip
-   * containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for
-   * &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the
-   * project&amp;apos;s SOFTPHONE certificate authority.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12
-   * bundle carrying the client private key appear only in the responses of
-   * &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of
-   * the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk
-   * needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is
-   * recovered by rotating it.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields:
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value;
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate;
-   * &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the
-   * operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account
-   * won, in which case nothing was stored and the request can be retried.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When
-   * &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or
-   * &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could
-   * not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by
-   * the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and
-   * &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller
-   * without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the SOFTPHONE ACCOUNTS of a VTSI project: SIP accounts on the project&amp;apos;s Asterisk that a human uses from a softphone such as Zoiper, to call into the project&amp;apos;s listeners or to be reached by the project.
+   * A softphone account is NEVER one of the &lt;code&gt;ondewo000N&lt;/code&gt; accounts the per-call ondewo-sip containers register with: it has its own SIP credentials, its own endpoint on the Asterisk and, for &lt;code&gt;SOFTPHONE_TRANSPORT_SECURITY_CLIENT_CERTIFICATE&lt;/code&gt;, its own client certificate issued by the project&amp;apos;s SOFTPHONE certificate authority.
+   * &lt;b&gt;Secrets are handed out exactly once.&lt;/b&gt; The SIP password and the password-protected PKCS#12 bundle carrying the client private key appear only in the responses of &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt;. VTSI keeps no copy of the private key or of the PKCS#12 password, and stores the SIP password only in the form the Asterisk needs to verify a SIP digest. No other RPC returns a secret; a lost private key or password is recovered by rotating it.
+   * Errors are reported as gRPC status codes, not as &lt;code&gt;error_message&lt;/code&gt; fields: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, account or certificate; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;sip_username&lt;/code&gt; already taken in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project or the account is in a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change to the same account won, in which case nothing was stored and the request can be retried.
+   * &lt;b&gt;A change that reduces access is enforced before it is acknowledged.&lt;/b&gt; When &lt;code&gt;UpdateSoftphoneAccount&lt;/code&gt;, &lt;code&gt;DeleteSoftphoneAccount&lt;/code&gt; or &lt;code&gt;RevokeSoftphoneCertificate&lt;/code&gt; is stored but the running Asterisk of a deployed project could not be updated, the RPC fails with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;; the stored change is applied by the next successful change or deployment. &lt;code&gt;CreateSoftphoneAccount&lt;/code&gt; and &lt;code&gt;RotateSoftphoneCredentials&lt;/code&gt; return their one-time secrets even then.
+   * Authorization (only when the server enforces it, see the &lt;code&gt;Projects&lt;/code&gt; service): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt;; every RPC of this service requires &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher on the account&amp;apos;s project, otherwise &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;, also for an unknown project.
    * </pre>
    */
   public static final class SoftphonesFutureStub

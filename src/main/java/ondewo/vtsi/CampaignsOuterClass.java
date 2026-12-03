@@ -521,10 +521,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   /**
    * <pre>
    * Whether adding calls to a campaign also starts it.
-   * &lt;p&gt;Note: unlike most enums of this API, the zero value &lt;code&gt;CAMPAIGN_START_MODE_UNSPECIFIED&lt;/code&gt; is not
-   * "no value" but a behaviour of its own (the default described below), which differs from both named
-   * values for an existing &lt;code&gt;CREATED&lt;/code&gt; campaign. It keeps its released name for wire and source
-   * compatibility; send it (or leave the field unset) to get that default.&lt;/p&gt;
+   *
+   * Note: unlike most enums of this API, the zero value &lt;code&gt;CAMPAIGN_START_MODE_UNSPECIFIED&lt;/code&gt; is not "no value" but a behaviour of its own (the default described below), which differs from both named values for an existing &lt;code&gt;CREATED&lt;/code&gt; campaign. It keeps its released name for wire and source compatibility; send it (or leave the field unset) to get that default.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CampaignStartMode}
@@ -1032,9 +1030,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
 
   /**
    * <pre>
-   * Day of the week of a &lt;code&gt;CallingWindowSlot&lt;/code&gt;, in the window&amp;apos;s time zone. Defined here rather
-   * than reusing &lt;code&gt;google.type.DayOfWeek&lt;/code&gt; so that this file needs no further import in any
-   * generated client; the numbering is the same (ISO 8601, Monday = 1).
+   * Day of the week of a &lt;code&gt;CallingWindowSlot&lt;/code&gt;, in the window&amp;apos;s time zone. Defined here rather than reusing &lt;code&gt;google.type.DayOfWeek&lt;/code&gt; so that this file needs no further import in any generated client; the numbering is the same (ISO 8601, Monday = 1).
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallingWindowDayOfWeek}
@@ -1273,8 +1269,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
 
   /**
    * <pre>
-   * Order of a &lt;code&gt;ListCampaigns&lt;/code&gt; listing. Every order breaks ties by the campaign&amp;apos;s resource
-   * &lt;code&gt;name&lt;/code&gt;, ascending, so paging is stable.
+   * Order of a &lt;code&gt;ListCampaigns&lt;/code&gt; listing. Every order breaks ties by the campaign&amp;apos;s resource &lt;code&gt;name&lt;/code&gt;, ascending, so paging is stable.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CampaignOrderBy}
@@ -1453,13 +1448,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
 
   /**
    * <pre>
-   * Why the SERVER ended a stream. Carried, next to the free-text &lt;code&gt;end_reason&lt;/code&gt;, on the last
-   * message of &lt;code&gt;Campaigns.StreamCampaignStatus&lt;/code&gt;
-   * (&lt;code&gt;StreamCampaignStatusResponse.end_reason_type&lt;/code&gt;) and of &lt;code&gt;Events.SubscribeVtsiEvents&lt;/code&gt;
-   * (&lt;code&gt;SubscribeVtsiEventsResponse.end_reason_type&lt;/code&gt;). A stream ended by the client, by a gRPC status
-   * or by a broken connection carries no last message at all. Defined in this file because
-   * &lt;code&gt;events.proto&lt;/code&gt; imports it and not the other way round. New values may be added: treat an
-   * unknown value like &lt;code&gt;STREAM_END_REASON_UNSPECIFIED&lt;/code&gt; (reconnect).
+   * Why the SERVER ended a stream. Carried, next to the free-text &lt;code&gt;end_reason&lt;/code&gt;, on the last message of &lt;code&gt;Campaigns.StreamCampaignStatus&lt;/code&gt; (&lt;code&gt;StreamCampaignStatusResponse.end_reason_type&lt;/code&gt;) and of &lt;code&gt;Events.SubscribeVtsiEvents&lt;/code&gt; (&lt;code&gt;SubscribeVtsiEventsResponse.end_reason_type&lt;/code&gt;). A stream ended by the client, by a gRPC status or by a broken connection carries no last message at all. Defined in this file because &lt;code&gt;events.proto&lt;/code&gt; imports it and not the other way round. New values may be added: treat an unknown value like &lt;code&gt;STREAM_END_REASON_UNSPECIFIED&lt;/code&gt; (reconnect).
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.StreamEndReason}
@@ -1689,6 +1678,194 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
 
     // @@protoc_insertion_point(enum_scope:ondewo.vtsi.StreamEndReason)
+  }
+
+  /**
+   * <pre>
+   * How the values of one conversation outcome (&lt;code&gt;CampaignOutcomeConfiguration&lt;/code&gt;) are summed up over the calls of a campaign. The server stores it and never applies it: a client that calculates the values aggregates them.
+   * </pre>
+   *
+   * Protobuf enum {@code ondewo.vtsi.CampaignOutcomeAggregation}
+   */
+  public enum CampaignOutcomeAggregation
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <pre>
+     * Not set. Refused in a stored configuration with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED = 0;</code>
+     */
+    CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED(0),
+    /**
+     * <pre>
+     * The mean of the calls&amp;apos; values.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE = 1;</code>
+     */
+    CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE(1),
+    /**
+     * <pre>
+     * The median of the calls&amp;apos; values.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN = 2;</code>
+     */
+    CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN(2),
+    /**
+     * <pre>
+     * The sum of the calls&amp;apos; values; for a 0/1 outcome, the number of calls that reached it.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_SUM = 3;</code>
+     */
+    CAMPAIGN_OUTCOME_AGGREGATION_SUM(3),
+    /**
+     * <pre>
+     * The number of calls with a value: a number other than 0, or a non-empty text (an LLM analysis).
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_COUNT = 4;</code>
+     */
+    CAMPAIGN_OUTCOME_AGGREGATION_COUNT(4),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeAggregation");
+    }
+    /**
+     * <pre>
+     * Not set. Refused in a stored configuration with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED = 0;</code>
+     */
+    public static final int CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED_VALUE = 0;
+    /**
+     * <pre>
+     * The mean of the calls&amp;apos; values.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE = 1;</code>
+     */
+    public static final int CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE_VALUE = 1;
+    /**
+     * <pre>
+     * The median of the calls&amp;apos; values.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN = 2;</code>
+     */
+    public static final int CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN_VALUE = 2;
+    /**
+     * <pre>
+     * The sum of the calls&amp;apos; values; for a 0/1 outcome, the number of calls that reached it.
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_SUM = 3;</code>
+     */
+    public static final int CAMPAIGN_OUTCOME_AGGREGATION_SUM_VALUE = 3;
+    /**
+     * <pre>
+     * The number of calls with a value: a number other than 0, or a non-empty text (an LLM analysis).
+     * </pre>
+     *
+     * <code>CAMPAIGN_OUTCOME_AGGREGATION_COUNT = 4;</code>
+     */
+    public static final int CAMPAIGN_OUTCOME_AGGREGATION_COUNT_VALUE = 4;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static CampaignOutcomeAggregation valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static CampaignOutcomeAggregation forNumber(int value) {
+      switch (value) {
+        case 0: return CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED;
+        case 1: return CAMPAIGN_OUTCOME_AGGREGATION_AVERAGE;
+        case 2: return CAMPAIGN_OUTCOME_AGGREGATION_MEDIAN;
+        case 3: return CAMPAIGN_OUTCOME_AGGREGATION_SUM;
+        case 4: return CAMPAIGN_OUTCOME_AGGREGATION_COUNT;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<CampaignOutcomeAggregation>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        CampaignOutcomeAggregation> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<CampaignOutcomeAggregation>() {
+            public CampaignOutcomeAggregation findValueByNumber(int number) {
+              return CampaignOutcomeAggregation.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValue(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.getDescriptor().getEnumType(8);
+    }
+
+    private static final CampaignOutcomeAggregation[] VALUES = values();
+
+    public static CampaignOutcomeAggregation valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private CampaignOutcomeAggregation(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:ondewo.vtsi.CampaignOutcomeAggregation)
   }
 
   public interface CampaignOrBuilder extends
@@ -2125,11 +2302,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -2145,7 +2353,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -2182,11 +2392,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -2202,7 +2443,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -2239,11 +2482,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -2259,7 +2533,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -2279,7 +2555,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -2310,7 +2596,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -2341,7 +2637,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -2614,10 +2920,116 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * @return The outsideCallingWindow.
      */
     boolean getOutsideCallingWindow();
+
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> 
+        getOutcomeConfigurationsList();
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getOutcomeConfigurations(int index);
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    int getOutcomeConfigurationsCount();
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder> 
+        getOutcomeConfigurationsOrBuilderList();
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder getOutcomeConfigurationsOrBuilder(
+        int index);
   }
   /**
    * <pre>
    * A campaign: a set of outbound calls started with a limit on how many run at the same time.
+   *
+   * Besides when and how often calls are placed (&lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt;), a campaign can carry call defaults (&lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;) that decide how each of its calls behaves: which agent answers, which voice, whether the callee may interrupt the bot, and so on. Every call takes them unless it sets its own value.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.Campaign}
@@ -2651,6 +3063,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       modifiedBy_ = "";
       campaignCallers_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
+      outcomeConfigurations_ = java.util.Collections.emptyList();
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -3387,11 +3800,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -3407,7 +3851,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -3447,11 +3893,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -3467,7 +3944,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -3507,11 +3986,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
      * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
      * &lt;/ul&gt;
-     * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-     * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-     * out what the campaign supplies. Because the default is read live, an update that makes the effective
-     * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-     * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+     * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+     * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+     * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+     * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+     * and wins over the deployment-wide setting. A call can override it in either direction, because an
+     * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+     * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+     * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+     * &lt;p&gt;Example: with&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+     * voice_interaction_config {
+     * interruption_handling_config { enabled: true }
+     * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+     * }
+     * }&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+     * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+     * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+     * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+     * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+     * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+     * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+     * calls may supply the rest). The effective configuration of each call is validated exactly as a
+     * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+     * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+     * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+     * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+     * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+     * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+     * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+     * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+     * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
      * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
      * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
      * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -3527,7 +4037,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
      * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
      * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-     * out by default. A client that reads such a campaign and writes the whole config back with
+     * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+     * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+     * client that reads such a campaign and writes the whole config back with
      * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
      * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
      * </pre>
@@ -3552,7 +4064,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -3586,7 +4108,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -3620,7 +4152,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
      * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
      * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-     * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+     * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+     * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+     * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+     * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+     * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+     * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+     * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+     * configuration is validated when a call is added and again at dispatch, as for
+     * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+     * reusing an idle pooled caller; the image version does.&lt;/p&gt;
      * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
      * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
      * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -3930,6 +4472,127 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       return outsideCallingWindow_;
     }
 
+    public static final int OUTCOME_CONFIGURATIONS_FIELD_NUMBER = 24;
+    @SuppressWarnings("serial")
+    private java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> outcomeConfigurations_;
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    @java.lang.Override
+    public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> getOutcomeConfigurationsList() {
+      return outcomeConfigurations_;
+    }
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder> 
+        getOutcomeConfigurationsOrBuilderList() {
+      return outcomeConfigurations_;
+    }
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    @java.lang.Override
+    public int getOutcomeConfigurationsCount() {
+      return outcomeConfigurations_.size();
+    }
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getOutcomeConfigurations(int index) {
+      return outcomeConfigurations_.get(index);
+    }
+    /**
+     * <pre>
+     * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+     * callee was interested, see
+     * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+     * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+     * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+     * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+     * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+     * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+     * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+     * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+     * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+     * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+     * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder getOutcomeConfigurationsOrBuilder(
+        int index) {
+      return outcomeConfigurations_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4012,6 +4675,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       }
       if (outsideCallingWindow_ != false) {
         output.writeBool(23, outsideCallingWindow_);
+      }
+      for (int i = 0; i < outcomeConfigurations_.size(); i++) {
+        output.writeMessage(24, outcomeConfigurations_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -4106,6 +4772,15 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(23, outsideCallingWindow_);
       }
+
+          {
+            final int count = outcomeConfigurations_.size();
+            for (int i = 0; i < count; i++) {
+              size += com.google.protobuf.CodedOutputStream
+                .computeMessageSizeNoTag(outcomeConfigurations_.get(i));
+            }
+            size += 2 * count;
+          }
       return size;
     }
     @java.lang.Override
@@ -4205,6 +4880,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       }
       if (getOutsideCallingWindow()
           != other.getOutsideCallingWindow()) return false;
+      if (!getOutcomeConfigurationsList()
+          .equals(other.getOutcomeConfigurationsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -4286,6 +4963,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       hash = (37 * hash) + OUTSIDE_CALLING_WINDOW_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getOutsideCallingWindow());
+      if (getOutcomeConfigurationsCount() > 0) {
+        hash = (37 * hash) + OUTCOME_CONFIGURATIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getOutcomeConfigurationsList().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -4386,6 +5067,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     /**
      * <pre>
      * A campaign: a set of outbound calls started with a limit on how many run at the same time.
+     *
+     * Besides when and how often calls are placed (&lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt;), a campaign can carry call defaults (&lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;) that decide how each of its calls behaves: which agent answers, which voice, whether the callee may interrupt the bot, and so on. Every call takes them unless it sets its own value.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.Campaign}
@@ -4430,6 +5113,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
           internalGetCampaignCommonServicesConfigFieldBuilder();
           internalGetCampaignSipCallerConfigFieldBuilder();
           internalGetCallingWindowFieldBuilder();
+          internalGetOutcomeConfigurationsFieldBuilder();
         }
       }
       @java.lang.Override
@@ -4500,6 +5184,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
           callingWindowBuilder_ = null;
         }
         outsideCallingWindow_ = false;
+        if (outcomeConfigurationsBuilder_ == null) {
+          outcomeConfigurations_ = java.util.Collections.emptyList();
+        } else {
+          outcomeConfigurations_ = null;
+          outcomeConfigurationsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00800000);
         return this;
       }
 
@@ -4526,9 +5217,22 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       @java.lang.Override
       public ondewo.vtsi.CampaignsOuterClass.Campaign buildPartial() {
         ondewo.vtsi.CampaignsOuterClass.Campaign result = new ondewo.vtsi.CampaignsOuterClass.Campaign(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(ondewo.vtsi.CampaignsOuterClass.Campaign result) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          if (((bitField0_ & 0x00800000) != 0)) {
+            outcomeConfigurations_ = java.util.Collections.unmodifiableList(outcomeConfigurations_);
+            bitField0_ = (bitField0_ & ~0x00800000);
+          }
+          result.outcomeConfigurations_ = outcomeConfigurations_;
+        } else {
+          result.outcomeConfigurations_ = outcomeConfigurationsBuilder_.build();
+        }
       }
 
       private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.Campaign result) {
@@ -4739,6 +5443,32 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
         if (other.getOutsideCallingWindow() != false) {
           setOutsideCallingWindow(other.getOutsideCallingWindow());
         }
+        if (outcomeConfigurationsBuilder_ == null) {
+          if (!other.outcomeConfigurations_.isEmpty()) {
+            if (outcomeConfigurations_.isEmpty()) {
+              outcomeConfigurations_ = other.outcomeConfigurations_;
+              bitField0_ = (bitField0_ & ~0x00800000);
+            } else {
+              ensureOutcomeConfigurationsIsMutable();
+              outcomeConfigurations_.addAll(other.outcomeConfigurations_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.outcomeConfigurations_.isEmpty()) {
+            if (outcomeConfigurationsBuilder_.isEmpty()) {
+              outcomeConfigurationsBuilder_.dispose();
+              outcomeConfigurationsBuilder_ = null;
+              outcomeConfigurations_ = other.outcomeConfigurations_;
+              bitField0_ = (bitField0_ & ~0x00800000);
+              outcomeConfigurationsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   internalGetOutcomeConfigurationsFieldBuilder() : null;
+            } else {
+              outcomeConfigurationsBuilder_.addAllMessages(other.outcomeConfigurations_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -4900,6 +5630,19 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
                 bitField0_ |= 0x00400000;
                 break;
               } // case 184
+              case 194: {
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration m =
+                    input.readMessage(
+                        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.parser(),
+                        extensionRegistry);
+                if (outcomeConfigurationsBuilder_ == null) {
+                  ensureOutcomeConfigurationsIsMutable();
+                  outcomeConfigurations_.add(m);
+                } else {
+                  outcomeConfigurationsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 194
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -6947,11 +7690,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -6967,7 +7741,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7006,11 +7782,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7026,7 +7833,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7069,11 +7878,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7089,7 +7929,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7137,11 +7979,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7157,7 +8030,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7203,11 +8078,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7223,7 +8129,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7276,11 +8184,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7296,7 +8235,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7341,11 +8282,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7361,7 +8333,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7401,11 +8375,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7421,7 +8426,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7464,11 +8471,42 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;li&gt;a oneof member the call sets replaces whichever member the campaign set (e.g.
        * &lt;code&gt;nlu_vtsi_config.credentials&lt;/code&gt; versus &lt;code&gt;nlu_vtsi_config.auth_token&lt;/code&gt;).&lt;/li&gt;
        * &lt;/ul&gt;
-       * &lt;p&gt;The effective configuration is validated exactly as a &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it,
-       * so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave
-       * out what the campaign supplies. Because the default is read live, an update that makes the effective
-       * configuration of a not yet dispatched call invalid fails that call at dispatch as a failure that
-       * cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;What this means for the call-behaviour settings: almost every one of them (turn detection,
+       * interruptions, response timing, DTMF, dictation, bot transfers, &lt;code&gt;sip_vtsi_config&lt;/code&gt;, ...) is an
+       * &lt;code&gt;optional&lt;/code&gt; scalar, where unset means &amp;quot;inherit&amp;quot;. A setting the campaign leaves unset
+       * falls through to the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, if the operator set one, and
+       * otherwise to its built-in default. A setting the campaign sets applies to every call of the campaign
+       * and wins over the deployment-wide setting. A call can override it in either direction, because an
+       * &lt;code&gt;optional&lt;/code&gt; field the call sets wins also when it is &lt;code&gt;false&lt;/code&gt; or &lt;code&gt;0&lt;/code&gt;; but a
+       * call cannot take a campaign value back to &amp;quot;inherit&amp;quot;: to let the calls inherit again, clear the
+       * field in the campaign (see &lt;code&gt;UpdateCampaignRequest.update_mask&lt;/code&gt;).&lt;/p&gt;
+       * &lt;p&gt;Example: with&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;campaign_common_services_config {
+       * voice_interaction_config {
+       * interruption_handling_config { enabled: true }
+       * response_timing_config { turn_timeout_seconds: 8 turn_timeout_intent: &amp;quot;i.still.there&amp;quot; }
+       * }
+       * }&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;every call of the campaign lets the callee interrupt the bot and, after 8 s of callee silence, plays the
+       * answer of the intent &lt;code&gt;i.still.there&lt;/code&gt;, while every other interruption and timing setting the
+       * campaign leaves unset keeps the deployment&amp;apos;s value. A call whose entry carries
+       * &lt;code&gt;interruption_handling_config { enabled: false }&lt;/code&gt; is not interruptible and still uses 8 s; a
+       * call whose entry carries &lt;code&gt;response_timing_config { turn_timeout_seconds: 5 }&lt;/code&gt; uses 5 s (the
+       * intent still comes from the campaign) and is interruptible.&lt;/p&gt;
+       * &lt;p&gt;Validation: the default itself is NOT checked when it is created or updated (it may be partial; the
+       * calls may supply the rest). The effective configuration of each call is validated exactly as a
+       * &lt;code&gt;StartCallerRequest&lt;/code&gt; carrying it, so an entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; may leave out what the campaign supplies, and a value out of
+       * its range, set by the campaign or by the entry, refuses that request with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * naming the entry&amp;apos;s index; nothing is added. Because the default is read live, an update that makes
+       * the effective configuration of a not yet dispatched call invalid fails that call at dispatch as a
+       * failure that cannot succeed by repetition (it is not retried).&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: when the server keeps callers warm between calls (a pooled, persistent caller), a
+       * call reuses an idle pooled caller only when its effective configuration is the same as the one that
+       * caller was deployed with, apart from the callee and the SIP headers. Calls of one campaign that do not
+       * set their own call-behaviour values can therefore share warm callers; a call with values of its own,
+       * and every call dispatched after an update that changed its effective configuration, cannot reuse a
+       * warm caller of another configuration and is placed by a caller of its own.&lt;/p&gt;
        * &lt;p&gt;Returned by &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
        * &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;,
        * &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;. Left UNSET (whatever is stored) in
@@ -7484,7 +8522,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * (agent, language, initial intent, platform, service hosts and ports, CSI control messages, voice
        * interaction config): a &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;, and also every caller when authorization is
        * disabled or only monitored, because a &lt;code&gt;Campaign&lt;/code&gt; has no view that could leave the config
-       * out by default. A client that reads such a campaign and writes the whole config back with
+       * out by default. Every field outside that list reads back unset for them, also when the campaign sets
+       * it, so such a reader cannot tell from the response whether the calls inherit a setting there. A
+       * client that reads such a campaign and writes the whole config back with
        * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;campaign_common_services_config&lt;/code&gt; overwrites the stored
        * credentials with the withheld (empty) ones; update a sub-path instead.&lt;/p&gt;
        * </pre>
@@ -7519,7 +8559,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7552,7 +8602,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7589,7 +8649,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7631,7 +8701,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7671,7 +8751,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7718,7 +8808,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7757,7 +8857,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7791,7 +8901,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -7828,7 +8948,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;campaign_common_services_config&lt;/code&gt;: the effective &lt;code&gt;sip_caller_config&lt;/code&gt; of a call
        * is a copy of this value with the call&amp;apos;s own &lt;code&gt;StartCallerRequest.sip_caller_config&lt;/code&gt;
        * merged over it (&lt;code&gt;MergeFrom&lt;/code&gt;, the call winning); &lt;code&gt;sip_headers&lt;/code&gt; are merged by
-       * key with the call&amp;apos;s header winning on a shared name.&lt;/p&gt;
+       * key with the call&amp;apos;s header winning on a shared name, so every call sends the campaign&amp;apos;s headers
+       * plus its own. Example: a campaign default &lt;code&gt;sip_headers { key: &amp;quot;X-Campaign&amp;quot; value:
+       * &amp;quot;spring&amp;quot; }&lt;/code&gt; and an entry with &lt;code&gt;sip_headers { key: &amp;quot;X-Customer&amp;quot; value:
+       * &amp;quot;42&amp;quot; }&lt;/code&gt; dial with both headers.&lt;/p&gt;
+       * &lt;p&gt;Validation: what this default sets is checked when it is created or updated
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field): &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; must be a
+       * valid image tag, &lt;code&gt;callee_id&lt;/code&gt; at most 2048 characters and, when it holds no letter and no
+       * &lt;code&gt;&#64;&lt;/code&gt;, a valid phone number, and at most 64 &lt;code&gt;sip_headers&lt;/code&gt;. The complete effective
+       * configuration is validated when a call is added and again at dispatch, as for
+       * &lt;code&gt;campaign_common_services_config&lt;/code&gt;. The callee and the SIP headers never keep a call from
+       * reusing an idle pooled caller; the image version does.&lt;/p&gt;
        * &lt;p&gt;EXCEPT &lt;code&gt;callee_id&lt;/code&gt;, which is resolved ONCE, when the call is added to the campaign: the
        * call&amp;apos;s own &lt;code&gt;callee_id&lt;/code&gt; or, when that is empty, this value&amp;apos;s
        * &lt;code&gt;callee_id&lt;/code&gt; at that moment. The result is stored as &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;
@@ -8657,6 +9787,534 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
         return this;
       }
 
+      private java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> outcomeConfigurations_ =
+        java.util.Collections.emptyList();
+      private void ensureOutcomeConfigurationsIsMutable() {
+        if (!((bitField0_ & 0x00800000) != 0)) {
+          outcomeConfigurations_ = new java.util.ArrayList<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration>(outcomeConfigurations_);
+          bitField0_ |= 0x00800000;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder> outcomeConfigurationsBuilder_;
+
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> getOutcomeConfigurationsList() {
+        if (outcomeConfigurationsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(outcomeConfigurations_);
+        } else {
+          return outcomeConfigurationsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public int getOutcomeConfigurationsCount() {
+        if (outcomeConfigurationsBuilder_ == null) {
+          return outcomeConfigurations_.size();
+        } else {
+          return outcomeConfigurationsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getOutcomeConfigurations(int index) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          return outcomeConfigurations_.get(index);
+        } else {
+          return outcomeConfigurationsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder setOutcomeConfigurations(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration value) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.set(index, value);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder setOutcomeConfigurations(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder builderForValue) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder addOutcomeConfigurations(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration value) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.add(value);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder addOutcomeConfigurations(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration value) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.add(index, value);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder addOutcomeConfigurations(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder builderForValue) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.add(builderForValue.build());
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder addOutcomeConfigurations(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder builderForValue) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder addAllOutcomeConfigurations(
+          java.lang.Iterable<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration> values) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          ensureOutcomeConfigurationsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, outcomeConfigurations_);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder clearOutcomeConfigurations() {
+        if (outcomeConfigurationsBuilder_ == null) {
+          outcomeConfigurations_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00800000);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public Builder removeOutcomeConfigurations(int index) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          ensureOutcomeConfigurationsIsMutable();
+          outcomeConfigurations_.remove(index);
+          onChanged();
+        } else {
+          outcomeConfigurationsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder getOutcomeConfigurationsBuilder(
+          int index) {
+        return internalGetOutcomeConfigurationsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder getOutcomeConfigurationsOrBuilder(
+          int index) {
+        if (outcomeConfigurationsBuilder_ == null) {
+          return outcomeConfigurations_.get(index);  } else {
+          return outcomeConfigurationsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder> 
+           getOutcomeConfigurationsOrBuilderList() {
+        if (outcomeConfigurationsBuilder_ != null) {
+          return outcomeConfigurationsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(outcomeConfigurations_);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder addOutcomeConfigurationsBuilder() {
+        return internalGetOutcomeConfigurationsFieldBuilder().addBuilder(
+            ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder addOutcomeConfigurationsBuilder(
+          int index) {
+        return internalGetOutcomeConfigurationsFieldBuilder().addBuilder(
+            index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. The conversation outcomes a client calculates for every call of the campaign, e.g. whether the
+       * callee was interested, see
+       * &lt;a href="index.html#ondewo.vtsi.CampaignOutcomeConfiguration"&gt;CampaignOutcomeConfiguration&lt;/a&gt;. The server
+       * stores and returns the list and never evaluates it: no outcome changes how a call is placed. Empty (the
+       * default) means none. At most 50 outcomes, each &lt;code&gt;display_name&lt;/code&gt; unique in the campaign; an invalid
+       * list is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, e.g.
+       * &lt;code&gt;outcome_configurations[2].display_name&lt;/code&gt;. Settable on &lt;code&gt;CreateCampaign&lt;/code&gt;,
+       * &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt; and copied by &lt;code&gt;CloneCampaign&lt;/code&gt;; updatable with the
+       * &lt;code&gt;update_mask&lt;/code&gt; path &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole list (an empty
+       * list removes every outcome); a path below it is rejected. Returned by every RPC that returns a
+       * &lt;code&gt;Campaign&lt;/code&gt;, except: &lt;code&gt;ListCampaigns&lt;/code&gt; returns it ONLY when its &lt;code&gt;field_mask&lt;/code&gt;
+       * names it, and it is left empty in &lt;code&gt;StreamCampaignStatusResponse.campaigns&lt;/code&gt; and in the
+       * &lt;code&gt;campaign&lt;/code&gt; of the &lt;code&gt;Add*ToCampaign&lt;/code&gt; responses (read it with &lt;code&gt;GetCampaign&lt;/code&gt;).
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeConfiguration outcome_configurations = 24;</code>
+       */
+      public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder> 
+           getOutcomeConfigurationsBuilderList() {
+        return internalGetOutcomeConfigurationsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder> 
+          internalGetOutcomeConfigurationsFieldBuilder() {
+        if (outcomeConfigurationsBuilder_ == null) {
+          outcomeConfigurationsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder>(
+                  outcomeConfigurations_,
+                  ((bitField0_ & 0x00800000) != 0),
+                  getParentForChildren(),
+                  isClean());
+          outcomeConfigurations_ = null;
+        }
+        return outcomeConfigurationsBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:ondewo.vtsi.Campaign)
     }
 
@@ -8816,28 +10474,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range
-   * of minutes of that day, in one time zone.
-   * &lt;p&gt;Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only
-   * while the current time, converted to &lt;code&gt;time_zone&lt;/code&gt;, lies inside a slot. Outside every slot a
-   * &lt;code&gt;RUNNING&lt;/code&gt; campaign stays &lt;code&gt;RUNNING&lt;/code&gt;, reports
-   * &lt;code&gt;Campaign.outside_calling_window = true&lt;/code&gt; and starts nothing; calls keep their state
-   * (&lt;code&gt;NOT_STARTED&lt;/code&gt; / &lt;code&gt;RETRY_PENDING&lt;/code&gt;) and are started from the next slot on, under
-   * &lt;code&gt;max_parallel_calls&lt;/code&gt;, in their usual order. A call already started when a slot ends is NEVER
-   * ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the
-   * campaign&amp;apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a
-   * window.&lt;/p&gt;
-   * &lt;p&gt;Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, on &lt;code&gt;CreateCampaign&lt;/code&gt;,
-   * &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;time_zone&lt;/code&gt; must be a
-   * name of the IANA time zone database known to the server (e.g. &lt;code&gt;Europe/Vienna&lt;/code&gt;, &lt;code&gt;UTC&lt;/code&gt;;
-   * not an offset such as &lt;code&gt;+02:00&lt;/code&gt;); at least one and at most 50 slots; each slot with a day other
-   * than &lt;code&gt;CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED&lt;/code&gt;, &lt;code&gt;0 &amp;lt;= start_minute &amp;lt; end_minute
-   * &amp;lt;= 1440&lt;/code&gt;. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap
-   * or touch; the window is their union.&lt;/p&gt;
-   * &lt;p&gt;Local time: slot boundaries are wall-clock times in &lt;code&gt;time_zone&lt;/code&gt;, so they follow daylight saving
-   * changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect
-   * at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go
-   * back) takes effect at its first occurrence.&lt;/p&gt;
+   * When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range of minutes of that day, in one time zone.
+   *
+   * Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only while the current time, converted to &lt;code&gt;time_zone&lt;/code&gt;, lies inside a slot. Outside every slot a &lt;code&gt;RUNNING&lt;/code&gt; campaign stays &lt;code&gt;RUNNING&lt;/code&gt;, reports &lt;code&gt;Campaign.outside_calling_window = true&lt;/code&gt; and starts nothing; calls keep their state (&lt;code&gt;NOT_STARTED&lt;/code&gt; / &lt;code&gt;RETRY_PENDING&lt;/code&gt;) and are started from the next slot on, under &lt;code&gt;max_parallel_calls&lt;/code&gt;, in their usual order. A call already started when a slot ends is NEVER ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the campaign&amp;apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a window.
+   *
+   * Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, on &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;time_zone&lt;/code&gt; must be a name of the IANA time zone database known to the server (e.g. &lt;code&gt;Europe/Vienna&lt;/code&gt;, &lt;code&gt;UTC&lt;/code&gt;; not an offset such as &lt;code&gt;+02:00&lt;/code&gt;); at least one and at most 50 slots; each slot with a day other than &lt;code&gt;CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED&lt;/code&gt;, &lt;code&gt;0 &amp;lt;= start_minute &amp;lt; end_minute &amp;lt;= 1440&lt;/code&gt;. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap or touch; the window is their union.
+   *
+   * Local time: slot boundaries are wall-clock times in &lt;code&gt;time_zone&lt;/code&gt;, so they follow daylight saving changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go back) takes effect at its first occurrence.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CampaignCallingWindow}
@@ -9237,28 +10880,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range
-     * of minutes of that day, in one time zone.
-     * &lt;p&gt;Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only
-     * while the current time, converted to &lt;code&gt;time_zone&lt;/code&gt;, lies inside a slot. Outside every slot a
-     * &lt;code&gt;RUNNING&lt;/code&gt; campaign stays &lt;code&gt;RUNNING&lt;/code&gt;, reports
-     * &lt;code&gt;Campaign.outside_calling_window = true&lt;/code&gt; and starts nothing; calls keep their state
-     * (&lt;code&gt;NOT_STARTED&lt;/code&gt; / &lt;code&gt;RETRY_PENDING&lt;/code&gt;) and are started from the next slot on, under
-     * &lt;code&gt;max_parallel_calls&lt;/code&gt;, in their usual order. A call already started when a slot ends is NEVER
-     * ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the
-     * campaign&amp;apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a
-     * window.&lt;/p&gt;
-     * &lt;p&gt;Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, on &lt;code&gt;CreateCampaign&lt;/code&gt;,
-     * &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;time_zone&lt;/code&gt; must be a
-     * name of the IANA time zone database known to the server (e.g. &lt;code&gt;Europe/Vienna&lt;/code&gt;, &lt;code&gt;UTC&lt;/code&gt;;
-     * not an offset such as &lt;code&gt;+02:00&lt;/code&gt;); at least one and at most 50 slots; each slot with a day other
-     * than &lt;code&gt;CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED&lt;/code&gt;, &lt;code&gt;0 &amp;lt;= start_minute &amp;lt; end_minute
-     * &amp;lt;= 1440&lt;/code&gt;. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap
-     * or touch; the window is their union.&lt;/p&gt;
-     * &lt;p&gt;Local time: slot boundaries are wall-clock times in &lt;code&gt;time_zone&lt;/code&gt;, so they follow daylight saving
-     * changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect
-     * at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go
-     * back) takes effect at its first occurrence.&lt;/p&gt;
+     * When the calls of a campaign may be started: a set of weekly slots, each a day of the week and a range of minutes of that day, in one time zone.
+     *
+     * Effect: the campaign engine starts an attempt (a first attempt, a retry, or a due scheduled call) only while the current time, converted to &lt;code&gt;time_zone&lt;/code&gt;, lies inside a slot. Outside every slot a &lt;code&gt;RUNNING&lt;/code&gt; campaign stays &lt;code&gt;RUNNING&lt;/code&gt;, reports &lt;code&gt;Campaign.outside_calling_window = true&lt;/code&gt; and starts nothing; calls keep their state (&lt;code&gt;NOT_STARTED&lt;/code&gt; / &lt;code&gt;RETRY_PENDING&lt;/code&gt;) and are started from the next slot on, under &lt;code&gt;max_parallel_calls&lt;/code&gt;, in their usual order. A call already started when a slot ends is NEVER ended by it and may run past the slot; its retry, if any, waits for the next slot. Statistics and the campaign&amp;apos;s state machine are otherwise unaffected; stop, hard stop and resume work as without a window.
+     *
+     * Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the problem, on &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;time_zone&lt;/code&gt; must be a name of the IANA time zone database known to the server (e.g. &lt;code&gt;Europe/Vienna&lt;/code&gt;, &lt;code&gt;UTC&lt;/code&gt;; not an offset such as &lt;code&gt;+02:00&lt;/code&gt;); at least one and at most 50 slots; each slot with a day other than &lt;code&gt;CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIED&lt;/code&gt;, &lt;code&gt;0 &amp;lt;= start_minute &amp;lt; end_minute &amp;lt;= 1440&lt;/code&gt;. A slot cannot span midnight: split it into two slots on consecutive days. Slots may overlap or touch; the window is their union.
+     *
+     * Local time: slot boundaries are wall-clock times in &lt;code&gt;time_zone&lt;/code&gt;, so they follow daylight saving changes. A boundary that does not exist on a given day (the hour skipped when clocks go forward) takes effect at the first instant after it that exists; a boundary that occurs twice (the hour repeated when clocks go back) takes effect at its first occurrence.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CampaignCallingWindow}
@@ -10177,10 +11805,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * One weekly slot of a &lt;code&gt;CampaignCallingWindow&lt;/code&gt;: on &lt;code&gt;day_of_week&lt;/code&gt;, from
-   * &lt;code&gt;start_minute&lt;/code&gt; (inclusive) to &lt;code&gt;end_minute&lt;/code&gt; (exclusive), counted in minutes after local
-   * midnight of &lt;code&gt;CampaignCallingWindow.time_zone&lt;/code&gt;. Example: Monday 09:00 to 17:30 is
-   * &lt;code&gt;{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}&lt;/code&gt;.
+   * One weekly slot of a &lt;code&gt;CampaignCallingWindow&lt;/code&gt;: on &lt;code&gt;day_of_week&lt;/code&gt;, from &lt;code&gt;start_minute&lt;/code&gt; (inclusive) to &lt;code&gt;end_minute&lt;/code&gt; (exclusive), counted in minutes after local midnight of &lt;code&gt;CampaignCallingWindow.time_zone&lt;/code&gt;. Example: Monday 09:00 to 17:30 is &lt;code&gt;{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallingWindowSlot}
@@ -10466,10 +12091,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * One weekly slot of a &lt;code&gt;CampaignCallingWindow&lt;/code&gt;: on &lt;code&gt;day_of_week&lt;/code&gt;, from
-     * &lt;code&gt;start_minute&lt;/code&gt; (inclusive) to &lt;code&gt;end_minute&lt;/code&gt; (exclusive), counted in minutes after local
-     * midnight of &lt;code&gt;CampaignCallingWindow.time_zone&lt;/code&gt;. Example: Monday 09:00 to 17:30 is
-     * &lt;code&gt;{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}&lt;/code&gt;.
+     * One weekly slot of a &lt;code&gt;CampaignCallingWindow&lt;/code&gt;: on &lt;code&gt;day_of_week&lt;/code&gt;, from &lt;code&gt;start_minute&lt;/code&gt; (inclusive) to &lt;code&gt;end_minute&lt;/code&gt; (exclusive), counted in minutes after local midnight of &lt;code&gt;CampaignCallingWindow.time_zone&lt;/code&gt;. Example: Monday 09:00 to 17:30 is &lt;code&gt;{day_of_week: CALLING_WINDOW_DAY_OF_WEEK_MONDAY, start_minute: 540, end_minute: 1050}&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallingWindowSlot}
@@ -10845,6 +12467,6098 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
 
   }
 
+  public interface CampaignOutcomeConfigurationOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeConfiguration)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+     * </pre>
+     *
+     * <code>string display_name = 1;</code>
+     * @return The displayName.
+     */
+    java.lang.String getDisplayName();
+    /**
+     * <pre>
+     * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+     * </pre>
+     *
+     * <code>string display_name = 1;</code>
+     * @return The bytes for displayName.
+     */
+    com.google.protobuf.ByteString
+        getDisplayNameBytes();
+
+    /**
+     * <pre>
+     * Required. How the values of the calls are summed up.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+     * @return The enum numeric value on the wire for aggregation.
+     */
+    int getAggregationValue();
+    /**
+     * <pre>
+     * Required. How the values of the calls are summed up.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+     * @return The aggregation.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation getAggregation();
+
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     * @return Whether the specificIntents field is set.
+     */
+    boolean hasSpecificIntents();
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     * @return The specificIntents.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getSpecificIntents();
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder getSpecificIntentsOrBuilder();
+
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     * @return Whether the regexUserInput field is set.
+     */
+    boolean hasRegexUserInput();
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     * @return The regexUserInput.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexUserInput();
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexUserInputOrBuilder();
+
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     * @return Whether the regexBotAnswer field is set.
+     */
+    boolean hasRegexBotAnswer();
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     * @return The regexBotAnswer.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexBotAnswer();
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexBotAnswerOrBuilder();
+
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     * @return Whether the matchedParameterValue field is set.
+     */
+    boolean hasMatchedParameterValue();
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     * @return The matchedParameterValue.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getMatchedParameterValue();
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder getMatchedParameterValueOrBuilder();
+
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     * @return Whether the llmAnalysis field is set.
+     */
+    boolean hasLlmAnalysis();
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     * @return The llmAnalysis.
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getLlmAnalysis();
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder getLlmAnalysisOrBuilder();
+
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.RuleCase getRuleCase();
+  }
+  /**
+   * <pre>
+   * One conversation outcome of a campaign (&lt;code&gt;Campaign.outcome_configurations&lt;/code&gt;): a named value a client calculates for each call from the call&amp;apos;s NLU conversation, and how the values of the calls are summed up. The rule is the member set in &lt;code&gt;rule&lt;/code&gt;; exactly one must be set.
+   *
+   * Example: an outcome "Interested", counted over the calls, that is 1 for a call whose conversation matched the intent &lt;code&gt;projects/&amp;lt;agent_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt; and 0 otherwise: &lt;code&gt;{display_name: "Interested", aggregation: CAMPAIGN_OUTCOME_AGGREGATION_SUM, specific_intents: {intents: [{name: "projects/.../intents/...", display_name: "i_interested_yes"}]}}&lt;/code&gt;.
+   *
+   * Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, on &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt; and &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;display_name&lt;/code&gt; 1 to 128 characters after trimming, unique in the campaign; &lt;code&gt;aggregation&lt;/code&gt; set; exactly one &lt;code&gt;rule&lt;/code&gt;; 1 to 50 intents, each with &lt;code&gt;name&lt;/code&gt; and &lt;code&gt;display_name&lt;/code&gt;; a non-empty regex &lt;code&gt;pattern&lt;/code&gt; of at most 2000 characters (ECMAScript syntax, a &lt;code&gt;/pattern/flags&lt;/code&gt; literal included; the server does not compile it); &lt;code&gt;context_name&lt;/code&gt;, &lt;code&gt;parameter_name&lt;/code&gt; and &lt;code&gt;parameter_value&lt;/code&gt; non-empty, at most 256 characters each; &lt;code&gt;ccai_service_name&lt;/code&gt; non-empty and &lt;code&gt;llm_prompt&lt;/code&gt; 1 to 16000 characters. The whole list is at most 256 KiB.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeConfiguration}
+   */
+  public static final class CampaignOutcomeConfiguration extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeConfiguration)
+      CampaignOutcomeConfigurationOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeConfiguration");
+    }
+    // Use CampaignOutcomeConfiguration.newBuilder() to construct.
+    private CampaignOutcomeConfiguration(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeConfiguration() {
+      displayName_ = "";
+      aggregation_ = 0;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder.class);
+    }
+
+    private int ruleCase_ = 0;
+    @SuppressWarnings("serial")
+    private java.lang.Object rule_;
+    public enum RuleCase
+        implements com.google.protobuf.Internal.EnumLite,
+            com.google.protobuf.AbstractMessage.InternalOneOfEnum {
+      SPECIFIC_INTENTS(3),
+      REGEX_USER_INPUT(4),
+      REGEX_BOT_ANSWER(5),
+      MATCHED_PARAMETER_VALUE(6),
+      LLM_ANALYSIS(7),
+      RULE_NOT_SET(0);
+      private final int value;
+      private RuleCase(int value) {
+        this.value = value;
+      }
+      /**
+       * @param value The number of the enum to look for.
+       * @return The enum associated with the given number.
+       * @deprecated Use {@link #forNumber(int)} instead.
+       */
+      @java.lang.Deprecated
+      public static RuleCase valueOf(int value) {
+        return forNumber(value);
+      }
+
+      public static RuleCase forNumber(int value) {
+        switch (value) {
+          case 3: return SPECIFIC_INTENTS;
+          case 4: return REGEX_USER_INPUT;
+          case 5: return REGEX_BOT_ANSWER;
+          case 6: return MATCHED_PARAMETER_VALUE;
+          case 7: return LLM_ANALYSIS;
+          case 0: return RULE_NOT_SET;
+          default: return null;
+        }
+      }
+      public int getNumber() {
+        return this.value;
+      }
+    };
+
+    public RuleCase
+    getRuleCase() {
+      return RuleCase.forNumber(
+          ruleCase_);
+    }
+
+    public static final int DISPLAY_NAME_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object displayName_ = "";
+    /**
+     * <pre>
+     * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+     * </pre>
+     *
+     * <code>string display_name = 1;</code>
+     * @return The displayName.
+     */
+    @java.lang.Override
+    public java.lang.String getDisplayName() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        displayName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+     * </pre>
+     *
+     * <code>string display_name = 1;</code>
+     * @return The bytes for displayName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDisplayNameBytes() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        displayName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int AGGREGATION_FIELD_NUMBER = 2;
+    private int aggregation_ = 0;
+    /**
+     * <pre>
+     * Required. How the values of the calls are summed up.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+     * @return The enum numeric value on the wire for aggregation.
+     */
+    @java.lang.Override public int getAggregationValue() {
+      return aggregation_;
+    }
+    /**
+     * <pre>
+     * Required. How the values of the calls are summed up.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+     * @return The aggregation.
+     */
+    @java.lang.Override public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation getAggregation() {
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation result = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.forNumber(aggregation_);
+      return result == null ? ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.UNRECOGNIZED : result;
+    }
+
+    public static final int SPECIFIC_INTENTS_FIELD_NUMBER = 3;
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     * @return Whether the specificIntents field is set.
+     */
+    @java.lang.Override
+    public boolean hasSpecificIntents() {
+      return ruleCase_ == 3;
+    }
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     * @return The specificIntents.
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getSpecificIntents() {
+      if (ruleCase_ == 3) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 1 when the conversation matched every one of these intents, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder getSpecificIntentsOrBuilder() {
+      if (ruleCase_ == 3) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+    }
+
+    public static final int REGEX_USER_INPUT_FIELD_NUMBER = 4;
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     * @return Whether the regexUserInput field is set.
+     */
+    @java.lang.Override
+    public boolean hasRegexUserInput() {
+      return ruleCase_ == 4;
+    }
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     * @return The regexUserInput.
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexUserInput() {
+      if (ruleCase_ == 4) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexUserInputOrBuilder() {
+      if (ruleCase_ == 4) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+    }
+
+    public static final int REGEX_BOT_ANSWER_FIELD_NUMBER = 5;
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     * @return Whether the regexBotAnswer field is set.
+     */
+    @java.lang.Override
+    public boolean hasRegexBotAnswer() {
+      return ruleCase_ == 5;
+    }
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     * @return The regexBotAnswer.
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexBotAnswer() {
+      if (ruleCase_ == 5) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexBotAnswerOrBuilder() {
+      if (ruleCase_ == 5) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+    }
+
+    public static final int MATCHED_PARAMETER_VALUE_FIELD_NUMBER = 6;
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     * @return Whether the matchedParameterValue field is set.
+     */
+    @java.lang.Override
+    public boolean hasMatchedParameterValue() {
+      return ruleCase_ == 6;
+    }
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     * @return The matchedParameterValue.
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getMatchedParameterValue() {
+      if (ruleCase_ == 6) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * 1 when the context parameter held the value in any turn, 0 otherwise.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder getMatchedParameterValueOrBuilder() {
+      if (ruleCase_ == 6) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+    }
+
+    public static final int LLM_ANALYSIS_FIELD_NUMBER = 7;
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     * @return Whether the llmAnalysis field is set.
+     */
+    @java.lang.Override
+    public boolean hasLlmAnalysis() {
+      return ruleCase_ == 7;
+    }
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     * @return The llmAnalysis.
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getLlmAnalysis() {
+      if (ruleCase_ == 7) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+    }
+    /**
+     * <pre>
+     * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+     * </pre>
+     *
+     * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder getLlmAnalysisOrBuilder() {
+      if (ruleCase_ == 7) {
+         return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_;
+      }
+      return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, displayName_);
+      }
+      if (aggregation_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED.getNumber()) {
+        output.writeEnum(2, aggregation_);
+      }
+      if (ruleCase_ == 3) {
+        output.writeMessage(3, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_);
+      }
+      if (ruleCase_ == 4) {
+        output.writeMessage(4, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_);
+      }
+      if (ruleCase_ == 5) {
+        output.writeMessage(5, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_);
+      }
+      if (ruleCase_ == 6) {
+        output.writeMessage(6, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_);
+      }
+      if (ruleCase_ == 7) {
+        output.writeMessage(7, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, displayName_);
+      }
+      if (aggregation_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.CAMPAIGN_OUTCOME_AGGREGATION_UNSPECIFIED.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, aggregation_);
+      }
+      if (ruleCase_ == 3) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_);
+      }
+      if (ruleCase_ == 4) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_);
+      }
+      if (ruleCase_ == 5) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_);
+      }
+      if (ruleCase_ == 6) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_);
+      }
+      if (ruleCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration) obj;
+
+      if (!getDisplayName()
+          .equals(other.getDisplayName())) return false;
+      if (aggregation_ != other.aggregation_) return false;
+      if (!getRuleCase().equals(other.getRuleCase())) return false;
+      switch (ruleCase_) {
+        case 3:
+          if (!getSpecificIntents()
+              .equals(other.getSpecificIntents())) return false;
+          break;
+        case 4:
+          if (!getRegexUserInput()
+              .equals(other.getRegexUserInput())) return false;
+          break;
+        case 5:
+          if (!getRegexBotAnswer()
+              .equals(other.getRegexBotAnswer())) return false;
+          break;
+        case 6:
+          if (!getMatchedParameterValue()
+              .equals(other.getMatchedParameterValue())) return false;
+          break;
+        case 7:
+          if (!getLlmAnalysis()
+              .equals(other.getLlmAnalysis())) return false;
+          break;
+        case 0:
+        default:
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getDisplayName().hashCode();
+      hash = (37 * hash) + AGGREGATION_FIELD_NUMBER;
+      hash = (53 * hash) + aggregation_;
+      switch (ruleCase_) {
+        case 3:
+          hash = (37 * hash) + SPECIFIC_INTENTS_FIELD_NUMBER;
+          hash = (53 * hash) + getSpecificIntents().hashCode();
+          break;
+        case 4:
+          hash = (37 * hash) + REGEX_USER_INPUT_FIELD_NUMBER;
+          hash = (53 * hash) + getRegexUserInput().hashCode();
+          break;
+        case 5:
+          hash = (37 * hash) + REGEX_BOT_ANSWER_FIELD_NUMBER;
+          hash = (53 * hash) + getRegexBotAnswer().hashCode();
+          break;
+        case 6:
+          hash = (37 * hash) + MATCHED_PARAMETER_VALUE_FIELD_NUMBER;
+          hash = (53 * hash) + getMatchedParameterValue().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + LLM_ANALYSIS_FIELD_NUMBER;
+          hash = (53 * hash) + getLlmAnalysis().hashCode();
+          break;
+        case 0:
+        default:
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * One conversation outcome of a campaign (&lt;code&gt;Campaign.outcome_configurations&lt;/code&gt;): a named value a client calculates for each call from the call&amp;apos;s NLU conversation, and how the values of the calls are summed up. The rule is the member set in &lt;code&gt;rule&lt;/code&gt;; exactly one must be set.
+     *
+     * Example: an outcome "Interested", counted over the calls, that is 1 for a call whose conversation matched the intent &lt;code&gt;projects/&amp;lt;agent_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt; and 0 otherwise: &lt;code&gt;{display_name: "Interested", aggregation: CAMPAIGN_OUTCOME_AGGREGATION_SUM, specific_intents: {intents: [{name: "projects/.../intents/...", display_name: "i_interested_yes"}]}}&lt;/code&gt;.
+     *
+     * Validation (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, on &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt; and &lt;code&gt;CampaignAssignment.new_campaign&lt;/code&gt;): &lt;code&gt;display_name&lt;/code&gt; 1 to 128 characters after trimming, unique in the campaign; &lt;code&gt;aggregation&lt;/code&gt; set; exactly one &lt;code&gt;rule&lt;/code&gt;; 1 to 50 intents, each with &lt;code&gt;name&lt;/code&gt; and &lt;code&gt;display_name&lt;/code&gt;; a non-empty regex &lt;code&gt;pattern&lt;/code&gt; of at most 2000 characters (ECMAScript syntax, a &lt;code&gt;/pattern/flags&lt;/code&gt; literal included; the server does not compile it); &lt;code&gt;context_name&lt;/code&gt;, &lt;code&gt;parameter_name&lt;/code&gt; and &lt;code&gt;parameter_value&lt;/code&gt; non-empty, at most 256 characters each; &lt;code&gt;ccai_service_name&lt;/code&gt; non-empty and &lt;code&gt;llm_prompt&lt;/code&gt; 1 to 16000 characters. The whole list is at most 256 KiB.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeConfiguration}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeConfiguration)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfigurationOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        displayName_ = "";
+        aggregation_ = 0;
+        if (specificIntentsBuilder_ != null) {
+          specificIntentsBuilder_.clear();
+        }
+        if (regexUserInputBuilder_ != null) {
+          regexUserInputBuilder_.clear();
+        }
+        if (regexBotAnswerBuilder_ != null) {
+          regexBotAnswerBuilder_.clear();
+        }
+        if (matchedParameterValueBuilder_ != null) {
+          matchedParameterValueBuilder_.clear();
+        }
+        if (llmAnalysisBuilder_ != null) {
+          llmAnalysisBuilder_.clear();
+        }
+        ruleCase_ = 0;
+        rule_ = null;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        buildPartialOneofs(result);
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.displayName_ = displayName_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.aggregation_ = aggregation_;
+        }
+      }
+
+      private void buildPartialOneofs(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration result) {
+        result.ruleCase_ = ruleCase_;
+        result.rule_ = this.rule_;
+        if (ruleCase_ == 3 &&
+            specificIntentsBuilder_ != null) {
+          result.rule_ = specificIntentsBuilder_.build();
+        }
+        if (ruleCase_ == 4 &&
+            regexUserInputBuilder_ != null) {
+          result.rule_ = regexUserInputBuilder_.build();
+        }
+        if (ruleCase_ == 5 &&
+            regexBotAnswerBuilder_ != null) {
+          result.rule_ = regexBotAnswerBuilder_.build();
+        }
+        if (ruleCase_ == 6 &&
+            matchedParameterValueBuilder_ != null) {
+          result.rule_ = matchedParameterValueBuilder_.build();
+        }
+        if (ruleCase_ == 7 &&
+            llmAnalysisBuilder_ != null) {
+          result.rule_ = llmAnalysisBuilder_.build();
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration.getDefaultInstance()) return this;
+        if (!other.getDisplayName().isEmpty()) {
+          displayName_ = other.displayName_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.aggregation_ != 0) {
+          setAggregationValue(other.getAggregationValue());
+        }
+        switch (other.getRuleCase()) {
+          case SPECIFIC_INTENTS: {
+            mergeSpecificIntents(other.getSpecificIntents());
+            break;
+          }
+          case REGEX_USER_INPUT: {
+            mergeRegexUserInput(other.getRegexUserInput());
+            break;
+          }
+          case REGEX_BOT_ANSWER: {
+            mergeRegexBotAnswer(other.getRegexBotAnswer());
+            break;
+          }
+          case MATCHED_PARAMETER_VALUE: {
+            mergeMatchedParameterValue(other.getMatchedParameterValue());
+            break;
+          }
+          case LLM_ANALYSIS: {
+            mergeLlmAnalysis(other.getLlmAnalysis());
+            break;
+          }
+          case RULE_NOT_SET: {
+            break;
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                displayName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                aggregation_ = input.readEnum();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 26: {
+                input.readMessage(
+                    internalGetSpecificIntentsFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                ruleCase_ = 3;
+                break;
+              } // case 26
+              case 34: {
+                input.readMessage(
+                    internalGetRegexUserInputFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                ruleCase_ = 4;
+                break;
+              } // case 34
+              case 42: {
+                input.readMessage(
+                    internalGetRegexBotAnswerFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                ruleCase_ = 5;
+                break;
+              } // case 42
+              case 50: {
+                input.readMessage(
+                    internalGetMatchedParameterValueFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                ruleCase_ = 6;
+                break;
+              } // case 50
+              case 58: {
+                input.readMessage(
+                    internalGetLlmAnalysisFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                ruleCase_ = 7;
+                break;
+              } // case 58
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int ruleCase_ = 0;
+      private java.lang.Object rule_;
+      public RuleCase
+          getRuleCase() {
+        return RuleCase.forNumber(
+            ruleCase_);
+      }
+
+      public Builder clearRule() {
+        ruleCase_ = 0;
+        rule_ = null;
+        onChanged();
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.lang.Object displayName_ = "";
+      /**
+       * <pre>
+       * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+       * </pre>
+       *
+       * <code>string display_name = 1;</code>
+       * @return The displayName.
+       */
+      public java.lang.String getDisplayName() {
+        java.lang.Object ref = displayName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          displayName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+       * </pre>
+       *
+       * <code>string display_name = 1;</code>
+       * @return The bytes for displayName.
+       */
+      public com.google.protobuf.ByteString
+          getDisplayNameBytes() {
+        java.lang.Object ref = displayName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          displayName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+       * </pre>
+       *
+       * <code>string display_name = 1;</code>
+       * @param value The displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        displayName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+       * </pre>
+       *
+       * <code>string display_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDisplayName() {
+        displayName_ = getDefaultInstance().getDisplayName();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The name the outcome is shown under, 1 to 128 characters, unique in the campaign.
+       * </pre>
+       *
+       * <code>string display_name = 1;</code>
+       * @param value The bytes for displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        displayName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private int aggregation_ = 0;
+      /**
+       * <pre>
+       * Required. How the values of the calls are summed up.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+       * @return The enum numeric value on the wire for aggregation.
+       */
+      @java.lang.Override public int getAggregationValue() {
+        return aggregation_;
+      }
+      /**
+       * <pre>
+       * Required. How the values of the calls are summed up.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+       * @param value The enum numeric value on the wire for aggregation to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAggregationValue(int value) {
+        aggregation_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. How the values of the calls are summed up.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+       * @return The aggregation.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation getAggregation() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation result = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.forNumber(aggregation_);
+        return result == null ? ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation.UNRECOGNIZED : result;
+      }
+      /**
+       * <pre>
+       * Required. How the values of the calls are summed up.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+       * @param value The aggregation to set.
+       * @throws IllegalArgumentException if UNRECOGNIZED is provided.
+       * @return This builder for chaining.
+       */
+      public Builder setAggregation(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeAggregation value) {
+        if (value == null) { throw new NullPointerException(); }
+        bitField0_ |= 0x00000002;
+        aggregation_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. How the values of the calls are summed up.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeAggregation aggregation = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAggregation() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        aggregation_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder> specificIntentsBuilder_;
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       * @return Whether the specificIntents field is set.
+       */
+      @java.lang.Override
+      public boolean hasSpecificIntents() {
+        return ruleCase_ == 3;
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       * @return The specificIntents.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getSpecificIntents() {
+        if (specificIntentsBuilder_ == null) {
+          if (ruleCase_ == 3) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+        } else {
+          if (ruleCase_ == 3) {
+            return specificIntentsBuilder_.getMessage();
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      public Builder setSpecificIntents(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents value) {
+        if (specificIntentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          rule_ = value;
+          onChanged();
+        } else {
+          specificIntentsBuilder_.setMessage(value);
+        }
+        ruleCase_ = 3;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      public Builder setSpecificIntents(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder builderForValue) {
+        if (specificIntentsBuilder_ == null) {
+          rule_ = builderForValue.build();
+          onChanged();
+        } else {
+          specificIntentsBuilder_.setMessage(builderForValue.build());
+        }
+        ruleCase_ = 3;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      public Builder mergeSpecificIntents(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents value) {
+        if (specificIntentsBuilder_ == null) {
+          if (ruleCase_ == 3 &&
+              rule_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance()) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.newBuilder((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            rule_ = value;
+          }
+          onChanged();
+        } else {
+          if (ruleCase_ == 3) {
+            specificIntentsBuilder_.mergeFrom(value);
+          } else {
+            specificIntentsBuilder_.setMessage(value);
+          }
+        }
+        ruleCase_ = 3;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      public Builder clearSpecificIntents() {
+        if (specificIntentsBuilder_ == null) {
+          if (ruleCase_ == 3) {
+            ruleCase_ = 0;
+            rule_ = null;
+            onChanged();
+          }
+        } else {
+          if (ruleCase_ == 3) {
+            ruleCase_ = 0;
+            rule_ = null;
+          }
+          specificIntentsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder getSpecificIntentsBuilder() {
+        return internalGetSpecificIntentsFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder getSpecificIntentsOrBuilder() {
+        if ((ruleCase_ == 3) && (specificIntentsBuilder_ != null)) {
+          return specificIntentsBuilder_.getMessageOrBuilder();
+        } else {
+          if (ruleCase_ == 3) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the conversation matched every one of these intents, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeIntents specific_intents = 3;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder> 
+          internalGetSpecificIntentsFieldBuilder() {
+        if (specificIntentsBuilder_ == null) {
+          if (!(ruleCase_ == 3)) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+          }
+          specificIntentsBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder>(
+                  (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) rule_,
+                  getParentForChildren(),
+                  isClean());
+          rule_ = null;
+        }
+        ruleCase_ = 3;
+        onChanged();
+        return specificIntentsBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder> regexUserInputBuilder_;
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       * @return Whether the regexUserInput field is set.
+       */
+      @java.lang.Override
+      public boolean hasRegexUserInput() {
+        return ruleCase_ == 4;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       * @return The regexUserInput.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexUserInput() {
+        if (regexUserInputBuilder_ == null) {
+          if (ruleCase_ == 4) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        } else {
+          if (ruleCase_ == 4) {
+            return regexUserInputBuilder_.getMessage();
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      public Builder setRegexUserInput(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex value) {
+        if (regexUserInputBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          rule_ = value;
+          onChanged();
+        } else {
+          regexUserInputBuilder_.setMessage(value);
+        }
+        ruleCase_ = 4;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      public Builder setRegexUserInput(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder builderForValue) {
+        if (regexUserInputBuilder_ == null) {
+          rule_ = builderForValue.build();
+          onChanged();
+        } else {
+          regexUserInputBuilder_.setMessage(builderForValue.build());
+        }
+        ruleCase_ = 4;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      public Builder mergeRegexUserInput(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex value) {
+        if (regexUserInputBuilder_ == null) {
+          if (ruleCase_ == 4 &&
+              rule_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance()) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.newBuilder((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            rule_ = value;
+          }
+          onChanged();
+        } else {
+          if (ruleCase_ == 4) {
+            regexUserInputBuilder_.mergeFrom(value);
+          } else {
+            regexUserInputBuilder_.setMessage(value);
+          }
+        }
+        ruleCase_ = 4;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      public Builder clearRegexUserInput() {
+        if (regexUserInputBuilder_ == null) {
+          if (ruleCase_ == 4) {
+            ruleCase_ = 0;
+            rule_ = null;
+            onChanged();
+          }
+        } else {
+          if (ruleCase_ == 4) {
+            ruleCase_ = 0;
+            rule_ = null;
+          }
+          regexUserInputBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder getRegexUserInputBuilder() {
+        return internalGetRegexUserInputFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexUserInputOrBuilder() {
+        if ((ruleCase_ == 4) && (regexUserInputBuilder_ != null)) {
+          return regexUserInputBuilder_.getMessageOrBuilder();
+        } else {
+          if (ruleCase_ == 4) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the callee said in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_user_input = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder> 
+          internalGetRegexUserInputFieldBuilder() {
+        if (regexUserInputBuilder_ == null) {
+          if (!(ruleCase_ == 4)) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+          }
+          regexUserInputBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder>(
+                  (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_,
+                  getParentForChildren(),
+                  isClean());
+          rule_ = null;
+        }
+        ruleCase_ = 4;
+        onChanged();
+        return regexUserInputBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder> regexBotAnswerBuilder_;
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       * @return Whether the regexBotAnswer field is set.
+       */
+      @java.lang.Override
+      public boolean hasRegexBotAnswer() {
+        return ruleCase_ == 5;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       * @return The regexBotAnswer.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getRegexBotAnswer() {
+        if (regexBotAnswerBuilder_ == null) {
+          if (ruleCase_ == 5) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        } else {
+          if (ruleCase_ == 5) {
+            return regexBotAnswerBuilder_.getMessage();
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      public Builder setRegexBotAnswer(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex value) {
+        if (regexBotAnswerBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          rule_ = value;
+          onChanged();
+        } else {
+          regexBotAnswerBuilder_.setMessage(value);
+        }
+        ruleCase_ = 5;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      public Builder setRegexBotAnswer(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder builderForValue) {
+        if (regexBotAnswerBuilder_ == null) {
+          rule_ = builderForValue.build();
+          onChanged();
+        } else {
+          regexBotAnswerBuilder_.setMessage(builderForValue.build());
+        }
+        ruleCase_ = 5;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      public Builder mergeRegexBotAnswer(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex value) {
+        if (regexBotAnswerBuilder_ == null) {
+          if (ruleCase_ == 5 &&
+              rule_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance()) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.newBuilder((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            rule_ = value;
+          }
+          onChanged();
+        } else {
+          if (ruleCase_ == 5) {
+            regexBotAnswerBuilder_.mergeFrom(value);
+          } else {
+            regexBotAnswerBuilder_.setMessage(value);
+          }
+        }
+        ruleCase_ = 5;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      public Builder clearRegexBotAnswer() {
+        if (regexBotAnswerBuilder_ == null) {
+          if (ruleCase_ == 5) {
+            ruleCase_ = 0;
+            rule_ = null;
+            onChanged();
+          }
+        } else {
+          if (ruleCase_ == 5) {
+            ruleCase_ = 0;
+            rule_ = null;
+          }
+          regexBotAnswerBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder getRegexBotAnswerBuilder() {
+        return internalGetRegexBotAnswerFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder getRegexBotAnswerOrBuilder() {
+        if ((ruleCase_ == 5) && (regexBotAnswerBuilder_ != null)) {
+          return regexBotAnswerBuilder_.getMessageOrBuilder();
+        } else {
+          if (ruleCase_ == 5) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the pattern matches what the bot answered in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeRegex regex_bot_answer = 5;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder> 
+          internalGetRegexBotAnswerFieldBuilder() {
+        if (regexBotAnswerBuilder_ == null) {
+          if (!(ruleCase_ == 5)) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+          }
+          regexBotAnswerBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder>(
+                  (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) rule_,
+                  getParentForChildren(),
+                  isClean());
+          rule_ = null;
+        }
+        ruleCase_ = 5;
+        onChanged();
+        return regexBotAnswerBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder> matchedParameterValueBuilder_;
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       * @return Whether the matchedParameterValue field is set.
+       */
+      @java.lang.Override
+      public boolean hasMatchedParameterValue() {
+        return ruleCase_ == 6;
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       * @return The matchedParameterValue.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getMatchedParameterValue() {
+        if (matchedParameterValueBuilder_ == null) {
+          if (ruleCase_ == 6) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+        } else {
+          if (ruleCase_ == 6) {
+            return matchedParameterValueBuilder_.getMessage();
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      public Builder setMatchedParameterValue(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue value) {
+        if (matchedParameterValueBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          rule_ = value;
+          onChanged();
+        } else {
+          matchedParameterValueBuilder_.setMessage(value);
+        }
+        ruleCase_ = 6;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      public Builder setMatchedParameterValue(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder builderForValue) {
+        if (matchedParameterValueBuilder_ == null) {
+          rule_ = builderForValue.build();
+          onChanged();
+        } else {
+          matchedParameterValueBuilder_.setMessage(builderForValue.build());
+        }
+        ruleCase_ = 6;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      public Builder mergeMatchedParameterValue(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue value) {
+        if (matchedParameterValueBuilder_ == null) {
+          if (ruleCase_ == 6 &&
+              rule_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance()) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.newBuilder((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            rule_ = value;
+          }
+          onChanged();
+        } else {
+          if (ruleCase_ == 6) {
+            matchedParameterValueBuilder_.mergeFrom(value);
+          } else {
+            matchedParameterValueBuilder_.setMessage(value);
+          }
+        }
+        ruleCase_ = 6;
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      public Builder clearMatchedParameterValue() {
+        if (matchedParameterValueBuilder_ == null) {
+          if (ruleCase_ == 6) {
+            ruleCase_ = 0;
+            rule_ = null;
+            onChanged();
+          }
+        } else {
+          if (ruleCase_ == 6) {
+            ruleCase_ = 0;
+            rule_ = null;
+          }
+          matchedParameterValueBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder getMatchedParameterValueBuilder() {
+        return internalGetMatchedParameterValueFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder getMatchedParameterValueOrBuilder() {
+        if ((ruleCase_ == 6) && (matchedParameterValueBuilder_ != null)) {
+          return matchedParameterValueBuilder_.getMessageOrBuilder();
+        } else {
+          if (ruleCase_ == 6) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * 1 when the context parameter held the value in any turn, 0 otherwise.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeParameterValue matched_parameter_value = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder> 
+          internalGetMatchedParameterValueFieldBuilder() {
+        if (matchedParameterValueBuilder_ == null) {
+          if (!(ruleCase_ == 6)) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+          }
+          matchedParameterValueBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder>(
+                  (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) rule_,
+                  getParentForChildren(),
+                  isClean());
+          rule_ = null;
+        }
+        ruleCase_ = 6;
+        onChanged();
+        return matchedParameterValueBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder> llmAnalysisBuilder_;
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       * @return Whether the llmAnalysis field is set.
+       */
+      @java.lang.Override
+      public boolean hasLlmAnalysis() {
+        return ruleCase_ == 7;
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       * @return The llmAnalysis.
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getLlmAnalysis() {
+        if (llmAnalysisBuilder_ == null) {
+          if (ruleCase_ == 7) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+        } else {
+          if (ruleCase_ == 7) {
+            return llmAnalysisBuilder_.getMessage();
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      public Builder setLlmAnalysis(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis value) {
+        if (llmAnalysisBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          rule_ = value;
+          onChanged();
+        } else {
+          llmAnalysisBuilder_.setMessage(value);
+        }
+        ruleCase_ = 7;
+        return this;
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      public Builder setLlmAnalysis(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder builderForValue) {
+        if (llmAnalysisBuilder_ == null) {
+          rule_ = builderForValue.build();
+          onChanged();
+        } else {
+          llmAnalysisBuilder_.setMessage(builderForValue.build());
+        }
+        ruleCase_ = 7;
+        return this;
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      public Builder mergeLlmAnalysis(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis value) {
+        if (llmAnalysisBuilder_ == null) {
+          if (ruleCase_ == 7 &&
+              rule_ != ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance()) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.newBuilder((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            rule_ = value;
+          }
+          onChanged();
+        } else {
+          if (ruleCase_ == 7) {
+            llmAnalysisBuilder_.mergeFrom(value);
+          } else {
+            llmAnalysisBuilder_.setMessage(value);
+          }
+        }
+        ruleCase_ = 7;
+        return this;
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      public Builder clearLlmAnalysis() {
+        if (llmAnalysisBuilder_ == null) {
+          if (ruleCase_ == 7) {
+            ruleCase_ = 0;
+            rule_ = null;
+            onChanged();
+          }
+        } else {
+          if (ruleCase_ == 7) {
+            ruleCase_ = 0;
+            rule_ = null;
+          }
+          llmAnalysisBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder getLlmAnalysisBuilder() {
+        return internalGetLlmAnalysisFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder getLlmAnalysisOrBuilder() {
+        if ((ruleCase_ == 7) && (llmAnalysisBuilder_ != null)) {
+          return llmAnalysisBuilder_.getMessageOrBuilder();
+        } else {
+          if (ruleCase_ == 7) {
+            return (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_;
+          }
+          return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+        }
+      }
+      /**
+       * <pre>
+       * A text: the answer of an LLM to the prompt about the conversation, for a finished call.
+       * </pre>
+       *
+       * <code>.ondewo.vtsi.CampaignOutcomeLlmAnalysis llm_analysis = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder> 
+          internalGetLlmAnalysisFieldBuilder() {
+        if (llmAnalysisBuilder_ == null) {
+          if (!(ruleCase_ == 7)) {
+            rule_ = ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+          }
+          llmAnalysisBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder>(
+                  (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) rule_,
+                  getParentForChildren(),
+                  isClean());
+          rule_ = null;
+        }
+        ruleCase_ = 7;
+        onChanged();
+        return llmAnalysisBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeConfiguration)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeConfiguration)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeConfiguration>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeConfiguration>() {
+      @java.lang.Override
+      public CampaignOutcomeConfiguration parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeConfiguration> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeConfiguration> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeConfiguration getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CampaignOutcomeIntentsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeIntents)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> 
+        getIntentsList();
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getIntents(int index);
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    int getIntentsCount();
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder> 
+        getIntentsOrBuilderList();
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder getIntentsOrBuilder(
+        int index);
+  }
+  /**
+   * <pre>
+   * The intents of a &lt;code&gt;CampaignOutcomeConfiguration.specific_intents&lt;/code&gt; rule.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeIntents}
+   */
+  public static final class CampaignOutcomeIntents extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeIntents)
+      CampaignOutcomeIntentsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeIntents");
+    }
+    // Use CampaignOutcomeIntents.newBuilder() to construct.
+    private CampaignOutcomeIntents(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeIntents() {
+      intents_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder.class);
+    }
+
+    public static final int INTENTS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> intents_;
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> getIntentsList() {
+      return intents_;
+    }
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder> 
+        getIntentsOrBuilderList() {
+      return intents_;
+    }
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    @java.lang.Override
+    public int getIntentsCount() {
+      return intents_.size();
+    }
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getIntents(int index) {
+      return intents_.get(index);
+    }
+    /**
+     * <pre>
+     * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+     * </pre>
+     *
+     * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+     */
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder getIntentsOrBuilder(
+        int index) {
+      return intents_.get(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < intents_.size(); i++) {
+        output.writeMessage(1, intents_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+
+          {
+            final int count = intents_.size();
+            for (int i = 0; i < count; i++) {
+              size += com.google.protobuf.CodedOutputStream
+                .computeMessageSizeNoTag(intents_.get(i));
+            }
+            size += 1 * count;
+          }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) obj;
+
+      if (!getIntentsList()
+          .equals(other.getIntentsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getIntentsCount() > 0) {
+        hash = (37 * hash) + INTENTS_FIELD_NUMBER;
+        hash = (53 * hash) + getIntentsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * The intents of a &lt;code&gt;CampaignOutcomeConfiguration.specific_intents&lt;/code&gt; rule.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeIntents}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeIntents)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (intentsBuilder_ == null) {
+          intents_ = java.util.Collections.emptyList();
+        } else {
+          intents_ = null;
+          intentsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents result) {
+        if (intentsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            intents_ = java.util.Collections.unmodifiableList(intents_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.intents_ = intents_;
+        } else {
+          result.intents_ = intentsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents result) {
+        int from_bitField0_ = bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents.getDefaultInstance()) return this;
+        if (intentsBuilder_ == null) {
+          if (!other.intents_.isEmpty()) {
+            if (intents_.isEmpty()) {
+              intents_ = other.intents_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureIntentsIsMutable();
+              intents_.addAll(other.intents_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.intents_.isEmpty()) {
+            if (intentsBuilder_.isEmpty()) {
+              intentsBuilder_.dispose();
+              intentsBuilder_ = null;
+              intents_ = other.intents_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              intentsBuilder_ = 
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   internalGetIntentsFieldBuilder() : null;
+            } else {
+              intentsBuilder_.addAllMessages(other.intents_);
+            }
+          }
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent m =
+                    input.readMessage(
+                        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.parser(),
+                        extensionRegistry);
+                if (intentsBuilder_ == null) {
+                  ensureIntentsIsMutable();
+                  intents_.add(m);
+                } else {
+                  intentsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> intents_ =
+        java.util.Collections.emptyList();
+      private void ensureIntentsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          intents_ = new java.util.ArrayList<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent>(intents_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder> intentsBuilder_;
+
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> getIntentsList() {
+        if (intentsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(intents_);
+        } else {
+          return intentsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public int getIntentsCount() {
+        if (intentsBuilder_ == null) {
+          return intents_.size();
+        } else {
+          return intentsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getIntents(int index) {
+        if (intentsBuilder_ == null) {
+          return intents_.get(index);
+        } else {
+          return intentsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder setIntents(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent value) {
+        if (intentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureIntentsIsMutable();
+          intents_.set(index, value);
+          onChanged();
+        } else {
+          intentsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder setIntents(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder builderForValue) {
+        if (intentsBuilder_ == null) {
+          ensureIntentsIsMutable();
+          intents_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          intentsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder addIntents(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent value) {
+        if (intentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureIntentsIsMutable();
+          intents_.add(value);
+          onChanged();
+        } else {
+          intentsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder addIntents(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent value) {
+        if (intentsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureIntentsIsMutable();
+          intents_.add(index, value);
+          onChanged();
+        } else {
+          intentsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder addIntents(
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder builderForValue) {
+        if (intentsBuilder_ == null) {
+          ensureIntentsIsMutable();
+          intents_.add(builderForValue.build());
+          onChanged();
+        } else {
+          intentsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder addIntents(
+          int index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder builderForValue) {
+        if (intentsBuilder_ == null) {
+          ensureIntentsIsMutable();
+          intents_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          intentsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder addAllIntents(
+          java.lang.Iterable<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent> values) {
+        if (intentsBuilder_ == null) {
+          ensureIntentsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, intents_);
+          onChanged();
+        } else {
+          intentsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder clearIntents() {
+        if (intentsBuilder_ == null) {
+          intents_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          intentsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public Builder removeIntents(int index) {
+        if (intentsBuilder_ == null) {
+          ensureIntentsIsMutable();
+          intents_.remove(index);
+          onChanged();
+        } else {
+          intentsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder getIntentsBuilder(
+          int index) {
+        return internalGetIntentsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder getIntentsOrBuilder(
+          int index) {
+        if (intentsBuilder_ == null) {
+          return intents_.get(index);  } else {
+          return intentsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public java.util.List<? extends ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder> 
+           getIntentsOrBuilderList() {
+        if (intentsBuilder_ != null) {
+          return intentsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(intents_);
+        }
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder addIntentsBuilder() {
+        return internalGetIntentsFieldBuilder().addBuilder(
+            ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder addIntentsBuilder(
+          int index) {
+        return internalGetIntentsFieldBuilder().addBuilder(
+            index, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Required. 1 to 50 intents; the outcome is 1 only when the conversation matched all of them.
+       * </pre>
+       *
+       * <code>repeated .ondewo.vtsi.CampaignOutcomeIntent intents = 1;</code>
+       */
+      public java.util.List<ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder> 
+           getIntentsBuilderList() {
+        return internalGetIntentsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder> 
+          internalGetIntentsFieldBuilder() {
+        if (intentsBuilder_ == null) {
+          intentsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder>(
+                  intents_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          intents_ = null;
+        }
+        return intentsBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeIntents)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeIntents)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeIntents>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeIntents>() {
+      @java.lang.Override
+      public CampaignOutcomeIntents parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeIntents> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeIntents> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntents getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CampaignOutcomeIntentOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeIntent)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. Resource name of the intent; the conversation is compared by it.
+     * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+     * </pre>
+     *
+     * <code>string name = 1;</code>
+     * @return The name.
+     */
+    java.lang.String getName();
+    /**
+     * <pre>
+     * Required. Resource name of the intent; the conversation is compared by it.
+     * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+     * </pre>
+     *
+     * <code>string name = 1;</code>
+     * @return The bytes for name.
+     */
+    com.google.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <pre>
+     * Required. Display name of the intent, shown to the operator.
+     * </pre>
+     *
+     * <code>string display_name = 2;</code>
+     * @return The displayName.
+     */
+    java.lang.String getDisplayName();
+    /**
+     * <pre>
+     * Required. Display name of the intent, shown to the operator.
+     * </pre>
+     *
+     * <code>string display_name = 2;</code>
+     * @return The bytes for displayName.
+     */
+    com.google.protobuf.ByteString
+        getDisplayNameBytes();
+  }
+  /**
+   * <pre>
+   * One intent of a &lt;code&gt;CampaignOutcomeIntents&lt;/code&gt; rule.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeIntent}
+   */
+  public static final class CampaignOutcomeIntent extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeIntent)
+      CampaignOutcomeIntentOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeIntent");
+    }
+    // Use CampaignOutcomeIntent.newBuilder() to construct.
+    private CampaignOutcomeIntent(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeIntent() {
+      name_ = "";
+      displayName_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder.class);
+    }
+
+    public static final int NAME_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object name_ = "";
+    /**
+     * <pre>
+     * Required. Resource name of the intent; the conversation is compared by it.
+     * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+     * </pre>
+     *
+     * <code>string name = 1;</code>
+     * @return The name.
+     */
+    @java.lang.Override
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        name_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. Resource name of the intent; the conversation is compared by it.
+     * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+     * </pre>
+     *
+     * <code>string name = 1;</code>
+     * @return The bytes for name.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DISPLAY_NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object displayName_ = "";
+    /**
+     * <pre>
+     * Required. Display name of the intent, shown to the operator.
+     * </pre>
+     *
+     * <code>string display_name = 2;</code>
+     * @return The displayName.
+     */
+    @java.lang.Override
+    public java.lang.String getDisplayName() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        displayName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. Display name of the intent, shown to the operator.
+     * </pre>
+     *
+     * <code>string display_name = 2;</code>
+     * @return The bytes for displayName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDisplayNameBytes() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        displayName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, displayName_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, displayName_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent) obj;
+
+      if (!getName()
+          .equals(other.getName())) return false;
+      if (!getDisplayName()
+          .equals(other.getDisplayName())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getName().hashCode();
+      hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getDisplayName().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * One intent of a &lt;code&gt;CampaignOutcomeIntents&lt;/code&gt; rule.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeIntent}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeIntent)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntentOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        name_ = "";
+        displayName_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.name_ = name_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.displayName_ = displayName_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent.getDefaultInstance()) return this;
+        if (!other.getName().isEmpty()) {
+          name_ = other.name_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getDisplayName().isEmpty()) {
+          displayName_ = other.displayName_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                name_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                displayName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object name_ = "";
+      /**
+       * <pre>
+       * Required. Resource name of the intent; the conversation is compared by it.
+       * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+       * </pre>
+       *
+       * <code>string name = 1;</code>
+       * @return The name.
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          name_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the intent; the conversation is compared by it.
+       * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+       * </pre>
+       *
+       * <code>string name = 1;</code>
+       * @return The bytes for name.
+       */
+      public com.google.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the intent; the conversation is compared by it.
+       * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+       * </pre>
+       *
+       * <code>string name = 1;</code>
+       * @param value The name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        name_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the intent; the conversation is compared by it.
+       * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+       * </pre>
+       *
+       * <code>string name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearName() {
+        name_ = getDefaultInstance().getName();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the intent; the conversation is compared by it.
+       * The format is: &lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/agent/intents/&amp;lt;intent_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+       * </pre>
+       *
+       * <code>string name = 1;</code>
+       * @param value The bytes for name to set.
+       * @return This builder for chaining.
+       */
+      public Builder setNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        name_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object displayName_ = "";
+      /**
+       * <pre>
+       * Required. Display name of the intent, shown to the operator.
+       * </pre>
+       *
+       * <code>string display_name = 2;</code>
+       * @return The displayName.
+       */
+      public java.lang.String getDisplayName() {
+        java.lang.Object ref = displayName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          displayName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Display name of the intent, shown to the operator.
+       * </pre>
+       *
+       * <code>string display_name = 2;</code>
+       * @return The bytes for displayName.
+       */
+      public com.google.protobuf.ByteString
+          getDisplayNameBytes() {
+        java.lang.Object ref = displayName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          displayName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Display name of the intent, shown to the operator.
+       * </pre>
+       *
+       * <code>string display_name = 2;</code>
+       * @param value The displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        displayName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Display name of the intent, shown to the operator.
+       * </pre>
+       *
+       * <code>string display_name = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDisplayName() {
+        displayName_ = getDefaultInstance().getDisplayName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Display name of the intent, shown to the operator.
+       * </pre>
+       *
+       * <code>string display_name = 2;</code>
+       * @param value The bytes for displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        displayName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeIntent)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeIntent)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeIntent>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeIntent>() {
+      @java.lang.Override
+      public CampaignOutcomeIntent parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeIntent> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeIntent> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeIntent getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CampaignOutcomeRegexOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeRegex)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+     * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+     * </pre>
+     *
+     * <code>string pattern = 1;</code>
+     * @return The pattern.
+     */
+    java.lang.String getPattern();
+    /**
+     * <pre>
+     * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+     * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+     * </pre>
+     *
+     * <code>string pattern = 1;</code>
+     * @return The bytes for pattern.
+     */
+    com.google.protobuf.ByteString
+        getPatternBytes();
+  }
+  /**
+   * <pre>
+   * The pattern of a &lt;code&gt;CampaignOutcomeConfiguration.regex_user_input&lt;/code&gt; or &lt;code&gt;regex_bot_answer&lt;/code&gt; rule.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeRegex}
+   */
+  public static final class CampaignOutcomeRegex extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeRegex)
+      CampaignOutcomeRegexOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeRegex");
+    }
+    // Use CampaignOutcomeRegex.newBuilder() to construct.
+    private CampaignOutcomeRegex(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeRegex() {
+      pattern_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder.class);
+    }
+
+    public static final int PATTERN_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object pattern_ = "";
+    /**
+     * <pre>
+     * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+     * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+     * </pre>
+     *
+     * <code>string pattern = 1;</code>
+     * @return The pattern.
+     */
+    @java.lang.Override
+    public java.lang.String getPattern() {
+      java.lang.Object ref = pattern_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        pattern_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+     * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+     * </pre>
+     *
+     * <code>string pattern = 1;</code>
+     * @return The bytes for pattern.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getPatternBytes() {
+      java.lang.Object ref = pattern_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        pattern_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pattern_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, pattern_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(pattern_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, pattern_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) obj;
+
+      if (!getPattern()
+          .equals(other.getPattern())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + PATTERN_FIELD_NUMBER;
+      hash = (53 * hash) + getPattern().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * The pattern of a &lt;code&gt;CampaignOutcomeConfiguration.regex_user_input&lt;/code&gt; or &lt;code&gt;regex_bot_answer&lt;/code&gt; rule.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeRegex}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeRegex)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegexOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        pattern_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.pattern_ = pattern_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex.getDefaultInstance()) return this;
+        if (!other.getPattern().isEmpty()) {
+          pattern_ = other.pattern_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                pattern_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object pattern_ = "";
+      /**
+       * <pre>
+       * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+       * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+       * </pre>
+       *
+       * <code>string pattern = 1;</code>
+       * @return The pattern.
+       */
+      public java.lang.String getPattern() {
+        java.lang.Object ref = pattern_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          pattern_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+       * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+       * </pre>
+       *
+       * <code>string pattern = 1;</code>
+       * @return The bytes for pattern.
+       */
+      public com.google.protobuf.ByteString
+          getPatternBytes() {
+        java.lang.Object ref = pattern_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          pattern_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+       * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+       * </pre>
+       *
+       * <code>string pattern = 1;</code>
+       * @param value The pattern to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPattern(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        pattern_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+       * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+       * </pre>
+       *
+       * <code>string pattern = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPattern() {
+        pattern_ = getDefaultInstance().getPattern();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. ECMAScript regular expression, at most 2000 characters, either plain (&lt;code&gt;yes|ja&lt;/code&gt;) or
+       * as a &lt;code&gt;/pattern/flags&lt;/code&gt; literal (&lt;code&gt;/yes|ja/i&lt;/code&gt;). Not compiled by the server.
+       * </pre>
+       *
+       * <code>string pattern = 1;</code>
+       * @param value The bytes for pattern to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPatternBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        pattern_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeRegex)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeRegex)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeRegex>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeRegex>() {
+      @java.lang.Override
+      public CampaignOutcomeRegex parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeRegex> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeRegex> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeRegex getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CampaignOutcomeParameterValueOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeParameterValue)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+     * name; compared by its last segment. At most 256 characters.
+     * </pre>
+     *
+     * <code>string context_name = 1;</code>
+     * @return The contextName.
+     */
+    java.lang.String getContextName();
+    /**
+     * <pre>
+     * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+     * name; compared by its last segment. At most 256 characters.
+     * </pre>
+     *
+     * <code>string context_name = 1;</code>
+     * @return The bytes for contextName.
+     */
+    com.google.protobuf.ByteString
+        getContextNameBytes();
+
+    /**
+     * <pre>
+     * Required. Name or display name of the parameter. At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_name = 2;</code>
+     * @return The parameterName.
+     */
+    java.lang.String getParameterName();
+    /**
+     * <pre>
+     * Required. Name or display name of the parameter. At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_name = 2;</code>
+     * @return The bytes for parameterName.
+     */
+    com.google.protobuf.ByteString
+        getParameterNameBytes();
+
+    /**
+     * <pre>
+     * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_value = 3;</code>
+     * @return The parameterValue.
+     */
+    java.lang.String getParameterValue();
+    /**
+     * <pre>
+     * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_value = 3;</code>
+     * @return The bytes for parameterValue.
+     */
+    com.google.protobuf.ByteString
+        getParameterValueBytes();
+  }
+  /**
+   * <pre>
+   * The parameter of a &lt;code&gt;CampaignOutcomeConfiguration.matched_parameter_value&lt;/code&gt; rule.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeParameterValue}
+   */
+  public static final class CampaignOutcomeParameterValue extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeParameterValue)
+      CampaignOutcomeParameterValueOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeParameterValue");
+    }
+    // Use CampaignOutcomeParameterValue.newBuilder() to construct.
+    private CampaignOutcomeParameterValue(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeParameterValue() {
+      contextName_ = "";
+      parameterName_ = "";
+      parameterValue_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder.class);
+    }
+
+    public static final int CONTEXT_NAME_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object contextName_ = "";
+    /**
+     * <pre>
+     * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+     * name; compared by its last segment. At most 256 characters.
+     * </pre>
+     *
+     * <code>string context_name = 1;</code>
+     * @return The contextName.
+     */
+    @java.lang.Override
+    public java.lang.String getContextName() {
+      java.lang.Object ref = contextName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        contextName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+     * name; compared by its last segment. At most 256 characters.
+     * </pre>
+     *
+     * <code>string context_name = 1;</code>
+     * @return The bytes for contextName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getContextNameBytes() {
+      java.lang.Object ref = contextName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        contextName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PARAMETER_NAME_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object parameterName_ = "";
+    /**
+     * <pre>
+     * Required. Name or display name of the parameter. At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_name = 2;</code>
+     * @return The parameterName.
+     */
+    @java.lang.Override
+    public java.lang.String getParameterName() {
+      java.lang.Object ref = parameterName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        parameterName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. Name or display name of the parameter. At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_name = 2;</code>
+     * @return The bytes for parameterName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getParameterNameBytes() {
+      java.lang.Object ref = parameterName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        parameterName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PARAMETER_VALUE_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object parameterValue_ = "";
+    /**
+     * <pre>
+     * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_value = 3;</code>
+     * @return The parameterValue.
+     */
+    @java.lang.Override
+    public java.lang.String getParameterValue() {
+      java.lang.Object ref = parameterValue_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        parameterValue_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+     * </pre>
+     *
+     * <code>string parameter_value = 3;</code>
+     * @return The bytes for parameterValue.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getParameterValueBytes() {
+      java.lang.Object ref = parameterValue_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        parameterValue_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(contextName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, contextName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(parameterName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, parameterName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(parameterValue_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, parameterValue_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(contextName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, contextName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(parameterName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, parameterName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(parameterValue_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(3, parameterValue_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) obj;
+
+      if (!getContextName()
+          .equals(other.getContextName())) return false;
+      if (!getParameterName()
+          .equals(other.getParameterName())) return false;
+      if (!getParameterValue()
+          .equals(other.getParameterValue())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CONTEXT_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getContextName().hashCode();
+      hash = (37 * hash) + PARAMETER_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getParameterName().hashCode();
+      hash = (37 * hash) + PARAMETER_VALUE_FIELD_NUMBER;
+      hash = (53 * hash) + getParameterValue().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * The parameter of a &lt;code&gt;CampaignOutcomeConfiguration.matched_parameter_value&lt;/code&gt; rule.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeParameterValue}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeParameterValue)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValueOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        contextName_ = "";
+        parameterName_ = "";
+        parameterValue_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.contextName_ = contextName_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.parameterName_ = parameterName_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.parameterValue_ = parameterValue_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue.getDefaultInstance()) return this;
+        if (!other.getContextName().isEmpty()) {
+          contextName_ = other.contextName_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getParameterName().isEmpty()) {
+          parameterName_ = other.parameterName_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.getParameterValue().isEmpty()) {
+          parameterValue_ = other.parameterValue_;
+          bitField0_ |= 0x00000004;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                contextName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                parameterName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                parameterValue_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object contextName_ = "";
+      /**
+       * <pre>
+       * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+       * name; compared by its last segment. At most 256 characters.
+       * </pre>
+       *
+       * <code>string context_name = 1;</code>
+       * @return The contextName.
+       */
+      public java.lang.String getContextName() {
+        java.lang.Object ref = contextName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          contextName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+       * name; compared by its last segment. At most 256 characters.
+       * </pre>
+       *
+       * <code>string context_name = 1;</code>
+       * @return The bytes for contextName.
+       */
+      public com.google.protobuf.ByteString
+          getContextNameBytes() {
+        java.lang.Object ref = contextName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          contextName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+       * name; compared by its last segment. At most 256 characters.
+       * </pre>
+       *
+       * <code>string context_name = 1;</code>
+       * @param value The contextName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setContextName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        contextName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+       * name; compared by its last segment. At most 256 characters.
+       * </pre>
+       *
+       * <code>string context_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearContextName() {
+        contextName_ = getDefaultInstance().getContextName();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Name of the context, as its last segment (&lt;code&gt;c-input&lt;/code&gt;) or as the full context resource
+       * name; compared by its last segment. At most 256 characters.
+       * </pre>
+       *
+       * <code>string context_name = 1;</code>
+       * @param value The bytes for contextName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setContextNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        contextName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object parameterName_ = "";
+      /**
+       * <pre>
+       * Required. Name or display name of the parameter. At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_name = 2;</code>
+       * @return The parameterName.
+       */
+      public java.lang.String getParameterName() {
+        java.lang.Object ref = parameterName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          parameterName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Name or display name of the parameter. At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_name = 2;</code>
+       * @return The bytes for parameterName.
+       */
+      public com.google.protobuf.ByteString
+          getParameterNameBytes() {
+        java.lang.Object ref = parameterName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          parameterName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Name or display name of the parameter. At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_name = 2;</code>
+       * @param value The parameterName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setParameterName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        parameterName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Name or display name of the parameter. At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_name = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearParameterName() {
+        parameterName_ = getDefaultInstance().getParameterName();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Name or display name of the parameter. At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_name = 2;</code>
+       * @param value The bytes for parameterName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setParameterNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        parameterName_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object parameterValue_ = "";
+      /**
+       * <pre>
+       * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_value = 3;</code>
+       * @return The parameterValue.
+       */
+      public java.lang.String getParameterValue() {
+        java.lang.Object ref = parameterValue_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          parameterValue_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_value = 3;</code>
+       * @return The bytes for parameterValue.
+       */
+      public com.google.protobuf.ByteString
+          getParameterValueBytes() {
+        java.lang.Object ref = parameterValue_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          parameterValue_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_value = 3;</code>
+       * @param value The parameterValue to set.
+       * @return This builder for chaining.
+       */
+      public Builder setParameterValue(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        parameterValue_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_value = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearParameterValue() {
+        parameterValue_ = getDefaultInstance().getParameterValue();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The value the parameter must hold (its value or its original value). At most 256 characters.
+       * </pre>
+       *
+       * <code>string parameter_value = 3;</code>
+       * @param value The bytes for parameterValue to set.
+       * @return This builder for chaining.
+       */
+      public Builder setParameterValueBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        parameterValue_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeParameterValue)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeParameterValue)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeParameterValue>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeParameterValue>() {
+      @java.lang.Override
+      public CampaignOutcomeParameterValue parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeParameterValue> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeParameterValue> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeParameterValue getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface CampaignOutcomeLlmAnalysisOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+     * </pre>
+     *
+     * <code>string ccai_service_name = 1;</code>
+     * @return The ccaiServiceName.
+     */
+    java.lang.String getCcaiServiceName();
+    /**
+     * <pre>
+     * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+     * </pre>
+     *
+     * <code>string ccai_service_name = 1;</code>
+     * @return The bytes for ccaiServiceName.
+     */
+    com.google.protobuf.ByteString
+        getCcaiServiceNameBytes();
+
+    /**
+     * <pre>
+     * Required. The question asked about the conversation, 1 to 16000 characters.
+     * </pre>
+     *
+     * <code>string llm_prompt = 2;</code>
+     * @return The llmPrompt.
+     */
+    java.lang.String getLlmPrompt();
+    /**
+     * <pre>
+     * Required. The question asked about the conversation, 1 to 16000 characters.
+     * </pre>
+     *
+     * <code>string llm_prompt = 2;</code>
+     * @return The bytes for llmPrompt.
+     */
+    com.google.protobuf.ByteString
+        getLlmPromptBytes();
+  }
+  /**
+   * <pre>
+   * The prompt of a &lt;code&gt;CampaignOutcomeConfiguration.llm_analysis&lt;/code&gt; rule.
+   * </pre>
+   *
+   * Protobuf type {@code ondewo.vtsi.CampaignOutcomeLlmAnalysis}
+   */
+  public static final class CampaignOutcomeLlmAnalysis extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+      CampaignOutcomeLlmAnalysisOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 35,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        "CampaignOutcomeLlmAnalysis");
+    }
+    // Use CampaignOutcomeLlmAnalysis.newBuilder() to construct.
+    private CampaignOutcomeLlmAnalysis(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private CampaignOutcomeLlmAnalysis() {
+      ccaiServiceName_ = "";
+      llmPrompt_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder.class);
+    }
+
+    public static final int CCAI_SERVICE_NAME_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object ccaiServiceName_ = "";
+    /**
+     * <pre>
+     * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+     * </pre>
+     *
+     * <code>string ccai_service_name = 1;</code>
+     * @return The ccaiServiceName.
+     */
+    @java.lang.Override
+    public java.lang.String getCcaiServiceName() {
+      java.lang.Object ref = ccaiServiceName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        ccaiServiceName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+     * </pre>
+     *
+     * <code>string ccai_service_name = 1;</code>
+     * @return The bytes for ccaiServiceName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCcaiServiceNameBytes() {
+      java.lang.Object ref = ccaiServiceName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        ccaiServiceName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int LLM_PROMPT_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object llmPrompt_ = "";
+    /**
+     * <pre>
+     * Required. The question asked about the conversation, 1 to 16000 characters.
+     * </pre>
+     *
+     * <code>string llm_prompt = 2;</code>
+     * @return The llmPrompt.
+     */
+    @java.lang.Override
+    public java.lang.String getLlmPrompt() {
+      java.lang.Object ref = llmPrompt_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        llmPrompt_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Required. The question asked about the conversation, 1 to 16000 characters.
+     * </pre>
+     *
+     * <code>string llm_prompt = 2;</code>
+     * @return The bytes for llmPrompt.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getLlmPromptBytes() {
+      java.lang.Object ref = llmPrompt_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        llmPrompt_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ccaiServiceName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, ccaiServiceName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(llmPrompt_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, llmPrompt_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ccaiServiceName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, ccaiServiceName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(llmPrompt_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, llmPrompt_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis)) {
+        return super.equals(obj);
+      }
+      ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis other = (ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) obj;
+
+      if (!getCcaiServiceName()
+          .equals(other.getCcaiServiceName())) return false;
+      if (!getLlmPrompt()
+          .equals(other.getLlmPrompt())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CCAI_SERVICE_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getCcaiServiceName().hashCode();
+      hash = (37 * hash) + LLM_PROMPT_FIELD_NUMBER;
+      hash = (53 * hash) + getLlmPrompt().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * The prompt of a &lt;code&gt;CampaignOutcomeConfiguration.llm_analysis&lt;/code&gt; rule.
+     * </pre>
+     *
+     * Protobuf type {@code ondewo.vtsi.CampaignOutcomeLlmAnalysis}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysisOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.class, ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.Builder.class);
+      }
+
+      // Construct using ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        ccaiServiceName_ = "";
+        llmPrompt_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return ondewo.vtsi.CampaignsOuterClass.internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getDefaultInstanceForType() {
+        return ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis build() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis buildPartial() {
+        ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis result = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.ccaiServiceName_ = ccaiServiceName_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.llmPrompt_ = llmPrompt_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis) {
+          return mergeFrom((ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis other) {
+        if (other == ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis.getDefaultInstance()) return this;
+        if (!other.getCcaiServiceName().isEmpty()) {
+          ccaiServiceName_ = other.ccaiServiceName_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getLlmPrompt().isEmpty()) {
+          llmPrompt_ = other.llmPrompt_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                ccaiServiceName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                llmPrompt_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object ccaiServiceName_ = "";
+      /**
+       * <pre>
+       * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+       * </pre>
+       *
+       * <code>string ccai_service_name = 1;</code>
+       * @return The ccaiServiceName.
+       */
+      public java.lang.String getCcaiServiceName() {
+        java.lang.Object ref = ccaiServiceName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          ccaiServiceName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+       * </pre>
+       *
+       * <code>string ccai_service_name = 1;</code>
+       * @return The bytes for ccaiServiceName.
+       */
+      public com.google.protobuf.ByteString
+          getCcaiServiceNameBytes() {
+        java.lang.Object ref = ccaiServiceName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          ccaiServiceName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+       * </pre>
+       *
+       * <code>string ccai_service_name = 1;</code>
+       * @param value The ccaiServiceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCcaiServiceName(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        ccaiServiceName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+       * </pre>
+       *
+       * <code>string ccai_service_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCcaiServiceName() {
+        ccaiServiceName_ = getDefaultInstance().getCcaiServiceName();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. Resource name of the CCAI service whose LLM answers the prompt. A name, never a credential.
+       * </pre>
+       *
+       * <code>string ccai_service_name = 1;</code>
+       * @param value The bytes for ccaiServiceName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCcaiServiceNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        ccaiServiceName_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object llmPrompt_ = "";
+      /**
+       * <pre>
+       * Required. The question asked about the conversation, 1 to 16000 characters.
+       * </pre>
+       *
+       * <code>string llm_prompt = 2;</code>
+       * @return The llmPrompt.
+       */
+      public java.lang.String getLlmPrompt() {
+        java.lang.Object ref = llmPrompt_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          llmPrompt_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The question asked about the conversation, 1 to 16000 characters.
+       * </pre>
+       *
+       * <code>string llm_prompt = 2;</code>
+       * @return The bytes for llmPrompt.
+       */
+      public com.google.protobuf.ByteString
+          getLlmPromptBytes() {
+        java.lang.Object ref = llmPrompt_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          llmPrompt_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Required. The question asked about the conversation, 1 to 16000 characters.
+       * </pre>
+       *
+       * <code>string llm_prompt = 2;</code>
+       * @param value The llmPrompt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLlmPrompt(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        llmPrompt_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The question asked about the conversation, 1 to 16000 characters.
+       * </pre>
+       *
+       * <code>string llm_prompt = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLlmPrompt() {
+        llmPrompt_ = getDefaultInstance().getLlmPrompt();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required. The question asked about the conversation, 1 to 16000 characters.
+       * </pre>
+       *
+       * <code>string llm_prompt = 2;</code>
+       * @param value The bytes for llmPrompt to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLlmPromptBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        llmPrompt_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+    }
+
+    // @@protoc_insertion_point(class_scope:ondewo.vtsi.CampaignOutcomeLlmAnalysis)
+    private static final ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis();
+    }
+
+    public static ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<CampaignOutcomeLlmAnalysis>
+        PARSER = new com.google.protobuf.AbstractParser<CampaignOutcomeLlmAnalysis>() {
+      @java.lang.Override
+      public CampaignOutcomeLlmAnalysis parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<CampaignOutcomeLlmAnalysis> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<CampaignOutcomeLlmAnalysis> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public ondewo.vtsi.CampaignsOuterClass.CampaignOutcomeLlmAnalysis getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface CampaignStatisticsOrBuilder extends
       // @@protoc_insertion_point(interface_extends:ondewo.vtsi.CampaignStatistics)
       com.google.protobuf.MessageOrBuilder {
@@ -11029,28 +18743,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * Progress of a campaign. Every call of the campaign is counted in exactly one of
-   * &lt;code&gt;not_started&lt;/code&gt;, &lt;code&gt;in_progress&lt;/code&gt;, &lt;code&gt;retry_pending&lt;/code&gt;,
-   * &lt;code&gt;completed&lt;/code&gt;, &lt;code&gt;failed&lt;/code&gt; and &lt;code&gt;cancelled&lt;/code&gt;; their sum is
-   * &lt;code&gt;total&lt;/code&gt;.
-   * &lt;p&gt;Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls:
-   * 20 completed, 30 failed, 10 in progress, 40 not started):&lt;/p&gt;
-   * &lt;ul&gt;
-   * &lt;li&gt;completed = &lt;code&gt;completed&lt;/code&gt;&lt;/li&gt;
-   * &lt;li&gt;failed = &lt;code&gt;failed&lt;/code&gt; + &lt;code&gt;cancelled&lt;/code&gt; (finished without completing; a hard
-   * stop or a cancelled schedule is reported separately in &lt;code&gt;cancelled&lt;/code&gt;)&lt;/li&gt;
-   * &lt;li&gt;in progress = &lt;code&gt;in_progress&lt;/code&gt; + &lt;code&gt;retry_pending&lt;/code&gt; (started at least once and
-   * not finished: a call waiting for its next attempt is still being worked on)&lt;/li&gt;
-   * &lt;li&gt;not started = &lt;code&gt;not_started&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;Bounds: every call counter is at most the campaign&amp;apos;s number of calls, itself at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000 by default); &lt;code&gt;total_attempts&lt;/code&gt; and
-   * &lt;code&gt;answering_machine_detected&lt;/code&gt; are at most that times the attempt limit (10 by default, plus the
-   * budgets added by &lt;code&gt;RetryCampaignCalls&lt;/code&gt;), far below the &lt;code&gt;int32&lt;/code&gt; range.
-   * &lt;code&gt;total_attempts&lt;/code&gt;, &lt;code&gt;calls_retried&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; never
-   * decrease; the state buckets move as calls change state (&lt;code&gt;RetryCampaignCalls&lt;/code&gt; moves calls out of
-   * &lt;code&gt;failed&lt;/code&gt; / &lt;code&gt;cancelled&lt;/code&gt;). The statistics are computed when read, from one consistent
-   * snapshot.&lt;/p&gt;
+   * Progress of a campaign. Every call of the campaign is counted in exactly one of &lt;code&gt;not_started&lt;/code&gt;, &lt;code&gt;in_progress&lt;/code&gt;, &lt;code&gt;retry_pending&lt;/code&gt;, &lt;code&gt;completed&lt;/code&gt;, &lt;code&gt;failed&lt;/code&gt; and &lt;code&gt;cancelled&lt;/code&gt;; their sum is &lt;code&gt;total&lt;/code&gt;.
+   *
+   * Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls: 20 completed, 30 failed, 10 in progress, 40 not started):
+   *
+   * &lt;ul&gt; &lt;li&gt;completed = &lt;code&gt;completed&lt;/code&gt;&lt;/li&gt; &lt;li&gt;failed = &lt;code&gt;failed&lt;/code&gt; + &lt;code&gt;cancelled&lt;/code&gt; (finished without completing; a hard stop or a cancelled schedule is reported separately in &lt;code&gt;cancelled&lt;/code&gt;)&lt;/li&gt; &lt;li&gt;in progress = &lt;code&gt;in_progress&lt;/code&gt; + &lt;code&gt;retry_pending&lt;/code&gt; (started at least once and not finished: a call waiting for its next attempt is still being worked on)&lt;/li&gt; &lt;li&gt;not started = &lt;code&gt;not_started&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   *
+   * Bounds: every call counter is at most the campaign&amp;apos;s number of calls, itself at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000 by default); &lt;code&gt;total_attempts&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; are at most that times the attempt limit (10 by default, plus the budgets added by &lt;code&gt;RetryCampaignCalls&lt;/code&gt;), far below the &lt;code&gt;int32&lt;/code&gt; range. &lt;code&gt;total_attempts&lt;/code&gt;, &lt;code&gt;calls_retried&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; never decrease; the state buckets move as calls change state (&lt;code&gt;RetryCampaignCalls&lt;/code&gt; moves calls out of &lt;code&gt;failed&lt;/code&gt; / &lt;code&gt;cancelled&lt;/code&gt;). The statistics are computed when read, from one consistent snapshot.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CampaignStatistics}
@@ -11684,28 +19383,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * Progress of a campaign. Every call of the campaign is counted in exactly one of
-     * &lt;code&gt;not_started&lt;/code&gt;, &lt;code&gt;in_progress&lt;/code&gt;, &lt;code&gt;retry_pending&lt;/code&gt;,
-     * &lt;code&gt;completed&lt;/code&gt;, &lt;code&gt;failed&lt;/code&gt; and &lt;code&gt;cancelled&lt;/code&gt;; their sum is
-     * &lt;code&gt;total&lt;/code&gt;.
-     * &lt;p&gt;Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls:
-     * 20 completed, 30 failed, 10 in progress, 40 not started):&lt;/p&gt;
-     * &lt;ul&gt;
-     * &lt;li&gt;completed = &lt;code&gt;completed&lt;/code&gt;&lt;/li&gt;
-     * &lt;li&gt;failed = &lt;code&gt;failed&lt;/code&gt; + &lt;code&gt;cancelled&lt;/code&gt; (finished without completing; a hard
-     * stop or a cancelled schedule is reported separately in &lt;code&gt;cancelled&lt;/code&gt;)&lt;/li&gt;
-     * &lt;li&gt;in progress = &lt;code&gt;in_progress&lt;/code&gt; + &lt;code&gt;retry_pending&lt;/code&gt; (started at least once and
-     * not finished: a call waiting for its next attempt is still being worked on)&lt;/li&gt;
-     * &lt;li&gt;not started = &lt;code&gt;not_started&lt;/code&gt;&lt;/li&gt;
-     * &lt;/ul&gt;
-     * &lt;p&gt;Bounds: every call counter is at most the campaign&amp;apos;s number of calls, itself at most
-     * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000 by default); &lt;code&gt;total_attempts&lt;/code&gt; and
-     * &lt;code&gt;answering_machine_detected&lt;/code&gt; are at most that times the attempt limit (10 by default, plus the
-     * budgets added by &lt;code&gt;RetryCampaignCalls&lt;/code&gt;), far below the &lt;code&gt;int32&lt;/code&gt; range.
-     * &lt;code&gt;total_attempts&lt;/code&gt;, &lt;code&gt;calls_retried&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; never
-     * decrease; the state buckets move as calls change state (&lt;code&gt;RetryCampaignCalls&lt;/code&gt; moves calls out of
-     * &lt;code&gt;failed&lt;/code&gt; / &lt;code&gt;cancelled&lt;/code&gt;). The statistics are computed when read, from one consistent
-     * snapshot.&lt;/p&gt;
+     * Progress of a campaign. Every call of the campaign is counted in exactly one of &lt;code&gt;not_started&lt;/code&gt;, &lt;code&gt;in_progress&lt;/code&gt;, &lt;code&gt;retry_pending&lt;/code&gt;, &lt;code&gt;completed&lt;/code&gt;, &lt;code&gt;failed&lt;/code&gt; and &lt;code&gt;cancelled&lt;/code&gt;; their sum is &lt;code&gt;total&lt;/code&gt;.
+     *
+     * Read as the four buckets "completed / failed / in progress / not started" (e.g. 100 calls: 20 completed, 30 failed, 10 in progress, 40 not started):
+     *
+     * &lt;ul&gt; &lt;li&gt;completed = &lt;code&gt;completed&lt;/code&gt;&lt;/li&gt; &lt;li&gt;failed = &lt;code&gt;failed&lt;/code&gt; + &lt;code&gt;cancelled&lt;/code&gt; (finished without completing; a hard stop or a cancelled schedule is reported separately in &lt;code&gt;cancelled&lt;/code&gt;)&lt;/li&gt; &lt;li&gt;in progress = &lt;code&gt;in_progress&lt;/code&gt; + &lt;code&gt;retry_pending&lt;/code&gt; (started at least once and not finished: a call waiting for its next attempt is still being worked on)&lt;/li&gt; &lt;li&gt;not started = &lt;code&gt;not_started&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+     *
+     * Bounds: every call counter is at most the campaign&amp;apos;s number of calls, itself at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000 by default); &lt;code&gt;total_attempts&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; are at most that times the attempt limit (10 by default, plus the budgets added by &lt;code&gt;RetryCampaignCalls&lt;/code&gt;), far below the &lt;code&gt;int32&lt;/code&gt; range. &lt;code&gt;total_attempts&lt;/code&gt;, &lt;code&gt;calls_retried&lt;/code&gt; and &lt;code&gt;answering_machine_detected&lt;/code&gt; never decrease; the state buckets move as calls change state (&lt;code&gt;RetryCampaignCalls&lt;/code&gt; moves calls out of &lt;code&gt;failed&lt;/code&gt; / &lt;code&gt;cancelled&lt;/code&gt;). The statistics are computed when read, from one consistent snapshot.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CampaignStatistics}
@@ -19894,8 +27578,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -19907,8 +27596,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -19920,8 +27614,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -19994,34 +27693,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * Assigns the callers of an &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;
-   * request to a campaign. The calls are NOT started by the request itself but added to the
-   * campaign, which starts them under its &lt;code&gt;max_parallel_calls&lt;/code&gt; limit.
-   * &lt;p&gt;The whole request is applied atomically: either the campaign (when new), every campaign call
-   * and every scheduled caller of the request are stored, or nothing is.&lt;/p&gt;
-   * &lt;p&gt;Effect per state of an EXISTING campaign: &lt;code&gt;CREATED&lt;/code&gt;, &lt;code&gt;RUNNING&lt;/code&gt;,
-   * &lt;code&gt;STOPPING&lt;/code&gt;, &lt;code&gt;STOPPED&lt;/code&gt;, &lt;code&gt;HARD_STOPPING&lt;/code&gt; and
-   * &lt;code&gt;HARD_STOPPED&lt;/code&gt; accept the calls as &lt;code&gt;NOT_STARTED&lt;/code&gt; and keep their state (a
-   * stopped campaign runs them after &lt;code&gt;ResumeCampaign&lt;/code&gt;; see &lt;code&gt;start_mode&lt;/code&gt; for
-   * &lt;code&gt;CREATED&lt;/code&gt;); &lt;code&gt;COMPLETED&lt;/code&gt; accepts them and becomes &lt;code&gt;RUNNING&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors, as gRPC status codes of the &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; RPC: &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown
-   * &lt;code&gt;campaign_name&lt;/code&gt; / &lt;code&gt;display_name&lt;/code&gt;
-   * or a campaign deleted while the request ran; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a campaign of
-   * another project, an invalid &lt;code&gt;new_campaign&lt;/code&gt; (an output-only field set, a value out of
-   * range) or an invalid caller entry (the message names its index); &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;new_campaign.display_name&lt;/code&gt; used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when
-   * the campaign would exceed the server&amp;apos;s maximum number of calls per campaign.&lt;/p&gt;
-   * &lt;p&gt;The project of the campaign is the project of the enclosing request:
-   * &lt;code&gt;AddCallersToCampaignRequest.vtsi_project_name&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaignRequest.vtsi_project_name&lt;/code&gt;. It is where a new campaign is
-   * created, where &lt;code&gt;display_name&lt;/code&gt; is resolved, and the project a &lt;code&gt;campaign_name&lt;/code&gt;
-   * must belong to.&lt;/p&gt;
-   * &lt;p&gt;Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the
-   * campaign&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-   * with the entry&amp;apos;s own config merged over it (see
-   * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;), so an entry may leave out what the campaign
-   * supplies.&lt;/p&gt;
+   * Assigns the callers of an &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request to a campaign. The calls are NOT started by the request itself but added to the campaign, which starts them under its &lt;code&gt;max_parallel_calls&lt;/code&gt; limit.
+   *
+   * The whole request is applied atomically: either the campaign (when new), every campaign call and every scheduled caller of the request are stored, or nothing is.
+   *
+   * Effect per state of an EXISTING campaign: &lt;code&gt;CREATED&lt;/code&gt;, &lt;code&gt;RUNNING&lt;/code&gt;, &lt;code&gt;STOPPING&lt;/code&gt;, &lt;code&gt;STOPPED&lt;/code&gt;, &lt;code&gt;HARD_STOPPING&lt;/code&gt; and &lt;code&gt;HARD_STOPPED&lt;/code&gt; accept the calls as &lt;code&gt;NOT_STARTED&lt;/code&gt; and keep their state (a stopped campaign runs them after &lt;code&gt;ResumeCampaign&lt;/code&gt;; see &lt;code&gt;start_mode&lt;/code&gt; for &lt;code&gt;CREATED&lt;/code&gt;); &lt;code&gt;COMPLETED&lt;/code&gt; accepts them and becomes &lt;code&gt;RUNNING&lt;/code&gt;.
+   *
+   * Errors, as gRPC status codes of the &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; RPC: &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown &lt;code&gt;campaign_name&lt;/code&gt; / &lt;code&gt;display_name&lt;/code&gt; or a campaign deleted while the request ran; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a campaign of another project, an invalid &lt;code&gt;new_campaign&lt;/code&gt; (an output-only field set, a value out of range) or an invalid caller entry (the message names its index); &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;new_campaign.display_name&lt;/code&gt; used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the campaign would exceed the server&amp;apos;s maximum number of calls per campaign.
+   *
+   * The project of the campaign is the project of the enclosing request: &lt;code&gt;AddCallersToCampaignRequest.vtsi_project_name&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaignRequest.vtsi_project_name&lt;/code&gt;. It is where a new campaign is created, where &lt;code&gt;display_name&lt;/code&gt; is resolved, and the project a &lt;code&gt;campaign_name&lt;/code&gt; must belong to.
+   *
+   * Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the campaign&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; with the entry&amp;apos;s own config merged over it (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;), so an entry may leave out what the campaign supplies.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CampaignAssignment}
@@ -20179,8 +27861,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20195,8 +27882,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20214,8 +27906,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
      * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+     * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+     * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+     * later call of the campaign exactly as described at
+     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+     * with them merged in.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20542,34 +28239,17 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * Assigns the callers of an &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;
-     * request to a campaign. The calls are NOT started by the request itself but added to the
-     * campaign, which starts them under its &lt;code&gt;max_parallel_calls&lt;/code&gt; limit.
-     * &lt;p&gt;The whole request is applied atomically: either the campaign (when new), every campaign call
-     * and every scheduled caller of the request are stored, or nothing is.&lt;/p&gt;
-     * &lt;p&gt;Effect per state of an EXISTING campaign: &lt;code&gt;CREATED&lt;/code&gt;, &lt;code&gt;RUNNING&lt;/code&gt;,
-     * &lt;code&gt;STOPPING&lt;/code&gt;, &lt;code&gt;STOPPED&lt;/code&gt;, &lt;code&gt;HARD_STOPPING&lt;/code&gt; and
-     * &lt;code&gt;HARD_STOPPED&lt;/code&gt; accept the calls as &lt;code&gt;NOT_STARTED&lt;/code&gt; and keep their state (a
-     * stopped campaign runs them after &lt;code&gt;ResumeCampaign&lt;/code&gt;; see &lt;code&gt;start_mode&lt;/code&gt; for
-     * &lt;code&gt;CREATED&lt;/code&gt;); &lt;code&gt;COMPLETED&lt;/code&gt; accepts them and becomes &lt;code&gt;RUNNING&lt;/code&gt;.&lt;/p&gt;
-     * &lt;p&gt;Errors, as gRPC status codes of the &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; RPC: &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown
-     * &lt;code&gt;campaign_name&lt;/code&gt; / &lt;code&gt;display_name&lt;/code&gt;
-     * or a campaign deleted while the request ran; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a campaign of
-     * another project, an invalid &lt;code&gt;new_campaign&lt;/code&gt; (an output-only field set, a value out of
-     * range) or an invalid caller entry (the message names its index); &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-     * &lt;code&gt;new_campaign.display_name&lt;/code&gt; used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when
-     * the campaign would exceed the server&amp;apos;s maximum number of calls per campaign.&lt;/p&gt;
-     * &lt;p&gt;The project of the campaign is the project of the enclosing request:
-     * &lt;code&gt;AddCallersToCampaignRequest.vtsi_project_name&lt;/code&gt; /
-     * &lt;code&gt;AddScheduledCallersToCampaignRequest.vtsi_project_name&lt;/code&gt;. It is where a new campaign is
-     * created, where &lt;code&gt;display_name&lt;/code&gt; is resolved, and the project a &lt;code&gt;campaign_name&lt;/code&gt;
-     * must belong to.&lt;/p&gt;
-     * &lt;p&gt;Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the
-     * campaign&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * with the entry&amp;apos;s own config merged over it (see
-     * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;), so an entry may leave out what the campaign
-     * supplies.&lt;/p&gt;
+     * Assigns the callers of an &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request to a campaign. The calls are NOT started by the request itself but added to the campaign, which starts them under its &lt;code&gt;max_parallel_calls&lt;/code&gt; limit.
+     *
+     * The whole request is applied atomically: either the campaign (when new), every campaign call and every scheduled caller of the request are stored, or nothing is.
+     *
+     * Effect per state of an EXISTING campaign: &lt;code&gt;CREATED&lt;/code&gt;, &lt;code&gt;RUNNING&lt;/code&gt;, &lt;code&gt;STOPPING&lt;/code&gt;, &lt;code&gt;STOPPED&lt;/code&gt;, &lt;code&gt;HARD_STOPPING&lt;/code&gt; and &lt;code&gt;HARD_STOPPED&lt;/code&gt; accept the calls as &lt;code&gt;NOT_STARTED&lt;/code&gt; and keep their state (a stopped campaign runs them after &lt;code&gt;ResumeCampaign&lt;/code&gt;; see &lt;code&gt;start_mode&lt;/code&gt; for &lt;code&gt;CREATED&lt;/code&gt;); &lt;code&gt;COMPLETED&lt;/code&gt; accepts them and becomes &lt;code&gt;RUNNING&lt;/code&gt;.
+     *
+     * Errors, as gRPC status codes of the &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; RPC: &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown &lt;code&gt;campaign_name&lt;/code&gt; / &lt;code&gt;display_name&lt;/code&gt; or a campaign deleted while the request ran; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a campaign of another project, an invalid &lt;code&gt;new_campaign&lt;/code&gt; (an output-only field set, a value out of range) or an invalid caller entry (the message names its index); &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;new_campaign.display_name&lt;/code&gt; used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the campaign would exceed the server&amp;apos;s maximum number of calls per campaign.
+     *
+     * The project of the campaign is the project of the enclosing request: &lt;code&gt;AddCallersToCampaignRequest.vtsi_project_name&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaignRequest.vtsi_project_name&lt;/code&gt;. It is where a new campaign is created, where &lt;code&gt;display_name&lt;/code&gt; is resolved, and the project a &lt;code&gt;campaign_name&lt;/code&gt; must belong to.
+     *
+     * Every caller entry of the request is validated against its EFFECTIVE configuration, i.e. the campaign&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; with the entry&amp;apos;s own config merged over it (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;), so an entry may leave out what the campaign supplies.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CampaignAssignment}
@@ -20901,8 +28581,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20917,8 +28602,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20943,8 +28633,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20967,8 +28662,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -20989,8 +28689,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -21020,8 +28725,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -21047,8 +28757,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -21061,8 +28776,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -21083,8 +28803,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * Create a new campaign with these settings, in the enclosing request&amp;apos;s project, and add the
        * calls to it. Only &lt;code&gt;display_name&lt;/code&gt;, &lt;code&gt;max_parallel_calls&lt;/code&gt;,
        * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt; are read; output-only fields
-       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset.
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt; are read; output-only fields
+       * (&lt;code&gt;calling_window.next_window_start&lt;/code&gt; included) must be unset. Its call defaults are
+       * checked as on &lt;code&gt;CreateCampaign&lt;/code&gt; and then apply to the calls of this request and to every
+       * later call of the campaign exactly as described at
+       * &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;; the entries of this request are validated
+       * with them merged in.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign new_campaign = 2;</code>
@@ -21403,7 +29128,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -21414,7 +29145,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -21425,7 +29162,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -21529,8 +29272,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign"&gt;Campaigns.CreateCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign"&gt;Campaigns.CreateCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CreateCampaignRequest}
@@ -21632,7 +29374,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -21646,7 +29394,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -21660,7 +29414,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
      * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+     * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+     * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+     * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+     * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+     * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
      * </pre>
      *
      * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22007,8 +29767,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign"&gt;Campaigns.CreateCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CreateCampaign"&gt;Campaigns.CreateCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CreateCampaignRequest}
@@ -22317,7 +30076,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22330,7 +30095,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22347,7 +30118,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22369,7 +30146,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22389,7 +30172,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22416,7 +30205,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22435,7 +30230,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22449,7 +30250,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -22466,7 +30273,13 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * The campaign to create. Output-only fields must be unset. &lt;code&gt;campaign_common_services_config&lt;/code&gt;
        * and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; may be set: they become the defaults of every call of
-       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;).
+       * the campaign (see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;): every call added later takes
+       * each setting from them unless its own entry sets it, and a setting neither sets inherits the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in default. Only what
+       * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; sets is checked here (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the
+       * field); &lt;code&gt;campaign_common_services_config&lt;/code&gt; is checked with each call when calls are added, so
+       * an out-of-range value in it is refused by &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
+       * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;, not by this RPC.
        * </pre>
        *
        * <code>.ondewo.vtsi.Campaign campaign = 2;</code>
@@ -23070,8 +30883,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaign"&gt;Campaigns.GetCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaign"&gt;Campaigns.GetCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetCampaignRequest}
@@ -23619,8 +31431,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaign"&gt;Campaigns.GetCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaign"&gt;Campaigns.GetCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetCampaignRequest}
@@ -24512,7 +32323,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24541,6 +32354,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -24554,7 +32384,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24583,6 +32415,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -24596,7 +32445,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24625,6 +32476,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -24681,8 +32549,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign"&gt;Campaigns.UpdateCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign"&gt;Campaigns.UpdateCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateCampaignRequest}
@@ -24777,7 +32644,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24806,6 +32675,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -24822,7 +32708,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24851,6 +32739,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -24867,7 +32772,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
      * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
      * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+     * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+     * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+     * list (a path below it is rejected). An empty mask, or an unknown, output-only
      * or immutable path (a nested path is checked against the message type it names), is rejected
      * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
      * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -24896,6 +32803,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
      * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
      * &lt;/ul&gt;
+     * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+     * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+     * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+     * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+     * default again. Example: path
+     * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+     * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+     * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+     * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+     * the whole voice interaction default with the one sent, dropping every setting the request does not
+     * carry.&lt;/p&gt;
+     * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+     * retries included; a call already running keeps the configuration it was started with, and an idle
+     * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+     * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+     * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+     * configuration invalid fails that call without a retry.&lt;/p&gt;
      * </pre>
      *
      * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25164,8 +33088,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign"&gt;Campaigns.UpdateCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.UpdateCampaign"&gt;Campaigns.UpdateCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateCampaignRequest}
@@ -25540,7 +33463,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25569,6 +33494,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25584,7 +33526,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25613,6 +33557,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25632,7 +33593,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25661,6 +33624,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25685,7 +33665,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25714,6 +33696,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25736,7 +33735,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25765,6 +33766,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25794,7 +33812,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25823,6 +33843,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25844,7 +33881,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25873,6 +33912,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25889,7 +33945,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25918,6 +33976,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -25937,7 +34012,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
        * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, the last two also as any nested sub-path (e.g.
        * &lt;code&gt;campaign_common_services_config.nlu_vtsi_config.agent_name&lt;/code&gt;,
-       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;). An empty mask, or an unknown, output-only
+       * &lt;code&gt;campaign_sip_caller_config.sip_headers&lt;/code&gt;), &lt;code&gt;calling_window&lt;/code&gt; (see
+       * &lt;code&gt;Campaign.calling_window&lt;/code&gt;) and &lt;code&gt;outcome_configurations&lt;/code&gt;, which replaces the whole
+       * list (a path below it is rejected). An empty mask, or an unknown, output-only
        * or immutable path (a nested path is checked against the message type it names), is rejected
        * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the path. A path in the mask with an unset value
        * writes the create default (&lt;code&gt;display_name&lt;/code&gt; empty writes
@@ -25966,6 +34043,23 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it: name the repeated or map field itself;&lt;/li&gt;
        * &lt;li&gt;a path and a sub-path of it in the same mask act as the shorter path alone.&lt;/li&gt;
        * &lt;/ul&gt;
+       * &lt;p&gt;For the &lt;code&gt;optional&lt;/code&gt; call-behaviour settings this gives a precise way to change one of them
+       * for the whole campaign: a path naming the setting with a value in &lt;code&gt;campaign&lt;/code&gt; SETS it for
+       * every call that does not set its own; the same path with the setting left unset in &lt;code&gt;campaign&lt;/code&gt;
+       * CLEARS it, so the calls inherit the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting or the built-in
+       * default again. Example: path
+       * &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;
+       * with &lt;code&gt;enabled: true&lt;/code&gt; makes every later call of the campaign interruptible and leaves every
+       * other stored setting as it is; the same path with &lt;code&gt;enabled&lt;/code&gt; unset removes the campaign&amp;apos;s
+       * choice. The path &lt;code&gt;campaign_common_services_config.voice_interaction_config&lt;/code&gt; instead REPLACES
+       * the whole voice interaction default with the one sent, dropping every setting the request does not
+       * carry.&lt;/p&gt;
+       * &lt;p&gt;Effect on calls: a changed default applies to every campaign call dispatched after the update, its
+       * retries included; a call already running keeps the configuration it was started with, and an idle
+       * pooled caller is reused only while a call&amp;apos;s new effective configuration is the one that caller
+       * runs. &lt;code&gt;campaign_common_services_config&lt;/code&gt; is not validated here but with each call, when
+       * calls are added and again at dispatch: an update that makes a waiting call&amp;apos;s effective
+       * configuration invalid fails that call without a retry.&lt;/p&gt;
        * </pre>
        *
        * <code>.google.protobuf.FieldMask update_mask = 2;</code>
@@ -26412,8 +34506,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteCampaignRequest}
@@ -26982,8 +35075,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteCampaignRequest}
@@ -27918,8 +36010,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteCampaignResponse}
@@ -28225,8 +36316,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.DeleteCampaign"&gt;Campaigns.DeleteCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteCampaignResponse}
@@ -30909,9 +38999,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -30928,9 +39019,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -30947,9 +39039,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -30987,8 +39080,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCampaignsRequest}
@@ -31211,9 +39303,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -31233,9 +39326,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -31255,9 +39349,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
      * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
      * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-     * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-     * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-     * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+     * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+     * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+     * names either of the caller fields, the page holds at most 20 campaigns: a larger
      * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
      * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -31533,8 +39628,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCampaignsRequest}
@@ -32189,9 +40283,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32210,9 +40305,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32235,9 +40331,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32265,9 +40362,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32293,9 +40391,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32328,9 +40427,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32355,9 +40455,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32377,9 +40478,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32402,9 +40504,10 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * relative to the &lt;code&gt;Campaign&lt;/code&gt; message (no &lt;code&gt;campaigns.&lt;/code&gt; prefix), as in
        * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;.
        * &lt;code&gt;name&lt;/code&gt; is always populated. Unset or empty returns every field EXCEPT
-       * &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt;, which are populated only when
-       * the mask names them explicitly (a page of full caller lists could exceed gRPC&amp;apos;s default 4 MiB message
-       * limit). When the mask names either of them, the page holds at most 20 campaigns: a larger
+       * &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+       * &lt;code&gt;outcome_configurations&lt;/code&gt;, which are populated only when the mask names them explicitly (a page
+       * of full caller lists or outcome lists could exceed gRPC&amp;apos;s default 4 MiB message limit). When the mask
+       * names either of the caller fields, the page holds at most 20 campaigns: a larger
        * &lt;code&gt;page_size&lt;/code&gt; is clamped to 20 (not rejected). For the complete, paginated callers of one
        * campaign use &lt;code&gt;Calls.ListCallers&lt;/code&gt; with the campaign selector. An unknown path is rejected with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Not part of the paging contract: a &lt;code&gt;page_token&lt;/code&gt; stays
@@ -32635,8 +40738,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCampaignsResponse}
@@ -32970,8 +41072,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaigns"&gt;Campaigns.ListCampaigns&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCampaignsResponse}
@@ -33730,8 +41831,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics"&gt;Campaigns.GetCampaignStatistics&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics"&gt;Campaigns.GetCampaignStatistics&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetCampaignStatisticsRequest}
@@ -34203,8 +42303,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics"&gt;Campaigns.GetCampaignStatistics&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignStatistics"&gt;Campaigns.GetCampaignStatistics&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetCampaignStatisticsRequest}
@@ -35351,8 +43450,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCampaignCallsRequest}
@@ -36679,8 +44777,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCampaignCallsRequest}
@@ -39434,8 +47531,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCampaignCallsResponse}
@@ -39769,8 +47865,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ListCampaignCalls"&gt;Campaigns.ListCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCampaignCallsResponse}
@@ -40571,8 +48666,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.StartCampaign"&gt;Campaigns.StartCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StartCampaign"&gt;Campaigns.StartCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StartCampaignRequest}
@@ -41114,8 +49208,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.StartCampaign"&gt;Campaigns.StartCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StartCampaign"&gt;Campaigns.StartCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StartCampaignRequest}
@@ -42095,8 +50188,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.StopCampaign"&gt;Campaigns.StopCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StopCampaign"&gt;Campaigns.StopCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StopCampaignRequest}
@@ -42638,8 +50730,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.StopCampaign"&gt;Campaigns.StopCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StopCampaign"&gt;Campaigns.StopCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StopCampaignRequest}
@@ -43619,8 +51710,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign"&gt;Campaigns.HardStopCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign"&gt;Campaigns.HardStopCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.HardStopCampaignRequest}
@@ -44162,8 +52252,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign"&gt;Campaigns.HardStopCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.HardStopCampaign"&gt;Campaigns.HardStopCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.HardStopCampaignRequest}
@@ -45143,8 +53232,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign"&gt;Campaigns.ResumeCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign"&gt;Campaigns.ResumeCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ResumeCampaignRequest}
@@ -45686,8 +53774,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign"&gt;Campaigns.ResumeCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.ResumeCampaign"&gt;Campaigns.ResumeCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ResumeCampaignRequest}
@@ -46741,8 +54828,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCampaignStatusRequest}
@@ -47326,8 +55412,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCampaignStatusRequest}
@@ -48356,7 +56441,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48367,7 +56453,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48377,7 +56464,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48387,7 +56475,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48398,7 +56487,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48550,8 +56640,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCampaignStatusResponse}
@@ -48608,7 +56697,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48621,7 +56711,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48635,7 +56726,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48648,7 +56740,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -48661,7 +56754,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
      * <pre>
      * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
      * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-     * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+     * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+     * &lt;code&gt;GetCampaign&lt;/code&gt;.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49119,8 +57213,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.StreamCampaignStatus"&gt;Campaigns.StreamCampaignStatus&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCampaignStatusResponse}
@@ -49435,7 +57528,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49451,7 +57545,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49467,7 +57562,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49483,7 +57579,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49506,7 +57603,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49526,7 +57624,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49548,7 +57647,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49571,7 +57671,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49591,7 +57692,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49611,7 +57713,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49632,7 +57735,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49651,7 +57755,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49670,7 +57775,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49683,7 +57789,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49699,7 +57806,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49716,7 +57824,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49729,7 +57838,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -49743,7 +57853,8 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
        * <pre>
        * Campaigns that changed (every matching campaign in the snapshot), with their statistics. The call
        * defaults &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;
-       * are always left unset here; read them with &lt;code&gt;GetCampaign&lt;/code&gt;.
+       * and &lt;code&gt;outcome_configurations&lt;/code&gt; are always left unset here; read them with
+       * &lt;code&gt;GetCampaign&lt;/code&gt;.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.Campaign campaigns = 1;</code>
@@ -50590,8 +58701,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall"&gt;Campaigns.GetCampaignCall&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall"&gt;Campaigns.GetCampaignCall&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetCampaignCallRequest}
@@ -50949,8 +59059,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall"&gt;Campaigns.GetCampaignCall&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.GetCampaignCall"&gt;Campaigns.GetCampaignCall&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetCampaignCallRequest}
@@ -51615,8 +59724,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * One campaign call a &lt;code&gt;CancelCampaignCalls&lt;/code&gt; / &lt;code&gt;RetryCampaignCalls&lt;/code&gt; request did not act on,
-   * and why. A refusal is a result, not an error.
+   * One campaign call a &lt;code&gt;CancelCampaignCalls&lt;/code&gt; / &lt;code&gt;RetryCampaignCalls&lt;/code&gt; request did not act on, and why. A refusal is a result, not an error.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CampaignCallRefusal}
@@ -51977,8 +60085,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * One campaign call a &lt;code&gt;CancelCampaignCalls&lt;/code&gt; / &lt;code&gt;RetryCampaignCalls&lt;/code&gt; request did not act on,
-     * and why. A refusal is a result, not an error.
+     * One campaign call a &lt;code&gt;CancelCampaignCalls&lt;/code&gt; / &lt;code&gt;RetryCampaignCalls&lt;/code&gt; request did not act on, and why. A refusal is a result, not an error.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CampaignCallRefusal}
@@ -52704,8 +60811,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CancelCampaignCallsRequest}
@@ -53382,8 +61488,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CancelCampaignCallsRequest}
@@ -54568,8 +62673,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CancelCampaignCallsResponse}
@@ -55011,8 +63115,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CancelCampaignCalls"&gt;Campaigns.CancelCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CancelCampaignCallsResponse}
@@ -56178,8 +64281,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RetryCampaignCallsRequest}
@@ -56935,8 +65037,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RetryCampaignCallsRequest}
@@ -58387,8 +66488,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RetryCampaignCallsResponse}
@@ -58869,8 +66969,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Campaigns.RetryCampaignCalls"&gt;Campaigns.RetryCampaignCalls&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RetryCampaignCallsResponse}
@@ -60122,8 +68221,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign"&gt;Campaigns.CloneCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign"&gt;Campaigns.CloneCampaign&lt;/a&gt;.
+   *
+   * The clone gets the source&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; as they are stored, credentials included, so its calls behave as the source&amp;apos;s calls would; change a setting of the clone afterwards with &lt;code&gt;UpdateCampaign&lt;/code&gt;. A copied call keeps its own stored entry, whose own settings still win over the clone&amp;apos;s defaults.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CloneCampaignRequest}
@@ -60922,8 +69022,9 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign"&gt;Campaigns.CloneCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Campaigns.CloneCampaign"&gt;Campaigns.CloneCampaign&lt;/a&gt;.
+     *
+     * The clone gets the source&amp;apos;s &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; as they are stored, credentials included, so its calls behave as the source&amp;apos;s calls would; change a setting of the clone afterwards with &lt;code&gt;UpdateCampaign&lt;/code&gt;. A copied call keeps its own stored entry, whose own settings still win over the clone&amp;apos;s defaults.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CloneCampaignRequest}
@@ -62275,6 +70376,36 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_ondewo_vtsi_CallingWindowSlot_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeIntents_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeIntent_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeRegex_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ondewo_vtsi_CampaignStatistics_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -62427,7 +70558,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       "si\032\036google/protobuf/duration.proto\032 goog" +
       "le/protobuf/field_mask.proto\032\037google/pro" +
       "tobuf/timestamp.proto\032\024ondewo/sip/sip.pr" +
-      "oto\032\036ondewo/vtsi/call_configs.proto\"\372\006\n\010" +
+      "oto\032\036ondewo/vtsi/call_configs.proto\"\305\007\n\010" +
       "Campaign\022\014\n\004name\030\001 \001(\t\022\023\n\013campaign_id\030\002 " +
       "\001(\t\022\031\n\021vtsi_project_name\030\003 \001(\t\022\024\n\014displa" +
       "y_name\030\004 \001(\t\022\032\n\022max_parallel_calls\030\005 \001(\005" +
@@ -62450,259 +70581,287 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       "\022\"\n\032campaign_callers_truncated\030\025 \001(\010\022:\n\016" +
       "calling_window\030\026 \001(\0132\".ondewo.vtsi.Campa" +
       "ignCallingWindow\022\036\n\026outside_calling_wind" +
-      "ow\030\027 \001(\010\"\220\001\n\025CampaignCallingWindow\022\021\n\tti" +
-      "me_zone\030\001 \001(\t\022-\n\005slots\030\002 \003(\0132\036.ondewo.vt" +
-      "si.CallingWindowSlot\0225\n\021next_window_star" +
-      "t\030\003 \001(\0132\032.google.protobuf.Timestamp\"w\n\021C" +
-      "allingWindowSlot\0228\n\013day_of_week\030\001 \001(\0162#." +
-      "ondewo.vtsi.CallingWindowDayOfWeek\022\024\n\014st" +
-      "art_minute\030\002 \001(\005\022\022\n\nend_minute\030\003 \001(\005\"\370\002\n" +
-      "\022CampaignStatistics\022\025\n\rcampaign_name\030\001 \001" +
-      "(\t\022\r\n\005total\030\002 \001(\005\022\023\n\013not_started\030\003 \001(\005\022\023" +
-      "\n\013in_progress\030\004 \001(\005\022\025\n\rretry_pending\030\005 \001" +
-      "(\005\022\021\n\tcompleted\030\006 \001(\005\022\016\n\006failed\030\007 \001(\005\022\021\n" +
-      "\tcancelled\030\010 \001(\005\022\026\n\016total_attempts\030\t \001(\005" +
-      "\022\030\n\020progress_percent\030\n \001(\002\022\031\n\021scheduled_" +
-      "not_due\030\013 \001(\005\022\025\n\rcalls_retried\030\014 \001(\005\022=\n\032" +
-      "average_connected_duration\030\r \001(\0132\031.googl" +
-      "e.protobuf.Duration\022\"\n\032answering_machine" +
-      "_detected\030\016 \001(\005\"\337\002\n\023CampaignCallAttempt\022" +
-      "\026\n\016attempt_number\030\001 \001(\005\022\023\n\013caller_name\030\002" +
-      " \001(\t\022\021\n\tcall_name\030\003 \001(\t\022.\n\nstart_time\030\004 " +
-      "\001(\0132\032.google.protobuf.Timestamp\022,\n\010end_t" +
-      "ime\030\005 \001(\0132\032.google.protobuf.Timestamp\0228\n" +
-      "\007outcome\030\006 \001(\0162\'.ondewo.vtsi.CampaignCal" +
-      "lAttemptOutcome\0229\n\017sip_status_type\030\007 \001(\016" +
-      "2 .ondewo.sip.SipStatus.StatusType\022\036\n\026si" +
-      "p_status_description\030\010 \001(\t\022\025\n\rerror_mess" +
-      "age\030\t \001(\t\"\300\006\n\014CampaignCall\022\014\n\004name\030\001 \001(\t" +
-      "\022\025\n\rcampaign_name\030\002 \001(\t\022\020\n\010position\030\003 \001(" +
-      "\005\022-\n\005state\030\004 \001(\0162\036.ondewo.vtsi.CampaignC" +
-      "allState\022\024\n\014phone_number\030\005 \001(\t\022/\n\006source" +
-      "\030\006 \001(\0162\037.ondewo.vtsi.CampaignCallSource\022" +
-      "\035\n\025scheduled_caller_name\030\007 \001(\t\0222\n\016schedu" +
-      "led_time\030\010 \001(\0132\032.google.protobuf.Timesta" +
-      "mp\022\020\n\010attempts\030\t \001(\005\022\024\n\014max_attempts\030\n \001" +
-      "(\005\022\023\n\013caller_name\030\013 \001(\t\022\021\n\tcall_name\030\014 \001" +
-      "(\t\0229\n\017sip_status_type\030\r \001(\0162 .ondewo.sip" +
-      ".SipStatus.StatusType\022\036\n\026sip_status_desc" +
-      "ription\030\016 \001(\t\022\022\n\nlast_error\030\017 \001(\t\0225\n\021nex" +
-      "t_attempt_time\030\020 \001(\0132\032.google.protobuf.T" +
-      "imestamp\0226\n\022first_attempt_time\030\021 \001(\0132\032.g" +
-      "oogle.protobuf.Timestamp\0225\n\021last_attempt" +
-      "_time\030\022 \001(\0132\032.google.protobuf.Timestamp\022" +
-      "/\n\013finish_time\030\023 \001(\0132\032.google.protobuf.T" +
-      "imestamp\022.\n\ncreated_at\030\024 \001(\0132\032.google.pr" +
-      "otobuf.Timestamp\022/\n\013modified_at\030\025 \001(\0132\032." +
-      "google.protobuf.Timestamp\0229\n\017attempt_his" +
-      "tory\030\026 \003(\0132 .ondewo.vtsi.CampaignCallAtt" +
-      "empt\"\332\001\n\022CampaignAssignment\022\027\n\rcampaign_" +
-      "name\030\001 \001(\tH\000\022-\n\014new_campaign\030\002 \001(\0132\025.ond" +
-      "ewo.vtsi.CampaignH\000\022\026\n\014display_name\030\005 \001(" +
-      "\tH\000\0222\n\nstart_mode\030\003 \001(\0162\036.ondewo.vtsi.Ca" +
-      "mpaignStartModeB\023\n\021campaign_selectorJ\004\010\004" +
-      "\020\005R\025campaign_display_name\"\244\001\n\025CreateCamp" +
-      "aignRequest\022\031\n\021vtsi_project_name\030\001 \001(\t\022\'" +
-      "\n\010campaign\030\002 \001(\0132\025.ondewo.vtsi.Campaign\022" +
-      ".\n\nfield_mask\030\003 \001(\0132\032.google.protobuf.Fi" +
-      "eldMask\022\027\n\017idempotency_key\030\004 \001(\t\"\231\001\n\022Get" +
+      "ow\030\027 \001(\010\022I\n\026outcome_configurations\030\030 \003(\013" +
+      "2).ondewo.vtsi.CampaignOutcomeConfigurat" +
+      "ion\"\220\001\n\025CampaignCallingWindow\022\021\n\ttime_zo" +
+      "ne\030\001 \001(\t\022-\n\005slots\030\002 \003(\0132\036.ondewo.vtsi.Ca" +
+      "llingWindowSlot\0225\n\021next_window_start\030\003 \001" +
+      "(\0132\032.google.protobuf.Timestamp\"w\n\021Callin" +
+      "gWindowSlot\0228\n\013day_of_week\030\001 \001(\0162#.ondew" +
+      "o.vtsi.CallingWindowDayOfWeek\022\024\n\014start_m" +
+      "inute\030\002 \001(\005\022\022\n\nend_minute\030\003 \001(\005\"\311\003\n\034Camp" +
+      "aignOutcomeConfiguration\022\024\n\014display_name" +
+      "\030\001 \001(\t\022<\n\013aggregation\030\002 \001(\0162\'.ondewo.vts" +
+      "i.CampaignOutcomeAggregation\022?\n\020specific" +
+      "_intents\030\003 \001(\0132#.ondewo.vtsi.CampaignOut" +
+      "comeIntentsH\000\022=\n\020regex_user_input\030\004 \001(\0132" +
+      "!.ondewo.vtsi.CampaignOutcomeRegexH\000\022=\n\020" +
+      "regex_bot_answer\030\005 \001(\0132!.ondewo.vtsi.Cam" +
+      "paignOutcomeRegexH\000\022M\n\027matched_parameter" +
+      "_value\030\006 \001(\0132*.ondewo.vtsi.CampaignOutco" +
+      "meParameterValueH\000\022?\n\014llm_analysis\030\007 \001(\013" +
+      "2\'.ondewo.vtsi.CampaignOutcomeLlmAnalysi" +
+      "sH\000B\006\n\004rule\"M\n\026CampaignOutcomeIntents\0223\n" +
+      "\007intents\030\001 \003(\0132\".ondewo.vtsi.CampaignOut" +
+      "comeIntent\";\n\025CampaignOutcomeIntent\022\014\n\004n" +
+      "ame\030\001 \001(\t\022\024\n\014display_name\030\002 \001(\t\"\'\n\024Campa" +
+      "ignOutcomeRegex\022\017\n\007pattern\030\001 \001(\t\"f\n\035Camp" +
+      "aignOutcomeParameterValue\022\024\n\014context_nam" +
+      "e\030\001 \001(\t\022\026\n\016parameter_name\030\002 \001(\t\022\027\n\017param" +
+      "eter_value\030\003 \001(\t\"K\n\032CampaignOutcomeLlmAn" +
+      "alysis\022\031\n\021ccai_service_name\030\001 \001(\t\022\022\n\nllm" +
+      "_prompt\030\002 \001(\t\"\370\002\n\022CampaignStatistics\022\025\n\r" +
+      "campaign_name\030\001 \001(\t\022\r\n\005total\030\002 \001(\005\022\023\n\013no" +
+      "t_started\030\003 \001(\005\022\023\n\013in_progress\030\004 \001(\005\022\025\n\r" +
+      "retry_pending\030\005 \001(\005\022\021\n\tcompleted\030\006 \001(\005\022\016" +
+      "\n\006failed\030\007 \001(\005\022\021\n\tcancelled\030\010 \001(\005\022\026\n\016tot" +
+      "al_attempts\030\t \001(\005\022\030\n\020progress_percent\030\n " +
+      "\001(\002\022\031\n\021scheduled_not_due\030\013 \001(\005\022\025\n\rcalls_" +
+      "retried\030\014 \001(\005\022=\n\032average_connected_durat" +
+      "ion\030\r \001(\0132\031.google.protobuf.Duration\022\"\n\032" +
+      "answering_machine_detected\030\016 \001(\005\"\337\002\n\023Cam" +
+      "paignCallAttempt\022\026\n\016attempt_number\030\001 \001(\005" +
+      "\022\023\n\013caller_name\030\002 \001(\t\022\021\n\tcall_name\030\003 \001(\t" +
+      "\022.\n\nstart_time\030\004 \001(\0132\032.google.protobuf.T" +
+      "imestamp\022,\n\010end_time\030\005 \001(\0132\032.google.prot" +
+      "obuf.Timestamp\0228\n\007outcome\030\006 \001(\0162\'.ondewo" +
+      ".vtsi.CampaignCallAttemptOutcome\0229\n\017sip_" +
+      "status_type\030\007 \001(\0162 .ondewo.sip.SipStatus" +
+      ".StatusType\022\036\n\026sip_status_description\030\010 " +
+      "\001(\t\022\025\n\rerror_message\030\t \001(\t\"\300\006\n\014CampaignC" +
+      "all\022\014\n\004name\030\001 \001(\t\022\025\n\rcampaign_name\030\002 \001(\t" +
+      "\022\020\n\010position\030\003 \001(\005\022-\n\005state\030\004 \001(\0162\036.onde" +
+      "wo.vtsi.CampaignCallState\022\024\n\014phone_numbe" +
+      "r\030\005 \001(\t\022/\n\006source\030\006 \001(\0162\037.ondewo.vtsi.Ca" +
+      "mpaignCallSource\022\035\n\025scheduled_caller_nam" +
+      "e\030\007 \001(\t\0222\n\016scheduled_time\030\010 \001(\0132\032.google" +
+      ".protobuf.Timestamp\022\020\n\010attempts\030\t \001(\005\022\024\n" +
+      "\014max_attempts\030\n \001(\005\022\023\n\013caller_name\030\013 \001(\t" +
+      "\022\021\n\tcall_name\030\014 \001(\t\0229\n\017sip_status_type\030\r" +
+      " \001(\0162 .ondewo.sip.SipStatus.StatusType\022\036" +
+      "\n\026sip_status_description\030\016 \001(\t\022\022\n\nlast_e" +
+      "rror\030\017 \001(\t\0225\n\021next_attempt_time\030\020 \001(\0132\032." +
+      "google.protobuf.Timestamp\0226\n\022first_attem" +
+      "pt_time\030\021 \001(\0132\032.google.protobuf.Timestam" +
+      "p\0225\n\021last_attempt_time\030\022 \001(\0132\032.google.pr" +
+      "otobuf.Timestamp\022/\n\013finish_time\030\023 \001(\0132\032." +
+      "google.protobuf.Timestamp\022.\n\ncreated_at\030" +
+      "\024 \001(\0132\032.google.protobuf.Timestamp\022/\n\013mod" +
+      "ified_at\030\025 \001(\0132\032.google.protobuf.Timesta" +
+      "mp\0229\n\017attempt_history\030\026 \003(\0132 .ondewo.vts" +
+      "i.CampaignCallAttempt\"\332\001\n\022CampaignAssign" +
+      "ment\022\027\n\rcampaign_name\030\001 \001(\tH\000\022-\n\014new_cam" +
+      "paign\030\002 \001(\0132\025.ondewo.vtsi.CampaignH\000\022\026\n\014" +
+      "display_name\030\005 \001(\tH\000\0222\n\nstart_mode\030\003 \001(\016" +
+      "2\036.ondewo.vtsi.CampaignStartModeB\023\n\021camp" +
+      "aign_selectorJ\004\010\004\020\005R\025campaign_display_na" +
+      "me\"\244\001\n\025CreateCampaignRequest\022\031\n\021vtsi_pro" +
+      "ject_name\030\001 \001(\t\022\'\n\010campaign\030\002 \001(\0132\025.onde" +
+      "wo.vtsi.Campaign\022.\n\nfield_mask\030\003 \001(\0132\032.g" +
+      "oogle.protobuf.FieldMask\022\027\n\017idempotency_" +
+      "key\030\004 \001(\t\"\231\001\n\022GetCampaignRequest\022\016\n\004name" +
+      "\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021vtsi" +
+      "_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001(\0132" +
+      "\032.google.protobuf.FieldMaskB\n\n\010campaignJ" +
+      "\004\010\002\020\003\"\241\001\n\025UpdateCampaignRequest\022\'\n\010campa" +
+      "ign\030\001 \001(\0132\025.ondewo.vtsi.Campaign\022/\n\013upda" +
+      "te_mask\030\002 \001(\0132\032.google.protobuf.FieldMas" +
+      "k\022.\n\nfield_mask\030\003 \001(\0132\032.google.protobuf." +
+      "FieldMask\"\253\001\n\025DeleteCampaignRequest\022\016\n\004n" +
+      "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v" +
+      "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001" +
+      "(\0132\032.google.protobuf.FieldMask\022\r\n\005force\030" +
+      "\006 \001(\010B\n\n\010campaignJ\004\010\002\020\003\"u\n\026DeleteCampaig" +
+      "nResponse\022\014\n\004name\030\001 \001(\t\022#\n\033deleted_campa" +
+      "ign_call_count\030\002 \001(\005\022(\n cancelled_schedu" +
+      "led_caller_count\030\003 \001(\005\"\240\002\n\016CampaignFilte" +
+      "r\022*\n\006states\030\001 \003(\0162\032.ondewo.vtsi.Campaign" +
+      "State\022\035\n\025display_name_contains\030\002 \001(\t\022\024\n\014" +
+      "display_name\030\003 \001(\t\0221\n\rcreated_after\030\004 \001(" +
+      "\0132\032.google.protobuf.Timestamp\0222\n\016created" +
+      "_before\030\005 \001(\0132\032.google.protobuf.Timestam" +
+      "p\022\022\n\ncreated_by\030\006 \001(\t\0222\n\016modified_since\030" +
+      "\007 \001(\0132\032.google.protobuf.Timestamp\"\371\001\n\024Li" +
+      "stCampaignsRequest\022\031\n\021vtsi_project_name\030" +
+      "\001 \001(\t\022+\n\006filter\030\002 \001(\0132\033.ondewo.vtsi.Camp" +
+      "aignFilter\022\021\n\tpage_size\030\003 \001(\005\022\027\n\npage_to" +
+      "ken\030\004 \001(\tH\000\210\001\001\022.\n\nfield_mask\030\005 \001(\0132\032.goo" +
+      "gle.protobuf.FieldMask\022.\n\010order_by\030\006 \001(\016" +
+      "2\034.ondewo.vtsi.CampaignOrderByB\r\n\013_page_" +
+      "token\"Z\n\025ListCampaignsResponse\022(\n\tcampai" +
+      "gns\030\001 \003(\0132\025.ondewo.vtsi.Campaign\022\027\n\017next" +
+      "_page_token\030\002 \001(\t\"s\n\034GetCampaignStatisti" +
+      "csRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_nam" +
+      "e\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\tB\n\n\010" +
+      "campaignJ\004\010\002\020\003\"\364\004\n\030ListCampaignCallsRequ" +
+      "est\022\027\n\rcampaign_name\030\001 \001(\tH\000\022\026\n\014display_" +
+      "name\030\010 \001(\tH\000\022\031\n\021vtsi_project_name\030\t \001(\t\022" +
+      ".\n\006states\030\002 \003(\0162\036.ondewo.vtsi.CampaignCa" +
+      "llState\022\024\n\014phone_number\030\003 \001(\t\022\021\n\tpage_si" +
+      "ze\030\004 \001(\005\022\027\n\npage_token\030\005 \001(\tH\001\210\001\001\022\030\n\020inc" +
+      "lude_attempts\030\006 \001(\010\022.\n\nfield_mask\030\n \001(\0132" +
+      "\032.google.protobuf.FieldMask\022\025\n\rphone_num" +
+      "bers\030\013 \003(\t\0220\n\007sources\030\014 \003(\0162\037.ondewo.vts" +
+      "i.CampaignCallSource\0223\n\017finish_time_min\030" +
+      "\r \001(\0132\032.google.protobuf.Timestamp\0223\n\017fin" +
+      "ish_time_max\030\016 \001(\0132\032.google.protobuf.Tim" +
+      "estamp\0222\n\016modified_since\030\017 \001(\0132\032.google." +
+      "protobuf.Timestamp\022\024\n\014min_attempts\030\020 \001(\005" +
+      "\022\033\n\023campaign_call_names\030\021 \003(\tB\n\n\010campaig" +
+      "nB\r\n\013_page_tokenJ\004\010\007\020\010R\025campaign_display" +
+      "_name\"g\n\031ListCampaignCallsResponse\0221\n\016ca" +
+      "mpaign_calls\030\001 \003(\0132\031.ondewo.vtsi.Campaig" +
+      "nCall\022\027\n\017next_page_token\030\002 \001(\t\"\233\001\n\024Start" +
       "CampaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014displ" +
       "ay_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001" +
       "(\t\022.\n\nfield_mask\030\005 \001(\0132\032.google.protobuf" +
-      ".FieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\241\001\n\025UpdateC" +
-      "ampaignRequest\022\'\n\010campaign\030\001 \001(\0132\025.ondew" +
-      "o.vtsi.Campaign\022/\n\013update_mask\030\002 \001(\0132\032.g" +
-      "oogle.protobuf.FieldMask\022.\n\nfield_mask\030\003" +
-      " \001(\0132\032.google.protobuf.FieldMask\"\253\001\n\025Del" +
-      "eteCampaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014di" +
-      "splay_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030" +
-      "\004 \001(\t\022.\n\nfield_mask\030\005 \001(\0132\032.google.proto" +
-      "buf.FieldMask\022\r\n\005force\030\006 \001(\010B\n\n\010campaign" +
-      "J\004\010\002\020\003\"u\n\026DeleteCampaignResponse\022\014\n\004name" +
-      "\030\001 \001(\t\022#\n\033deleted_campaign_call_count\030\002 " +
-      "\001(\005\022(\n cancelled_scheduled_caller_count\030" +
-      "\003 \001(\005\"\240\002\n\016CampaignFilter\022*\n\006states\030\001 \003(\016" +
-      "2\032.ondewo.vtsi.CampaignState\022\035\n\025display_" +
-      "name_contains\030\002 \001(\t\022\024\n\014display_name\030\003 \001(" +
-      "\t\0221\n\rcreated_after\030\004 \001(\0132\032.google.protob" +
-      "uf.Timestamp\0222\n\016created_before\030\005 \001(\0132\032.g" +
-      "oogle.protobuf.Timestamp\022\022\n\ncreated_by\030\006" +
-      " \001(\t\0222\n\016modified_since\030\007 \001(\0132\032.google.pr" +
-      "otobuf.Timestamp\"\371\001\n\024ListCampaignsReques" +
-      "t\022\031\n\021vtsi_project_name\030\001 \001(\t\022+\n\006filter\030\002" +
-      " \001(\0132\033.ondewo.vtsi.CampaignFilter\022\021\n\tpag" +
-      "e_size\030\003 \001(\005\022\027\n\npage_token\030\004 \001(\tH\000\210\001\001\022.\n" +
-      "\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fiel" +
-      "dMask\022.\n\010order_by\030\006 \001(\0162\034.ondewo.vtsi.Ca" +
-      "mpaignOrderByB\r\n\013_page_token\"Z\n\025ListCamp" +
-      "aignsResponse\022(\n\tcampaigns\030\001 \003(\0132\025.ondew" +
-      "o.vtsi.Campaign\022\027\n\017next_page_token\030\002 \001(\t" +
-      "\"s\n\034GetCampaignStatisticsRequest\022\016\n\004name" +
-      "\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021vtsi" +
-      "_project_name\030\004 \001(\tB\n\n\010campaignJ\004\010\002\020\003\"\364\004" +
-      "\n\030ListCampaignCallsRequest\022\027\n\rcampaign_n" +
-      "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\010 \001(\tH\000\022\031\n\021v" +
-      "tsi_project_name\030\t \001(\t\022.\n\006states\030\002 \003(\0162\036" +
-      ".ondewo.vtsi.CampaignCallState\022\024\n\014phone_" +
-      "number\030\003 \001(\t\022\021\n\tpage_size\030\004 \001(\005\022\027\n\npage_" +
-      "token\030\005 \001(\tH\001\210\001\001\022\030\n\020include_attempts\030\006 \001" +
-      "(\010\022.\n\nfield_mask\030\n \001(\0132\032.google.protobuf" +
-      ".FieldMask\022\025\n\rphone_numbers\030\013 \003(\t\0220\n\007sou" +
-      "rces\030\014 \003(\0162\037.ondewo.vtsi.CampaignCallSou" +
-      "rce\0223\n\017finish_time_min\030\r \001(\0132\032.google.pr" +
-      "otobuf.Timestamp\0223\n\017finish_time_max\030\016 \001(" +
-      "\0132\032.google.protobuf.Timestamp\0222\n\016modifie" +
-      "d_since\030\017 \001(\0132\032.google.protobuf.Timestam" +
-      "p\022\024\n\014min_attempts\030\020 \001(\005\022\033\n\023campaign_call" +
-      "_names\030\021 \003(\tB\n\n\010campaignB\r\n\013_page_tokenJ" +
-      "\004\010\007\020\010R\025campaign_display_name\"g\n\031ListCamp" +
-      "aignCallsResponse\0221\n\016campaign_calls\030\001 \003(" +
-      "\0132\031.ondewo.vtsi.CampaignCall\022\027\n\017next_pag" +
-      "e_token\030\002 \001(\t\"\233\001\n\024StartCampaignRequest\022\016" +
-      "\n\004name\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031" +
-      "\n\021vtsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030" +
-      "\005 \001(\0132\032.google.protobuf.FieldMaskB\n\n\010cam" +
-      "paignJ\004\010\002\020\003\"\232\001\n\023StopCampaignRequest\022\016\n\004n" +
-      "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v" +
-      "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001" +
-      "(\0132\032.google.protobuf.FieldMaskB\n\n\010campai" +
-      "gnJ\004\010\002\020\003\"\236\001\n\027HardStopCampaignRequest\022\016\n\004" +
-      "name\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021" +
-      "vtsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 " +
-      "\001(\0132\032.google.protobuf.FieldMaskB\n\n\010campa" +
-      "ignJ\004\010\002\020\003\"\234\001\n\025ResumeCampaignRequest\022\016\n\004n" +
-      "ame\030\001 \001(\tH\000\022\026\n\014display_name\030\003 \001(\tH\000\022\031\n\021v" +
-      "tsi_project_name\030\004 \001(\t\022.\n\nfield_mask\030\005 \001" +
-      "(\0132\032.google.protobuf.FieldMaskB\n\n\010campai" +
-      "gnJ\004\010\002\020\003\"\263\001\n\033StreamCampaignStatusRequest" +
-      "\022\031\n\021vtsi_project_name\030\001 \001(\t\022\026\n\016campaign_" +
-      "names\030\002 \003(\t\022\036\n\026campaign_display_names\030\004 " +
-      "\003(\t\022\025\n\rinclude_calls\030\003 \001(\010\022*\n\006states\030\005 \003" +
-      "(\0162\032.ondewo.vtsi.CampaignState\"\370\001\n\034Strea" +
-      "mCampaignStatusResponse\022(\n\tcampaigns\030\001 \003" +
-      "(\0132\025.ondewo.vtsi.Campaign\0221\n\016campaign_ca" +
-      "lls\030\002 \003(\0132\031.ondewo.vtsi.CampaignCall\022\036\n\026" +
-      "deleted_campaign_names\030\003 \003(\t\022\020\n\010snapshot" +
-      "\030\004 \001(\010\022\022\n\nend_reason\030\005 \001(\t\0225\n\017end_reason" +
-      "_type\030\006 \001(\0162\034.ondewo.vtsi.StreamEndReaso" +
-      "n\"p\n\026GetCampaignCallRequest\022\014\n\004name\030\001 \001(" +
-      "\t\022\030\n\020include_attempts\030\002 \001(\010\022.\n\nfield_mas" +
-      "k\030\003 \001(\0132\032.google.protobuf.FieldMask\"p\n\023C" +
-      "ampaignCallRefusal\022\032\n\022campaign_call_name" +
-      "\030\001 \001(\t\022-\n\005state\030\002 \001(\0162\036.ondewo.vtsi.Camp" +
-      "aignCallState\022\016\n\006reason\030\003 \001(\t\"\270\001\n\032Cancel" +
-      "CampaignCallsRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014" +
-      "display_name\030\002 \001(\tH\000\022\031\n\021vtsi_project_nam" +
-      "e\030\003 \001(\t\022\033\n\023campaign_call_names\030\004 \003(\t\022.\n\006" +
-      "states\030\005 \003(\0162\036.ondewo.vtsi.CampaignCallS" +
-      "tateB\n\n\010campaign\"\247\001\n\033CancelCampaignCalls" +
-      "Response\022\025\n\rcampaign_name\030\001 \001(\t\022%\n\035cance" +
-      "lled_campaign_call_names\030\002 \003(\t\0221\n\007refuse" +
-      "d\030\003 \003(\0132 .ondewo.vtsi.CampaignCallRefusa" +
-      "l\022\027\n\017remaining_count\030\004 \001(\005\"\204\002\n\031RetryCamp" +
-      "aignCallsRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014disp" +
-      "lay_name\030\002 \001(\tH\000\022\031\n\021vtsi_project_name\030\003 " +
-      "\001(\t\022\033\n\023campaign_call_names\030\004 \003(\t\022.\n\006stat" +
-      "es\030\005 \003(\0162\036.ondewo.vtsi.CampaignCallState" +
-      "\022\033\n\023additional_attempts\030\006 \001(\005\022.\n\nnot_bef" +
-      "ore\030\007 \001(\0132\032.google.protobuf.TimestampB\n\n" +
-      "\010campaign\"\331\001\n\032RetryCampaignCallsResponse" +
-      "\022\025\n\rcampaign_name\030\001 \001(\t\022$\n\034requeued_camp" +
-      "aign_call_names\030\002 \003(\t\0221\n\007refused\030\003 \003(\0132 " +
-      ".ondewo.vtsi.CampaignCallRefusal\022\027\n\017rema" +
-      "ining_count\030\004 \001(\005\0222\n\016campaign_state\030\005 \001(" +
-      "\0162\032.ondewo.vtsi.CampaignState\"\240\002\n\024CloneC" +
-      "ampaignRequest\022\025\n\013source_name\030\001 \001(\tH\000\022\035\n" +
-      "\023source_display_name\030\002 \001(\tH\000\022\031\n\021vtsi_pro" +
-      "ject_name\030\003 \001(\t\022\030\n\020new_display_name\030\004 \001(" +
-      "\t\022\025\n\rinclude_calls\030\005 \001(\010\0223\n\013call_states\030" +
-      "\006 \003(\0162\036.ondewo.vtsi.CampaignCallState\022.\n" +
-      "\nfield_mask\030\007 \001(\0132\032.google.protobuf.Fiel" +
-      "dMask\022\027\n\017idempotency_key\030\010 \001(\tB\010\n\006source" +
-      "*\201\002\n\rCampaignState\022\036\n\032CAMPAIGN_STATE_UNS" +
-      "PECIFIED\020\000\022\032\n\026CAMPAIGN_STATE_CREATED\020\001\022\032" +
-      "\n\026CAMPAIGN_STATE_RUNNING\020\002\022\033\n\027CAMPAIGN_S" +
-      "TATE_STOPPING\020\003\022\032\n\026CAMPAIGN_STATE_STOPPE" +
-      "D\020\004\022 \n\034CAMPAIGN_STATE_HARD_STOPPING\020\005\022\037\n" +
-      "\033CAMPAIGN_STATE_HARD_STOPPED\020\006\022\034\n\030CAMPAI" +
-      "GN_STATE_COMPLETED\020\007*\264\002\n\021CampaignCallSta" +
-      "te\022#\n\037CAMPAIGN_CALL_STATE_UNSPECIFIED\020\000\022" +
-      "#\n\037CAMPAIGN_CALL_STATE_NOT_STARTED\020\001\022#\n\037" +
-      "CAMPAIGN_CALL_STATE_DISPATCHING\020\002\022#\n\037CAM" +
-      "PAIGN_CALL_STATE_IN_PROGRESS\020\003\022%\n!CAMPAI" +
-      "GN_CALL_STATE_RETRY_PENDING\020\004\022!\n\035CAMPAIG" +
-      "N_CALL_STATE_COMPLETED\020\005\022\036\n\032CAMPAIGN_CAL" +
-      "L_STATE_FAILED\020\006\022!\n\035CAMPAIGN_CALL_STATE_" +
-      "CANCELLED\020\007*}\n\021CampaignStartMode\022#\n\037CAMP" +
-      "AIGN_START_MODE_UNSPECIFIED\020\000\022\035\n\031CAMPAIG" +
-      "N_START_MODE_START\020\001\022$\n CAMPAIGN_START_M" +
-      "ODE_DO_NOT_START\020\002*\206\001\n\022CampaignCallSourc" +
-      "e\022$\n CAMPAIGN_CALL_SOURCE_UNSPECIFIED\020\000\022" +
-      "\037\n\033CAMPAIGN_CALL_SOURCE_CALLER\020\001\022)\n%CAMP" +
-      "AIGN_CALL_SOURCE_SCHEDULED_CALLER\020\002*\376\001\n\032" +
-      "CampaignCallAttemptOutcome\022-\n)CAMPAIGN_C" +
-      "ALL_ATTEMPT_OUTCOME_UNSPECIFIED\020\000\022-\n)CAM" +
-      "PAIGN_CALL_ATTEMPT_OUTCOME_IN_PROGRESS\020\001" +
-      "\022+\n\'CAMPAIGN_CALL_ATTEMPT_OUTCOME_COMPLE" +
-      "TED\020\002\022(\n$CAMPAIGN_CALL_ATTEMPT_OUTCOME_F" +
-      "AILED\020\003\022+\n\'CAMPAIGN_CALL_ATTEMPT_OUTCOME" +
-      "_CANCELLED\020\004*\335\002\n\026CallingWindowDayOfWeek\022" +
-      "*\n&CALLING_WINDOW_DAY_OF_WEEK_UNSPECIFIE" +
-      "D\020\000\022%\n!CALLING_WINDOW_DAY_OF_WEEK_MONDAY" +
-      "\020\001\022&\n\"CALLING_WINDOW_DAY_OF_WEEK_TUESDAY" +
-      "\020\002\022(\n$CALLING_WINDOW_DAY_OF_WEEK_WEDNESD" +
-      "AY\020\003\022\'\n#CALLING_WINDOW_DAY_OF_WEEK_THURS" +
-      "DAY\020\004\022%\n!CALLING_WINDOW_DAY_OF_WEEK_FRID" +
-      "AY\020\005\022\'\n#CALLING_WINDOW_DAY_OF_WEEK_SATUR" +
-      "DAY\020\006\022%\n!CALLING_WINDOW_DAY_OF_WEEK_SUND" +
-      "AY\020\007*\253\001\n\017CampaignOrderBy\022!\n\035CAMPAIGN_ORD" +
-      "ER_BY_UNSPECIFIED\020\000\022%\n!CAMPAIGN_ORDER_BY" +
-      "_CREATED_AT_DESC\020\001\022&\n\"CAMPAIGN_ORDER_BY_" +
-      "MODIFIED_AT_DESC\020\002\022&\n\"CAMPAIGN_ORDER_BY_" +
-      "DISPLAY_NAME_ASC\020\003*\246\002\n\017StreamEndReason\022!" +
-      "\n\035STREAM_END_REASON_UNSPECIFIED\020\000\022\"\n\036STR" +
-      "EAM_END_REASON_MAX_DURATION\020\001\022%\n!STREAM_" +
-      "END_REASON_CLIENT_TOO_SLOW\020\002\022*\n&STREAM_E" +
-      "ND_REASON_SUBSCRIPTION_DELETED\020\003\022+\n\'STRE" +
-      "AM_END_REASON_SUBSCRIPTION_DISABLED\020\004\022%\n" +
-      "!STREAM_END_REASON_PROJECT_DELETED\020\005\022%\n!" +
-      "STREAM_END_REASON_SERVER_SHUTDOWN\020\0062\370\n\n\t" +
-      "Campaigns\022K\n\016CreateCampaign\022\".ondewo.vts" +
-      "i.CreateCampaignRequest\032\025.ondewo.vtsi.Ca" +
-      "mpaign\022E\n\013GetCampaign\022\037.ondewo.vtsi.GetC" +
-      "ampaignRequest\032\025.ondewo.vtsi.Campaign\022K\n" +
-      "\016UpdateCampaign\022\".ondewo.vtsi.UpdateCamp" +
-      "aignRequest\032\025.ondewo.vtsi.Campaign\022Y\n\016De" +
-      "leteCampaign\022\".ondewo.vtsi.DeleteCampaig" +
-      "nRequest\032#.ondewo.vtsi.DeleteCampaignRes" +
-      "ponse\022V\n\rListCampaigns\022!.ondewo.vtsi.Lis" +
-      "tCampaignsRequest\032\".ondewo.vtsi.ListCamp" +
-      "aignsResponse\022c\n\025GetCampaignStatistics\022)" +
-      ".ondewo.vtsi.GetCampaignStatisticsReques" +
-      "t\032\037.ondewo.vtsi.CampaignStatistics\022b\n\021Li" +
-      "stCampaignCalls\022%.ondewo.vtsi.ListCampai" +
-      "gnCallsRequest\032&.ondewo.vtsi.ListCampaig" +
-      "nCallsResponse\022I\n\rStartCampaign\022!.ondewo" +
-      ".vtsi.StartCampaignRequest\032\025.ondewo.vtsi" +
-      ".Campaign\022G\n\014StopCampaign\022 .ondewo.vtsi." +
-      "StopCampaignRequest\032\025.ondewo.vtsi.Campai" +
-      "gn\022O\n\020HardStopCampaign\022$.ondewo.vtsi.Har" +
-      "dStopCampaignRequest\032\025.ondewo.vtsi.Campa" +
-      "ign\022K\n\016ResumeCampaign\022\".ondewo.vtsi.Resu" +
-      "meCampaignRequest\032\025.ondewo.vtsi.Campaign" +
-      "\022m\n\024StreamCampaignStatus\022(.ondewo.vtsi.S" +
-      "treamCampaignStatusRequest\032).ondewo.vtsi" +
-      ".StreamCampaignStatusResponse0\001\022Q\n\017GetCa" +
-      "mpaignCall\022#.ondewo.vtsi.GetCampaignCall" +
-      "Request\032\031.ondewo.vtsi.CampaignCall\022h\n\023Ca" +
-      "ncelCampaignCalls\022\'.ondewo.vtsi.CancelCa" +
-      "mpaignCallsRequest\032(.ondewo.vtsi.CancelC" +
-      "ampaignCallsResponse\022e\n\022RetryCampaignCal" +
-      "ls\022&.ondewo.vtsi.RetryCampaignCallsReque" +
-      "st\032\'.ondewo.vtsi.RetryCampaignCallsRespo" +
-      "nse\022I\n\rCloneCampaign\022!.ondewo.vtsi.Clone" +
-      "CampaignRequest\032\025.ondewo.vtsi.Campaignb\006" +
-      "proto3"
+      ".FieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\232\001\n\023StopCam" +
+      "paignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_" +
+      "name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t\022" +
+      ".\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fi" +
+      "eldMaskB\n\n\010campaignJ\004\010\002\020\003\"\236\001\n\027HardStopCa" +
+      "mpaignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display" +
+      "_name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t" +
+      "\022.\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.F" +
+      "ieldMaskB\n\n\010campaignJ\004\010\002\020\003\"\234\001\n\025ResumeCam" +
+      "paignRequest\022\016\n\004name\030\001 \001(\tH\000\022\026\n\014display_" +
+      "name\030\003 \001(\tH\000\022\031\n\021vtsi_project_name\030\004 \001(\t\022" +
+      ".\n\nfield_mask\030\005 \001(\0132\032.google.protobuf.Fi" +
+      "eldMaskB\n\n\010campaignJ\004\010\002\020\003\"\263\001\n\033StreamCamp" +
+      "aignStatusRequest\022\031\n\021vtsi_project_name\030\001" +
+      " \001(\t\022\026\n\016campaign_names\030\002 \003(\t\022\036\n\026campaign" +
+      "_display_names\030\004 \003(\t\022\025\n\rinclude_calls\030\003 " +
+      "\001(\010\022*\n\006states\030\005 \003(\0162\032.ondewo.vtsi.Campai" +
+      "gnState\"\370\001\n\034StreamCampaignStatusResponse" +
+      "\022(\n\tcampaigns\030\001 \003(\0132\025.ondewo.vtsi.Campai" +
+      "gn\0221\n\016campaign_calls\030\002 \003(\0132\031.ondewo.vtsi" +
+      ".CampaignCall\022\036\n\026deleted_campaign_names\030" +
+      "\003 \003(\t\022\020\n\010snapshot\030\004 \001(\010\022\022\n\nend_reason\030\005 " +
+      "\001(\t\0225\n\017end_reason_type\030\006 \001(\0162\034.ondewo.vt" +
+      "si.StreamEndReason\"p\n\026GetCampaignCallReq" +
+      "uest\022\014\n\004name\030\001 \001(\t\022\030\n\020include_attempts\030\002" +
+      " \001(\010\022.\n\nfield_mask\030\003 \001(\0132\032.google.protob" +
+      "uf.FieldMask\"p\n\023CampaignCallRefusal\022\032\n\022c" +
+      "ampaign_call_name\030\001 \001(\t\022-\n\005state\030\002 \001(\0162\036" +
+      ".ondewo.vtsi.CampaignCallState\022\016\n\006reason" +
+      "\030\003 \001(\t\"\270\001\n\032CancelCampaignCallsRequest\022\016\n" +
+      "\004name\030\001 \001(\tH\000\022\026\n\014display_name\030\002 \001(\tH\000\022\031\n" +
+      "\021vtsi_project_name\030\003 \001(\t\022\033\n\023campaign_cal" +
+      "l_names\030\004 \003(\t\022.\n\006states\030\005 \003(\0162\036.ondewo.v" +
+      "tsi.CampaignCallStateB\n\n\010campaign\"\247\001\n\033Ca" +
+      "ncelCampaignCallsResponse\022\025\n\rcampaign_na" +
+      "me\030\001 \001(\t\022%\n\035cancelled_campaign_call_name" +
+      "s\030\002 \003(\t\0221\n\007refused\030\003 \003(\0132 .ondewo.vtsi.C" +
+      "ampaignCallRefusal\022\027\n\017remaining_count\030\004 " +
+      "\001(\005\"\204\002\n\031RetryCampaignCallsRequest\022\016\n\004nam" +
+      "e\030\001 \001(\tH\000\022\026\n\014display_name\030\002 \001(\tH\000\022\031\n\021vts" +
+      "i_project_name\030\003 \001(\t\022\033\n\023campaign_call_na" +
+      "mes\030\004 \003(\t\022.\n\006states\030\005 \003(\0162\036.ondewo.vtsi." +
+      "CampaignCallState\022\033\n\023additional_attempts" +
+      "\030\006 \001(\005\022.\n\nnot_before\030\007 \001(\0132\032.google.prot" +
+      "obuf.TimestampB\n\n\010campaign\"\331\001\n\032RetryCamp" +
+      "aignCallsResponse\022\025\n\rcampaign_name\030\001 \001(\t" +
+      "\022$\n\034requeued_campaign_call_names\030\002 \003(\t\0221" +
+      "\n\007refused\030\003 \003(\0132 .ondewo.vtsi.CampaignCa" +
+      "llRefusal\022\027\n\017remaining_count\030\004 \001(\005\0222\n\016ca" +
+      "mpaign_state\030\005 \001(\0162\032.ondewo.vtsi.Campaig" +
+      "nState\"\240\002\n\024CloneCampaignRequest\022\025\n\013sourc" +
+      "e_name\030\001 \001(\tH\000\022\035\n\023source_display_name\030\002 " +
+      "\001(\tH\000\022\031\n\021vtsi_project_name\030\003 \001(\t\022\030\n\020new_" +
+      "display_name\030\004 \001(\t\022\025\n\rinclude_calls\030\005 \001(" +
+      "\010\0223\n\013call_states\030\006 \003(\0162\036.ondewo.vtsi.Cam" +
+      "paignCallState\022.\n\nfield_mask\030\007 \001(\0132\032.goo" +
+      "gle.protobuf.FieldMask\022\027\n\017idempotency_ke" +
+      "y\030\010 \001(\tB\010\n\006source*\201\002\n\rCampaignState\022\036\n\032C" +
+      "AMPAIGN_STATE_UNSPECIFIED\020\000\022\032\n\026CAMPAIGN_" +
+      "STATE_CREATED\020\001\022\032\n\026CAMPAIGN_STATE_RUNNIN" +
+      "G\020\002\022\033\n\027CAMPAIGN_STATE_STOPPING\020\003\022\032\n\026CAMP" +
+      "AIGN_STATE_STOPPED\020\004\022 \n\034CAMPAIGN_STATE_H" +
+      "ARD_STOPPING\020\005\022\037\n\033CAMPAIGN_STATE_HARD_ST" +
+      "OPPED\020\006\022\034\n\030CAMPAIGN_STATE_COMPLETED\020\007*\264\002" +
+      "\n\021CampaignCallState\022#\n\037CAMPAIGN_CALL_STA" +
+      "TE_UNSPECIFIED\020\000\022#\n\037CAMPAIGN_CALL_STATE_" +
+      "NOT_STARTED\020\001\022#\n\037CAMPAIGN_CALL_STATE_DIS" +
+      "PATCHING\020\002\022#\n\037CAMPAIGN_CALL_STATE_IN_PRO" +
+      "GRESS\020\003\022%\n!CAMPAIGN_CALL_STATE_RETRY_PEN" +
+      "DING\020\004\022!\n\035CAMPAIGN_CALL_STATE_COMPLETED\020" +
+      "\005\022\036\n\032CAMPAIGN_CALL_STATE_FAILED\020\006\022!\n\035CAM" +
+      "PAIGN_CALL_STATE_CANCELLED\020\007*}\n\021Campaign" +
+      "StartMode\022#\n\037CAMPAIGN_START_MODE_UNSPECI" +
+      "FIED\020\000\022\035\n\031CAMPAIGN_START_MODE_START\020\001\022$\n" +
+      " CAMPAIGN_START_MODE_DO_NOT_START\020\002*\206\001\n\022" +
+      "CampaignCallSource\022$\n CAMPAIGN_CALL_SOUR" +
+      "CE_UNSPECIFIED\020\000\022\037\n\033CAMPAIGN_CALL_SOURCE" +
+      "_CALLER\020\001\022)\n%CAMPAIGN_CALL_SOURCE_SCHEDU" +
+      "LED_CALLER\020\002*\376\001\n\032CampaignCallAttemptOutc" +
+      "ome\022-\n)CAMPAIGN_CALL_ATTEMPT_OUTCOME_UNS" +
+      "PECIFIED\020\000\022-\n)CAMPAIGN_CALL_ATTEMPT_OUTC" +
+      "OME_IN_PROGRESS\020\001\022+\n\'CAMPAIGN_CALL_ATTEM" +
+      "PT_OUTCOME_COMPLETED\020\002\022(\n$CAMPAIGN_CALL_" +
+      "ATTEMPT_OUTCOME_FAILED\020\003\022+\n\'CAMPAIGN_CAL" +
+      "L_ATTEMPT_OUTCOME_CANCELLED\020\004*\335\002\n\026Callin" +
+      "gWindowDayOfWeek\022*\n&CALLING_WINDOW_DAY_O" +
+      "F_WEEK_UNSPECIFIED\020\000\022%\n!CALLING_WINDOW_D" +
+      "AY_OF_WEEK_MONDAY\020\001\022&\n\"CALLING_WINDOW_DA" +
+      "Y_OF_WEEK_TUESDAY\020\002\022(\n$CALLING_WINDOW_DA" +
+      "Y_OF_WEEK_WEDNESDAY\020\003\022\'\n#CALLING_WINDOW_" +
+      "DAY_OF_WEEK_THURSDAY\020\004\022%\n!CALLING_WINDOW" +
+      "_DAY_OF_WEEK_FRIDAY\020\005\022\'\n#CALLING_WINDOW_" +
+      "DAY_OF_WEEK_SATURDAY\020\006\022%\n!CALLING_WINDOW" +
+      "_DAY_OF_WEEK_SUNDAY\020\007*\253\001\n\017CampaignOrderB" +
+      "y\022!\n\035CAMPAIGN_ORDER_BY_UNSPECIFIED\020\000\022%\n!" +
+      "CAMPAIGN_ORDER_BY_CREATED_AT_DESC\020\001\022&\n\"C" +
+      "AMPAIGN_ORDER_BY_MODIFIED_AT_DESC\020\002\022&\n\"C" +
+      "AMPAIGN_ORDER_BY_DISPLAY_NAME_ASC\020\003*\246\002\n\017" +
+      "StreamEndReason\022!\n\035STREAM_END_REASON_UNS" +
+      "PECIFIED\020\000\022\"\n\036STREAM_END_REASON_MAX_DURA" +
+      "TION\020\001\022%\n!STREAM_END_REASON_CLIENT_TOO_S" +
+      "LOW\020\002\022*\n&STREAM_END_REASON_SUBSCRIPTION_" +
+      "DELETED\020\003\022+\n\'STREAM_END_REASON_SUBSCRIPT" +
+      "ION_DISABLED\020\004\022%\n!STREAM_END_REASON_PROJ" +
+      "ECT_DELETED\020\005\022%\n!STREAM_END_REASON_SERVE" +
+      "R_SHUTDOWN\020\006*\353\001\n\032CampaignOutcomeAggregat" +
+      "ion\022,\n(CAMPAIGN_OUTCOME_AGGREGATION_UNSP" +
+      "ECIFIED\020\000\022(\n$CAMPAIGN_OUTCOME_AGGREGATIO" +
+      "N_AVERAGE\020\001\022\'\n#CAMPAIGN_OUTCOME_AGGREGAT" +
+      "ION_MEDIAN\020\002\022$\n CAMPAIGN_OUTCOME_AGGREGA" +
+      "TION_SUM\020\003\022&\n\"CAMPAIGN_OUTCOME_AGGREGATI" +
+      "ON_COUNT\020\0042\370\n\n\tCampaigns\022K\n\016CreateCampai" +
+      "gn\022\".ondewo.vtsi.CreateCampaignRequest\032\025" +
+      ".ondewo.vtsi.Campaign\022E\n\013GetCampaign\022\037.o" +
+      "ndewo.vtsi.GetCampaignRequest\032\025.ondewo.v" +
+      "tsi.Campaign\022K\n\016UpdateCampaign\022\".ondewo." +
+      "vtsi.UpdateCampaignRequest\032\025.ondewo.vtsi" +
+      ".Campaign\022Y\n\016DeleteCampaign\022\".ondewo.vts" +
+      "i.DeleteCampaignRequest\032#.ondewo.vtsi.De" +
+      "leteCampaignResponse\022V\n\rListCampaigns\022!." +
+      "ondewo.vtsi.ListCampaignsRequest\032\".ondew" +
+      "o.vtsi.ListCampaignsResponse\022c\n\025GetCampa" +
+      "ignStatistics\022).ondewo.vtsi.GetCampaignS" +
+      "tatisticsRequest\032\037.ondewo.vtsi.CampaignS" +
+      "tatistics\022b\n\021ListCampaignCalls\022%.ondewo." +
+      "vtsi.ListCampaignCallsRequest\032&.ondewo.v" +
+      "tsi.ListCampaignCallsResponse\022I\n\rStartCa" +
+      "mpaign\022!.ondewo.vtsi.StartCampaignReques" +
+      "t\032\025.ondewo.vtsi.Campaign\022G\n\014StopCampaign" +
+      "\022 .ondewo.vtsi.StopCampaignRequest\032\025.ond" +
+      "ewo.vtsi.Campaign\022O\n\020HardStopCampaign\022$." +
+      "ondewo.vtsi.HardStopCampaignRequest\032\025.on" +
+      "dewo.vtsi.Campaign\022K\n\016ResumeCampaign\022\".o" +
+      "ndewo.vtsi.ResumeCampaignRequest\032\025.ondew" +
+      "o.vtsi.Campaign\022m\n\024StreamCampaignStatus\022" +
+      "(.ondewo.vtsi.StreamCampaignStatusReques" +
+      "t\032).ondewo.vtsi.StreamCampaignStatusResp" +
+      "onse0\001\022Q\n\017GetCampaignCall\022#.ondewo.vtsi." +
+      "GetCampaignCallRequest\032\031.ondewo.vtsi.Cam" +
+      "paignCall\022h\n\023CancelCampaignCalls\022\'.ondew" +
+      "o.vtsi.CancelCampaignCallsRequest\032(.onde" +
+      "wo.vtsi.CancelCampaignCallsResponse\022e\n\022R" +
+      "etryCampaignCalls\022&.ondewo.vtsi.RetryCam" +
+      "paignCallsRequest\032\'.ondewo.vtsi.RetryCam" +
+      "paignCallsResponse\022I\n\rCloneCampaign\022!.on" +
+      "dewo.vtsi.CloneCampaignRequest\032\025.ondewo." +
+      "vtsi.Campaignb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -62718,7 +70877,7 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
     internal_static_ondewo_vtsi_Campaign_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_Campaign_descriptor,
-        new java.lang.String[] { "Name", "CampaignId", "VtsiProjectName", "DisplayName", "MaxParallelCalls", "MaxAttempts", "RetryDelay", "State", "StateReason", "Statistics", "CreatedBy", "CreatedAt", "ModifiedBy", "ModifiedAt", "StartedAt", "StoppedAt", "CompletedAt", "CampaignCommonServicesConfig", "CampaignSipCallerConfig", "CampaignCallers", "CampaignCallersTruncated", "CallingWindow", "OutsideCallingWindow", });
+        new java.lang.String[] { "Name", "CampaignId", "VtsiProjectName", "DisplayName", "MaxParallelCalls", "MaxAttempts", "RetryDelay", "State", "StateReason", "Statistics", "CreatedBy", "CreatedAt", "ModifiedBy", "ModifiedAt", "StartedAt", "StoppedAt", "CompletedAt", "CampaignCommonServicesConfig", "CampaignSipCallerConfig", "CampaignCallers", "CampaignCallersTruncated", "CallingWindow", "OutsideCallingWindow", "OutcomeConfigurations", });
     internal_static_ondewo_vtsi_CampaignCallingWindow_descriptor =
       getDescriptor().getMessageType(1);
     internal_static_ondewo_vtsi_CampaignCallingWindow_fieldAccessorTable = new
@@ -62731,170 +70890,206 @@ public final class CampaignsOuterClass extends com.google.protobuf.GeneratedFile
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CallingWindowSlot_descriptor,
         new java.lang.String[] { "DayOfWeek", "StartMinute", "EndMinute", });
-    internal_static_ondewo_vtsi_CampaignStatistics_descriptor =
+    internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor =
       getDescriptor().getMessageType(3);
+    internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeConfiguration_descriptor,
+        new java.lang.String[] { "DisplayName", "Aggregation", "SpecificIntents", "RegexUserInput", "RegexBotAnswer", "MatchedParameterValue", "LlmAnalysis", "Rule", });
+    internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor =
+      getDescriptor().getMessageType(4);
+    internal_static_ondewo_vtsi_CampaignOutcomeIntents_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeIntents_descriptor,
+        new java.lang.String[] { "Intents", });
+    internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor =
+      getDescriptor().getMessageType(5);
+    internal_static_ondewo_vtsi_CampaignOutcomeIntent_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeIntent_descriptor,
+        new java.lang.String[] { "Name", "DisplayName", });
+    internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor =
+      getDescriptor().getMessageType(6);
+    internal_static_ondewo_vtsi_CampaignOutcomeRegex_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeRegex_descriptor,
+        new java.lang.String[] { "Pattern", });
+    internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor =
+      getDescriptor().getMessageType(7);
+    internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeParameterValue_descriptor,
+        new java.lang.String[] { "ContextName", "ParameterName", "ParameterValue", });
+    internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor =
+      getDescriptor().getMessageType(8);
+    internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_ondewo_vtsi_CampaignOutcomeLlmAnalysis_descriptor,
+        new java.lang.String[] { "CcaiServiceName", "LlmPrompt", });
+    internal_static_ondewo_vtsi_CampaignStatistics_descriptor =
+      getDescriptor().getMessageType(9);
     internal_static_ondewo_vtsi_CampaignStatistics_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignStatistics_descriptor,
         new java.lang.String[] { "CampaignName", "Total", "NotStarted", "InProgress", "RetryPending", "Completed", "Failed", "Cancelled", "TotalAttempts", "ProgressPercent", "ScheduledNotDue", "CallsRetried", "AverageConnectedDuration", "AnsweringMachineDetected", });
     internal_static_ondewo_vtsi_CampaignCallAttempt_descriptor =
-      getDescriptor().getMessageType(4);
+      getDescriptor().getMessageType(10);
     internal_static_ondewo_vtsi_CampaignCallAttempt_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignCallAttempt_descriptor,
         new java.lang.String[] { "AttemptNumber", "CallerName", "CallName", "StartTime", "EndTime", "Outcome", "SipStatusType", "SipStatusDescription", "ErrorMessage", });
     internal_static_ondewo_vtsi_CampaignCall_descriptor =
-      getDescriptor().getMessageType(5);
+      getDescriptor().getMessageType(11);
     internal_static_ondewo_vtsi_CampaignCall_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignCall_descriptor,
         new java.lang.String[] { "Name", "CampaignName", "Position", "State", "PhoneNumber", "Source", "ScheduledCallerName", "ScheduledTime", "Attempts", "MaxAttempts", "CallerName", "CallName", "SipStatusType", "SipStatusDescription", "LastError", "NextAttemptTime", "FirstAttemptTime", "LastAttemptTime", "FinishTime", "CreatedAt", "ModifiedAt", "AttemptHistory", });
     internal_static_ondewo_vtsi_CampaignAssignment_descriptor =
-      getDescriptor().getMessageType(6);
+      getDescriptor().getMessageType(12);
     internal_static_ondewo_vtsi_CampaignAssignment_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignAssignment_descriptor,
         new java.lang.String[] { "CampaignName", "NewCampaign", "DisplayName", "StartMode", "CampaignSelector", });
     internal_static_ondewo_vtsi_CreateCampaignRequest_descriptor =
-      getDescriptor().getMessageType(7);
+      getDescriptor().getMessageType(13);
     internal_static_ondewo_vtsi_CreateCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CreateCampaignRequest_descriptor,
         new java.lang.String[] { "VtsiProjectName", "Campaign", "FieldMask", "IdempotencyKey", });
     internal_static_ondewo_vtsi_GetCampaignRequest_descriptor =
-      getDescriptor().getMessageType(8);
+      getDescriptor().getMessageType(14);
     internal_static_ondewo_vtsi_GetCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_GetCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Campaign", });
     internal_static_ondewo_vtsi_UpdateCampaignRequest_descriptor =
-      getDescriptor().getMessageType(9);
+      getDescriptor().getMessageType(15);
     internal_static_ondewo_vtsi_UpdateCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_UpdateCampaignRequest_descriptor,
         new java.lang.String[] { "Campaign", "UpdateMask", "FieldMask", });
     internal_static_ondewo_vtsi_DeleteCampaignRequest_descriptor =
-      getDescriptor().getMessageType(10);
+      getDescriptor().getMessageType(16);
     internal_static_ondewo_vtsi_DeleteCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_DeleteCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Force", "Campaign", });
     internal_static_ondewo_vtsi_DeleteCampaignResponse_descriptor =
-      getDescriptor().getMessageType(11);
+      getDescriptor().getMessageType(17);
     internal_static_ondewo_vtsi_DeleteCampaignResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_DeleteCampaignResponse_descriptor,
         new java.lang.String[] { "Name", "DeletedCampaignCallCount", "CancelledScheduledCallerCount", });
     internal_static_ondewo_vtsi_CampaignFilter_descriptor =
-      getDescriptor().getMessageType(12);
+      getDescriptor().getMessageType(18);
     internal_static_ondewo_vtsi_CampaignFilter_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignFilter_descriptor,
         new java.lang.String[] { "States", "DisplayNameContains", "DisplayName", "CreatedAfter", "CreatedBefore", "CreatedBy", "ModifiedSince", });
     internal_static_ondewo_vtsi_ListCampaignsRequest_descriptor =
-      getDescriptor().getMessageType(13);
+      getDescriptor().getMessageType(19);
     internal_static_ondewo_vtsi_ListCampaignsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_ListCampaignsRequest_descriptor,
         new java.lang.String[] { "VtsiProjectName", "Filter", "PageSize", "PageToken", "FieldMask", "OrderBy", });
     internal_static_ondewo_vtsi_ListCampaignsResponse_descriptor =
-      getDescriptor().getMessageType(14);
+      getDescriptor().getMessageType(20);
     internal_static_ondewo_vtsi_ListCampaignsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_ListCampaignsResponse_descriptor,
         new java.lang.String[] { "Campaigns", "NextPageToken", });
     internal_static_ondewo_vtsi_GetCampaignStatisticsRequest_descriptor =
-      getDescriptor().getMessageType(15);
+      getDescriptor().getMessageType(21);
     internal_static_ondewo_vtsi_GetCampaignStatisticsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_GetCampaignStatisticsRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "Campaign", });
     internal_static_ondewo_vtsi_ListCampaignCallsRequest_descriptor =
-      getDescriptor().getMessageType(16);
+      getDescriptor().getMessageType(22);
     internal_static_ondewo_vtsi_ListCampaignCallsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_ListCampaignCallsRequest_descriptor,
         new java.lang.String[] { "CampaignName", "DisplayName", "VtsiProjectName", "States", "PhoneNumber", "PageSize", "PageToken", "IncludeAttempts", "FieldMask", "PhoneNumbers", "Sources", "FinishTimeMin", "FinishTimeMax", "ModifiedSince", "MinAttempts", "CampaignCallNames", "Campaign", });
     internal_static_ondewo_vtsi_ListCampaignCallsResponse_descriptor =
-      getDescriptor().getMessageType(17);
+      getDescriptor().getMessageType(23);
     internal_static_ondewo_vtsi_ListCampaignCallsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_ListCampaignCallsResponse_descriptor,
         new java.lang.String[] { "CampaignCalls", "NextPageToken", });
     internal_static_ondewo_vtsi_StartCampaignRequest_descriptor =
-      getDescriptor().getMessageType(18);
+      getDescriptor().getMessageType(24);
     internal_static_ondewo_vtsi_StartCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_StartCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Campaign", });
     internal_static_ondewo_vtsi_StopCampaignRequest_descriptor =
-      getDescriptor().getMessageType(19);
+      getDescriptor().getMessageType(25);
     internal_static_ondewo_vtsi_StopCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_StopCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Campaign", });
     internal_static_ondewo_vtsi_HardStopCampaignRequest_descriptor =
-      getDescriptor().getMessageType(20);
+      getDescriptor().getMessageType(26);
     internal_static_ondewo_vtsi_HardStopCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_HardStopCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Campaign", });
     internal_static_ondewo_vtsi_ResumeCampaignRequest_descriptor =
-      getDescriptor().getMessageType(21);
+      getDescriptor().getMessageType(27);
     internal_static_ondewo_vtsi_ResumeCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_ResumeCampaignRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "FieldMask", "Campaign", });
     internal_static_ondewo_vtsi_StreamCampaignStatusRequest_descriptor =
-      getDescriptor().getMessageType(22);
+      getDescriptor().getMessageType(28);
     internal_static_ondewo_vtsi_StreamCampaignStatusRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_StreamCampaignStatusRequest_descriptor,
         new java.lang.String[] { "VtsiProjectName", "CampaignNames", "CampaignDisplayNames", "IncludeCalls", "States", });
     internal_static_ondewo_vtsi_StreamCampaignStatusResponse_descriptor =
-      getDescriptor().getMessageType(23);
+      getDescriptor().getMessageType(29);
     internal_static_ondewo_vtsi_StreamCampaignStatusResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_StreamCampaignStatusResponse_descriptor,
         new java.lang.String[] { "Campaigns", "CampaignCalls", "DeletedCampaignNames", "Snapshot", "EndReason", "EndReasonType", });
     internal_static_ondewo_vtsi_GetCampaignCallRequest_descriptor =
-      getDescriptor().getMessageType(24);
+      getDescriptor().getMessageType(30);
     internal_static_ondewo_vtsi_GetCampaignCallRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_GetCampaignCallRequest_descriptor,
         new java.lang.String[] { "Name", "IncludeAttempts", "FieldMask", });
     internal_static_ondewo_vtsi_CampaignCallRefusal_descriptor =
-      getDescriptor().getMessageType(25);
+      getDescriptor().getMessageType(31);
     internal_static_ondewo_vtsi_CampaignCallRefusal_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CampaignCallRefusal_descriptor,
         new java.lang.String[] { "CampaignCallName", "State", "Reason", });
     internal_static_ondewo_vtsi_CancelCampaignCallsRequest_descriptor =
-      getDescriptor().getMessageType(26);
+      getDescriptor().getMessageType(32);
     internal_static_ondewo_vtsi_CancelCampaignCallsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CancelCampaignCallsRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "CampaignCallNames", "States", "Campaign", });
     internal_static_ondewo_vtsi_CancelCampaignCallsResponse_descriptor =
-      getDescriptor().getMessageType(27);
+      getDescriptor().getMessageType(33);
     internal_static_ondewo_vtsi_CancelCampaignCallsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CancelCampaignCallsResponse_descriptor,
         new java.lang.String[] { "CampaignName", "CancelledCampaignCallNames", "Refused", "RemainingCount", });
     internal_static_ondewo_vtsi_RetryCampaignCallsRequest_descriptor =
-      getDescriptor().getMessageType(28);
+      getDescriptor().getMessageType(34);
     internal_static_ondewo_vtsi_RetryCampaignCallsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_RetryCampaignCallsRequest_descriptor,
         new java.lang.String[] { "Name", "DisplayName", "VtsiProjectName", "CampaignCallNames", "States", "AdditionalAttempts", "NotBefore", "Campaign", });
     internal_static_ondewo_vtsi_RetryCampaignCallsResponse_descriptor =
-      getDescriptor().getMessageType(29);
+      getDescriptor().getMessageType(35);
     internal_static_ondewo_vtsi_RetryCampaignCallsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_RetryCampaignCallsResponse_descriptor,
         new java.lang.String[] { "CampaignName", "RequeuedCampaignCallNames", "Refused", "RemainingCount", "CampaignState", });
     internal_static_ondewo_vtsi_CloneCampaignRequest_descriptor =
-      getDescriptor().getMessageType(30);
+      getDescriptor().getMessageType(36);
     internal_static_ondewo_vtsi_CloneCampaignRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_CloneCampaignRequest_descriptor,

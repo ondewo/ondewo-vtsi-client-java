@@ -4,51 +4,12 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
- * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
- * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
- * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
- * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
- * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
- * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
- * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
- * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
- * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
- * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
- * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
- * project is in a status that does not allow the operation (each RPC names its cases);
- * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
- * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
- * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
- * reached.&lt;/p&gt;
- * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
- * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
- * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
- * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
- * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
- * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
- * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
- * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
- * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
- * is open to every project role and returns only the projects the caller holds a role on.
- * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
- * a project the caller holds no role on, an unknown project included, is answered
- * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
- * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
- * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
- * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
- * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
- * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
- * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
- * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
- * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
- * the password is not needed.&lt;/p&gt;
- * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
- * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
- * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
- * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
- * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+ * ONDEWO VTSI API
+ * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+ * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+ * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+ * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+ * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -337,51 +298,12 @@ public final class ProjectsGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public interface AsyncService {
@@ -575,51 +497,12 @@ public final class ProjectsGrpc {
   /**
    * Base class for the server implementation of the service Projects.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static abstract class ProjectsImplBase
@@ -633,51 +516,12 @@ public final class ProjectsGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Projects.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class ProjectsStub
@@ -889,51 +733,12 @@ public final class ProjectsGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Projects.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class ProjectsBlockingV2Stub
@@ -1138,51 +943,12 @@ public final class ProjectsGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Projects.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class ProjectsBlockingStub
@@ -1387,51 +1153,12 @@ public final class ProjectsGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Projects.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an
-   * Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and
-   * listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its
-   * Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a
-   * &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses
-   * are never set, neither on success nor on failure (they predate the status codes and are kept for wire
-   * compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt;
-   * or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each
-   * naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when
-   * &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the
-   * project is in a status that does not allow the operation (each RPC names its cases);
-   * &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held
-   * it for longer than the server waits (about 30 seconds), in which case nothing was changed and the
-   * request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be
-   * reached.&lt;/p&gt;
-   * &lt;p&gt;Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt;
-   * and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;,
-   * &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the
-   * project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require
-   * &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt;
-   * is open to every project role and returns only the projects the caller holds a role on.
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming
-   * a project the caller holds no role on, an unknown project included, is answered
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal
-   * whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With
-   * enforcement off (the default) every request is served and only logged.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned
-   * as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;,
-   * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to
-   * call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on,
-   * &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other
-   * configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;
-   * or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where
-   * the password is not needed.&lt;/p&gt;
-   * &lt;p&gt;Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project
-   * (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;,
-   * &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change
-   * of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request
-   * with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages VTSI (Virtual Telephone System Integration) PROJECTS: the per-project configuration of an Asterisk SIP server (its SIP trunk, its ports, its Asterisk version) together with the caller and listener capacity of the project and the ONDEWO NLU agents it serves. Deploying a project starts its Asterisk container; callers, listeners, campaigns and softphone accounts of the project need a &lt;code&gt;DEPLOYED&lt;/code&gt; project to place or take calls.
+   * Errors are reported as gRPC status codes. The &lt;code&gt;error_message&lt;/code&gt; fields of the responses are never set, neither on success nor on failure (they predate the status codes and are kept for wire compatibility): &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path, a malformed &lt;code&gt;page_token&lt;/code&gt; or an out-of-range value (each naming the field); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; when &lt;code&gt;CreateVtsiProject&lt;/code&gt; names a project that exists; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; when the project is in a status that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when another create, update, deploy, undeploy or delete of the same project held it for longer than the server waits (about 30 seconds), in which case nothing was changed and the request can be retried; &lt;code&gt;UNAVAILABLE&lt;/code&gt; when the docker daemon or the database cannot be reached.
+   * Authorization (only when the server enforces it, i.e. &lt;code&gt;ONDEWO_VTSI_KEYCLOAK_AUTH_ENABLED&lt;/code&gt; and &lt;code&gt;ONDEWO_VTSI_AUTH_REQUIRED&lt;/code&gt; are both true): a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent. A caller needs a server role (&lt;code&gt;SERVER_ADMIN&lt;/code&gt;, &lt;code&gt;SERVER_MANAGER&lt;/code&gt; or &lt;code&gt;SERVER_USER&lt;/code&gt;), else every RPC is &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;. The project roles are derived from the caller&amp;apos;s roles on the project&amp;apos;s &lt;code&gt;nlu_agent_names&lt;/code&gt;: &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt;, &lt;code&gt;DeleteVtsiProject&lt;/code&gt;, &lt;code&gt;DeployVtsiProject&lt;/code&gt; and &lt;code&gt;UndeployVtsiProject&lt;/code&gt; require &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or higher (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;); &lt;code&gt;ListVtsiProjects&lt;/code&gt; is open to every project role and returns only the projects the caller holds a role on. &lt;code&gt;SERVER_ADMIN&lt;/code&gt; passes every project check. With enforcement on, a well-formed request naming a project the caller holds no role on, an unknown project included, is answered &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; rather than &lt;code&gt;NOT_FOUND&lt;/code&gt;, so the answer does not reveal whether the project exists; &lt;code&gt;NOT_FOUND&lt;/code&gt; is then reserved to &lt;code&gt;SERVER_ADMIN&lt;/code&gt;. With enforcement off (the default) every request is served and only logged.
+   * &lt;b&gt;Credentials.&lt;/b&gt; &lt;code&gt;AsteriskConfigsVariables.sip_trunk_password&lt;/code&gt; is stored and returned as sent (it is not write-only): &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;CreateVtsiProject&lt;/code&gt;, &lt;code&gt;UpdateVtsiProject&lt;/code&gt; and &lt;code&gt;ListVtsiProjects&lt;/code&gt; return it to every caller allowed to call them with a view that populates &lt;code&gt;asterisk_configs&lt;/code&gt;. With enforcement on, &lt;code&gt;ListVtsiProjects&lt;/code&gt; withholds the whole &lt;code&gt;asterisk_configs&lt;/code&gt; (and every other configuration field) from a caller whose highest role on the project is &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or &lt;code&gt;PROJECT_USER&lt;/code&gt;. Use a &lt;code&gt;field_mask&lt;/code&gt; without &lt;code&gt;asterisk_configs&lt;/code&gt; where the password is not needed.
+   * Events: every change emits the matching &lt;code&gt;VtsiEvent&lt;/code&gt; of the project (&lt;code&gt;VTSI_EVENT_VTSI_PROJECT_UPDATED&lt;/code&gt;, &lt;code&gt;_DEPLOYED&lt;/code&gt;, &lt;code&gt;_DEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_UNDEPLOYED&lt;/code&gt;, &lt;code&gt;_UNDEPLOY_FAILED&lt;/code&gt;, &lt;code&gt;_DELETED&lt;/code&gt;) and, for every change of &lt;code&gt;vtsi_project_status&lt;/code&gt;, &lt;code&gt;VTSI_EVENT_VTSI_PROJECT_STATUS_CHANGED&lt;/code&gt;. A request with &lt;code&gt;validate_only&lt;/code&gt; emits nothing.
    * </pre>
    */
   public static final class ProjectsFutureStub

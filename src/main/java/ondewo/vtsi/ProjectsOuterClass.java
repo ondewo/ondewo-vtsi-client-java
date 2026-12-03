@@ -28,7 +28,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
   }
   /**
    * <pre>
-   * &lt;p&gt;Whether a project can run warm intros, and if not, why&lt;/p&gt;
+   * Whether a project can run warm intros, and if not, why. When several reasons apply, the first one in this order is reported: &lt;code&gt;DISABLED_BY_DEPLOYMENT&lt;/code&gt;, &lt;code&gt;NEEDS_CALL_CONTROL_KEY&lt;/code&gt;, &lt;code&gt;NEEDS_LOCAL_ASTERISK&lt;/code&gt;, &lt;code&gt;NEEDS_LISTENER&lt;/code&gt;.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.WarmIntroAvailability}
@@ -37,7 +37,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
      * <pre>
-     * Not computed (e.g. an older server)
+     * Not computed, e.g. by a server older than warm intros. Treat it as unknown, not as available.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_UNSPECIFIED = 0;</code>
@@ -45,7 +45,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     WARM_INTRO_AVAILABILITY_UNSPECIFIED(0),
     /**
      * <pre>
-     * Warm intros can run
+     * Warm intros can run: a WARM transfer whose effective &lt;code&gt;WarmTransferConfig.enabled&lt;/code&gt; is
+     * &lt;code&gt;true&lt;/code&gt; runs one.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_AVAILABLE = 1;</code>
@@ -53,7 +54,9 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     WARM_INTRO_AVAILABILITY_AVAILABLE(1),
     /**
      * <pre>
-     * The deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off
+     * The operator switched warm intros off for the whole deployment (&lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt;
+     * is &lt;code&gt;false&lt;/code&gt;, its default). Writing &lt;code&gt;enabled=true&lt;/code&gt; at any level is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT = 2;</code>
@@ -61,7 +64,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT(2),
     /**
      * <pre>
-     * The project&amp;apos;s Asterisk is not run by this server (or is older than Asterisk 22)
+     * The deployment runs on several hosts, where the server cannot reach the
+     * project&amp;apos;s Asterisk directly to run the intro.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_LOCAL_ASTERISK = 3;</code>
@@ -69,7 +73,11 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     WARM_INTRO_AVAILABILITY_NEEDS_LOCAL_ASTERISK(3),
     /**
      * <pre>
-     * The project has no listener to run the intro (a project with pooled callers only)
+     * The project cannot spare a listener to run the intro bot: its &lt;code&gt;max_listeners&lt;/code&gt; is not above the
+     * number of listeners the deployment keeps free for customer calls (1 unless the operator changed it), and
+     * &lt;code&gt;warm_transfer_defaults.intro_listener_names&lt;/code&gt; reserves none. A caller-only project
+     * (&lt;code&gt;max_listeners = 0&lt;/code&gt;) is the typical case. Raise &lt;code&gt;max_listeners&lt;/code&gt; or reserve intro
+     * listeners.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_LISTENER = 4;</code>
@@ -77,7 +85,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     WARM_INTRO_AVAILABILITY_NEEDS_LISTENER(4),
     /**
      * <pre>
-     * The deployment has no call-control key (&lt;code&gt;ONDEWO_VTSI_CALL_CONTROL_KEY&lt;/code&gt;)
+     * The operator has not configured in-call control for the deployment (no
+     * &lt;code&gt;ONDEWO_VTSI_CALL_CONTROL_KEY&lt;/code&gt;), so the bot of a running call cannot be paused while the intro runs.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_CALL_CONTROL_KEY = 5;</code>
@@ -97,7 +106,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     }
     /**
      * <pre>
-     * Not computed (e.g. an older server)
+     * Not computed, e.g. by a server older than warm intros. Treat it as unknown, not as available.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_UNSPECIFIED = 0;</code>
@@ -105,7 +114,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int WARM_INTRO_AVAILABILITY_UNSPECIFIED_VALUE = 0;
     /**
      * <pre>
-     * Warm intros can run
+     * Warm intros can run: a WARM transfer whose effective &lt;code&gt;WarmTransferConfig.enabled&lt;/code&gt; is
+     * &lt;code&gt;true&lt;/code&gt; runs one.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_AVAILABLE = 1;</code>
@@ -113,7 +123,9 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int WARM_INTRO_AVAILABILITY_AVAILABLE_VALUE = 1;
     /**
      * <pre>
-     * The deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off
+     * The operator switched warm intros off for the whole deployment (&lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt;
+     * is &lt;code&gt;false&lt;/code&gt;, its default). Writing &lt;code&gt;enabled=true&lt;/code&gt; at any level is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT = 2;</code>
@@ -121,7 +133,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT_VALUE = 2;
     /**
      * <pre>
-     * The project&amp;apos;s Asterisk is not run by this server (or is older than Asterisk 22)
+     * The deployment runs on several hosts, where the server cannot reach the
+     * project&amp;apos;s Asterisk directly to run the intro.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_LOCAL_ASTERISK = 3;</code>
@@ -129,7 +142,11 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int WARM_INTRO_AVAILABILITY_NEEDS_LOCAL_ASTERISK_VALUE = 3;
     /**
      * <pre>
-     * The project has no listener to run the intro (a project with pooled callers only)
+     * The project cannot spare a listener to run the intro bot: its &lt;code&gt;max_listeners&lt;/code&gt; is not above the
+     * number of listeners the deployment keeps free for customer calls (1 unless the operator changed it), and
+     * &lt;code&gt;warm_transfer_defaults.intro_listener_names&lt;/code&gt; reserves none. A caller-only project
+     * (&lt;code&gt;max_listeners = 0&lt;/code&gt;) is the typical case. Raise &lt;code&gt;max_listeners&lt;/code&gt; or reserve intro
+     * listeners.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_LISTENER = 4;</code>
@@ -137,7 +154,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int WARM_INTRO_AVAILABILITY_NEEDS_LISTENER_VALUE = 4;
     /**
      * <pre>
-     * The deployment has no call-control key (&lt;code&gt;ONDEWO_VTSI_CALL_CONTROL_KEY&lt;/code&gt;)
+     * The operator has not configured in-call control for the deployment (no
+     * &lt;code&gt;ONDEWO_VTSI_CALL_CONTROL_KEY&lt;/code&gt;), so the bot of a running call cannot be paused while the intro runs.
      * </pre>
      *
      * <code>WARM_INTRO_AVAILABILITY_NEEDS_CALL_CONTROL_KEY = 5;</code>
@@ -233,7 +251,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * &lt;p&gt;Whether a project can use IVR menus, and if not, why&lt;/p&gt;
+   * Whether a project can use IVR menus, and if not, why. The same for every project of a deployment.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.IvrAvailability}
@@ -242,7 +260,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
      * <pre>
-     * Not computed (e.g. an older server)
+     * Not computed, e.g. by a server older than IVR menus. Treat it as unknown, not as available.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_UNSPECIFIED = 0;</code>
@@ -250,7 +268,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     IVR_AVAILABILITY_UNSPECIFIED(0),
     /**
      * <pre>
-     * IVR menus can be published and routed
+     * IVR menus can be published and route inbound numbers (unless the project switched its routes off with
+     * &lt;code&gt;VtsiProject.ivr_menus_enabled = false&lt;/code&gt;).
      * </pre>
      *
      * <code>IVR_AVAILABILITY_AVAILABLE = 1;</code>
@@ -258,7 +277,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     IVR_AVAILABILITY_AVAILABLE(1),
     /**
      * <pre>
-     * The deployment switch &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE&lt;/code&gt; is off
+     * The operator switched IVR menus off for the whole deployment (&lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE&lt;/code&gt; is
+     * &lt;code&gt;false&lt;/code&gt;): no menu routes an inbound call.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_DISABLED_BY_DEPLOYMENT = 2;</code>
@@ -266,7 +286,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     IVR_AVAILABILITY_DISABLED_BY_DEPLOYMENT(2),
     /**
      * <pre>
-     * The project&amp;apos;s Asterisk is not run by this server
+     * The deployment runs on several hosts, where the server cannot reach the
+     * project&amp;apos;s Asterisk directly to apply the routes.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_NEEDS_LOCAL_ASTERISK = 3;</code>
@@ -286,7 +307,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     }
     /**
      * <pre>
-     * Not computed (e.g. an older server)
+     * Not computed, e.g. by a server older than IVR menus. Treat it as unknown, not as available.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_UNSPECIFIED = 0;</code>
@@ -294,7 +315,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int IVR_AVAILABILITY_UNSPECIFIED_VALUE = 0;
     /**
      * <pre>
-     * IVR menus can be published and routed
+     * IVR menus can be published and route inbound numbers (unless the project switched its routes off with
+     * &lt;code&gt;VtsiProject.ivr_menus_enabled = false&lt;/code&gt;).
      * </pre>
      *
      * <code>IVR_AVAILABILITY_AVAILABLE = 1;</code>
@@ -302,7 +324,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int IVR_AVAILABILITY_AVAILABLE_VALUE = 1;
     /**
      * <pre>
-     * The deployment switch &lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE&lt;/code&gt; is off
+     * The operator switched IVR menus off for the whole deployment (&lt;code&gt;ONDEWO_VTSI_IVR_ACTIVE&lt;/code&gt; is
+     * &lt;code&gt;false&lt;/code&gt;): no menu routes an inbound call.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_DISABLED_BY_DEPLOYMENT = 2;</code>
@@ -310,7 +333,8 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     public static final int IVR_AVAILABILITY_DISABLED_BY_DEPLOYMENT_VALUE = 2;
     /**
      * <pre>
-     * The project&amp;apos;s Asterisk is not run by this server
+     * The deployment runs on several hosts, where the server cannot reach the
+     * project&amp;apos;s Asterisk directly to apply the routes.
      * </pre>
      *
      * <code>IVR_AVAILABILITY_NEEDS_LOCAL_ASTERISK = 3;</code>
@@ -602,10 +626,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * Status of a VtsiProject.
-   * Released with unprefixed value names, which are package scoped in proto3 (so no other enum of
-   * &lt;code&gt;ondewo.vtsi&lt;/code&gt; can declare e.g. &lt;code&gt;UNSPECIFIED&lt;/code&gt;); kept for wire and source
-   * compatibility.
+   * Status of a VtsiProject. Released with unprefixed value names, which are package scoped in proto3 (so no other enum of &lt;code&gt;ondewo.vtsi&lt;/code&gt; can declare e.g. &lt;code&gt;UNSPECIFIED&lt;/code&gt;); kept for wire and source compatibility.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.VtsiProjectStatus}
@@ -1044,11 +1065,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * Sorting mode.
-   * Note: unlike most enums of this API the zero value is a real mode, &lt;code&gt;ASCENDING&lt;/code&gt;, not an
-   * &lt;code&gt;..._UNSPECIFIED&lt;/code&gt; placeholder, so an unset mode means ascending. Released this way and kept
-   * for wire and source compatibility (it is also reused by
-   * &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountSorting"&gt;SoftphoneAccountSorting&lt;/a&gt;).
+   * Sorting mode. Note: unlike most enums of this API the zero value is a real mode, &lt;code&gt;ASCENDING&lt;/code&gt;, not an &lt;code&gt;..._UNSPECIFIED&lt;/code&gt; placeholder, so an unset mode means ascending. Released this way and kept for wire and source compatibility (it is also reused by &lt;a href="index.html#ondewo.vtsi.SoftphoneAccountSorting"&gt;SoftphoneAccountSorting&lt;/a&gt;).
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.VtsiProjectSortingMode}
@@ -1193,13 +1210,7 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * Structure of VTSI_PROJECT view
-   * &lt;ul&gt;
-   * &lt;li&gt;CreateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt;
-   * &lt;li&gt;UpdateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt;
-   * &lt;li&gt;GetVTSI_PROJECT: VTSI_PROJECT_VIEW_FULL&lt;/li&gt;
-   * &lt;li&gt;ListVTSI_PROJECTs: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt;
-   * &lt;/ul&gt;
+   * Structure of VTSI_PROJECT view &lt;ul&gt; &lt;li&gt;CreateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt; &lt;li&gt;UpdateVTSI_PROJECT: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt; &lt;li&gt;GetVTSI_PROJECT: VTSI_PROJECT_VIEW_FULL&lt;/li&gt; &lt;li&gt;ListVTSI_PROJECTs: VTSI_PROJECT_VIEW_SHALLOW&lt;/li&gt; &lt;/ul&gt;
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.VtsiProjectView}
@@ -1689,13 +1700,47 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -1705,13 +1750,47 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
         getTransferPhoneNumberAllowlistList();
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -1720,13 +1799,47 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     int getTransferPhoneNumberAllowlistCount();
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -1736,13 +1849,47 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     java.lang.String getTransferPhoneNumberAllowlist(int index);
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -1867,15 +2014,39 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -1884,15 +2055,39 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     boolean hasWarmTransferDefaults();
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -1901,15 +2096,39 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     ondewo.vtsi.CallConfigs.WarmTransferConfig getWarmTransferDefaults();
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -1918,9 +2137,13 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -1929,9 +2152,13 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     boolean hasFeatureAvailability();
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -1940,9 +2167,13 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     ondewo.vtsi.ProjectsOuterClass.VtsiProjectFeatureAvailability getFeatureAvailability();
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -1951,11 +2182,16 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
     /**
      * <pre>
-     * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-     * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-     * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-     * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-     * ends no call.
+     * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+     * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+     * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+     * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+     * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+     * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+     * this switch. There is no per-call setting.&lt;/p&gt;
+     * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+     * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+     * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
      * </pre>
      *
      * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -1964,11 +2200,16 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     boolean hasIvrMenusEnabled();
     /**
      * <pre>
-     * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-     * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-     * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-     * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-     * ends no call.
+     * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+     * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+     * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+     * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+     * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+     * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+     * this switch. There is no per-call setting.&lt;/p&gt;
+     * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+     * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+     * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
      * </pre>
      *
      * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -1978,15 +2219,28 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
 
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -1994,15 +2248,28 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     int getTransferTargetDirectoryCount();
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -2017,15 +2284,28 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     getTransferTargetDirectory();
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -2034,15 +2314,28 @@ public final class ProjectsOuterClass extends com.google.protobuf.GeneratedFile 
     getTransferTargetDirectoryMap();
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -2054,15 +2347,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem getTransferTargetDire
 ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -2657,13 +2963,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
         com.google.protobuf.LazyStringArrayList.emptyList();
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -2675,13 +3015,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -2692,13 +3066,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -2710,13 +3118,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-     * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-     * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-     * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-     * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-     * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-     * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+     * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+     * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+     * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+     * entry.
+     * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+     * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+     * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+     * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+     * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+     * the project.&lt;/p&gt;
+     * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+     * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+     * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;What it is checked against:&lt;/p&gt;
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+     * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+     * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+     * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+     * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+     * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+     * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+     * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+     * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+     * shape.&lt;/li&gt;
+     * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+     * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+     * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+     * it is redeployed; a pooled (persistent) caller started before an edit is not
+     * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+     * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+     * rather than started with no restriction.&lt;/li&gt;
+     * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+     * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+     * does not validate.&lt;/li&gt;
+     * &lt;/ul&gt;
+     * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+     * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+     * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+     * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -2917,15 +3359,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     private ondewo.vtsi.CallConfigs.WarmTransferConfig warmTransferDefaults_;
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -2937,15 +3403,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -2957,15 +3447,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-     * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-     * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-     * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-     * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-     * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+     * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+     * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+     * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+     * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+     * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+     * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+     * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+     * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+     * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+     * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+     * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+     * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+     * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+     * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+     * level says (a WARM transfer joins the target as before warm intros existed), and writing
+     * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+     * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+     * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+     * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+     * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+     * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+     * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+     * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+     * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+     * intro.&lt;/p&gt;
+     * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+     * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+     * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+     * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -2979,9 +3493,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     private ondewo.vtsi.ProjectsOuterClass.VtsiProjectFeatureAvailability featureAvailability_;
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -2993,9 +3511,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -3007,9 +3529,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-     * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-     * Read it instead of learning from a refusal. Ignored on create and update.
+     * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+     * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+     * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+     * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+     * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+     * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+     * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
      * </pre>
      *
      * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -3023,11 +3549,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     private boolean ivrMenusEnabled_ = false;
     /**
      * <pre>
-     * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-     * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-     * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-     * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-     * ends no call.
+     * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+     * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+     * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+     * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+     * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+     * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+     * this switch. There is no per-call setting.&lt;/p&gt;
+     * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+     * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+     * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
      * </pre>
      *
      * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -3039,11 +3570,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-     * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-     * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-     * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-     * ends no call.
+     * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+     * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+     * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+     * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+     * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+     * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+     * this switch. There is no per-call setting.&lt;/p&gt;
+     * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+     * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+     * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
      * </pre>
      *
      * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -3082,15 +3618,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -3111,15 +3660,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -3130,15 +3692,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue);
     }
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -3156,15 +3731,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-     * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-     * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-     * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-     * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-     * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+     * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+     * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+     * intro bot SAYS, never where a call is transferred to.
+     * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+     * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+     * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+     * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+     * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+     * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+     * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+     * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+     * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+     * &lt;p&gt;Example (JSON):&lt;/p&gt;
+     * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+     * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+     * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+     * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+     * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+     * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+     * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+     * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+     * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -5652,13 +6240,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5671,13 +6293,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5688,13 +6344,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5706,13 +6396,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5725,13 +6449,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5750,13 +6508,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5774,13 +6566,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5798,13 +6624,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -5819,13 +6679,47 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Restricts the phone numbers a call of this project may be transferred to with
-       * &lt;pre&gt;&lt;code&gt;TransferCall&lt;/code&gt;&lt;/pre&gt; and a &lt;pre&gt;&lt;code&gt;CallTarget.phone_number&lt;/code&gt;&lt;/pre&gt;. Each entry is an E.164
-       * number or number prefix (&lt;pre&gt;&lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;&lt;/pre&gt;), e.g. &lt;pre&gt;&lt;code&gt;+43&lt;/code&gt;&lt;/pre&gt; or
-       * &lt;pre&gt;&lt;code&gt;+4312345678&lt;/code&gt;&lt;/pre&gt;; a number is allowed when it starts with any entry. Empty: any valid E.164
-       * number is allowed. A refused number answers &lt;pre&gt;&lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt;&lt;/pre&gt; with
-       * &lt;pre&gt;&lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;&lt;/pre&gt; and nothing is sent.
-       * Updatable with the update mask path &lt;pre&gt;&lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;&lt;/pre&gt;.
+       * OPTIONAL: The project&amp;apos;s transfer phone-number allowlist: the phone numbers any call of this project may be
+       * transferred to. Each entry is an E.164 number or a prefix of one (&lt;code&gt;+&lt;/code&gt; and 1 to 15 digits, the first
+       * not &lt;code&gt;0&lt;/code&gt;: &lt;code&gt;^&#92;+[1-9][0-9]{0,14}$&lt;/code&gt;), and a number is allowed when it STARTS WITH any
+       * entry.
+       * &lt;p&gt;Empty (the default): no project restriction. A &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target must still be a
+       * number the deployment accepts as dialable (by default &lt;code&gt;+&lt;/code&gt; and 7 to 15 digits; the operator can
+       * change the accepted format). A legacy &lt;code&gt;transfer_id&lt;/code&gt; and the bot&amp;apos;s own transfers are not held to
+       * that format unless the operator changed it. There is no per-call setting and no deployment-wide list: the
+       * allowlist is the project&amp;apos;s alone and applies to every listener, caller, campaign and scheduled caller of
+       * the project.&lt;/p&gt;
+       * &lt;p&gt;Example: &lt;code&gt;[&amp;quot;+43&amp;quot;, &amp;quot;+4930123456&amp;quot;]&lt;/code&gt; allows every Austrian number, the number
+       * &lt;code&gt;+4930123456&lt;/code&gt; and every extension dialled behind it (&lt;code&gt;+4930123456789&lt;/code&gt;), and refuses
+       * &lt;code&gt;+4989...&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;What it is checked against:&lt;/p&gt;
+       * &lt;ul&gt;
+       * &lt;li&gt;&lt;code&gt;TransferCall&lt;/code&gt; with a &lt;code&gt;CallTarget.phone_number&lt;/code&gt; target, BLIND or WARM: a number
+       * outside the list answers &lt;code&gt;TRANSFER_OUTCOME_TARGET_INVALID&lt;/code&gt; with
+       * &lt;code&gt;error_reason = number-not-allowed&lt;/code&gt;; nothing is sent and the call stays as it was. Read at the
+       * moment of the transfer, so an edit applies to the next transfer of every running call.&lt;/li&gt;
+       * &lt;li&gt;The legacy raw &lt;code&gt;transfer_id&lt;/code&gt; of &lt;code&gt;TransferCall&lt;/code&gt; when it is shaped like a phone number
+       * (&lt;code&gt;+&lt;/code&gt; and digits, or 4 digits followed by more characters, e.g. &lt;code&gt;+4312345678&lt;/code&gt;,
+       * &lt;code&gt;4312345678&lt;/code&gt; or &lt;code&gt;12345&lt;/code&gt;): its digits must pass the list, so the raw field is no way
+       * around it; while the list is non-empty such an id that carries anything but digits is refused too. A softphone
+       * user name routed in the project is not checked even when it looks like a number, nor is an id of any other
+       * shape.&lt;/li&gt;
+       * &lt;li&gt;The bot&amp;apos;s OWN transfers (a transfer the NLU agent asks for during the call): checked inside the call;
+       * there every phone-shaped target, a numeric softphone user name included, counts as a number. A listener or
+       * caller receives the list when it is DEPLOYED, so a running listener keeps the list it was started with until
+       * it is redeployed; a pooled (persistent) caller started before an edit is not
+       * reused afterwards, a new one is deployed with the new list. A listener or caller whose project allowlist cannot
+       * be read is not deployed (&lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;, &lt;code&gt;reason=transfer-allowlist-unreadable&lt;/code&gt;),
+       * rather than started with no restriction.&lt;/li&gt;
+       * &lt;li&gt;The phone-number keys of &lt;code&gt;transfer_target_directory&lt;/code&gt; and the phone-number targets of IVR menu
+       * ROUTE nodes: an update that leaves a directory key outside the list is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=number-not-allowed&lt;/code&gt;), and a menu routing to such a number
+       * does not validate.&lt;/li&gt;
+       * &lt;/ul&gt;
+       * &lt;p&gt;At most 256 entries; a malformed entry or a longer list is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming
+       * it. Duplicates are dropped. Order does not matter. Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and
+       * &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt; (the
+       * whole list is replaced; an empty list removes the restriction); it touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated string transfer_phone_number_allowlist = 17;</code>
@@ -6330,15 +7224,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
           ondewo.vtsi.CallConfigs.WarmTransferConfig, ondewo.vtsi.CallConfigs.WarmTransferConfig.Builder, ondewo.vtsi.CallConfigs.WarmTransferConfigOrBuilder> warmTransferDefaultsBuilder_;
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6349,15 +7267,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6372,15 +7314,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6400,15 +7366,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6426,15 +7416,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6459,15 +7473,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6484,15 +7522,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6504,15 +7566,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6527,15 +7613,39 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: The project&amp;apos;s default warm intro of a WARM transfer (see
-       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): the level below a call&amp;apos;s
-       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and a
-       * &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt;. &lt;code&gt;enabled=true&lt;/code&gt; while the deployment switch
-       * &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off, or a phase-B field while phase B is off, is refused
-       * with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; (&lt;code&gt;reason=warm-intro-disabled&lt;/code&gt; /
-       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;); an invalid field with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it.
-       * Updatable with the update mask path &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g.
-       * &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. Touches no Asterisk.
+       * OPTIONAL: The project&amp;apos;s defaults for the warm intro of a WARM transfer (see
+       * &lt;a href="index.html#ondewo.vtsi.WarmTransferConfig"&gt;WarmTransferConfig&lt;/a&gt;): before a human transfer target
+       * is joined, an ONDEWO bot greets the target, briefs them and asks whether they accept the call.
+       * &lt;p&gt;How it combines with the call: every field is resolved on its own, the most specific level that SETS it
+       * winning: &lt;code&gt;TransferCallRequest.warm_transfer_config&lt;/code&gt; (one transfer) &amp;gt; the call&amp;apos;s
+       * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; (set when the listener, caller, campaign or scheduled
+       * caller was started) &amp;gt; these project defaults &amp;gt; the built-in default of the field. A field left unset here
+       * inherits the built-in default; a text left unset everywhere is the ONDEWO NLU agent&amp;apos;s warm transfer text,
+       * else the built-in text in the intro&amp;apos;s language.&lt;/p&gt;
+       * &lt;p&gt;Example: set &lt;code&gt;enabled=true&lt;/code&gt; and &lt;code&gt;decision_timeout_s=30&lt;/code&gt; here to give every WARM
+       * transfer of the project an intro in which the target has 30 seconds to accept; a campaign that sets
+       * &lt;code&gt;enabled=false&lt;/code&gt; in its own &lt;code&gt;warm_transfer_config&lt;/code&gt; then joins its targets without an intro,
+       * and a single &lt;code&gt;TransferCall&lt;/code&gt; may still switch it back on.&lt;/p&gt;
+       * &lt;p&gt;When the deployment switch &lt;code&gt;ONDEWO_VTSI_WARM_TRANSFER_ENABLED&lt;/code&gt; is off no intro runs, whatever any
+       * level says (a WARM transfer joins the target as before warm intros existed), and writing
+       * &lt;code&gt;enabled=true&lt;/code&gt; here is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=warm-intro-disabled&lt;/code&gt;; defaults stored earlier are kept and apply again once it is on. A
+       * phase-B field (an LLM summary, hold music) while the deployment has not enabled phase B is refused with
+       * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;. Check
+       * &lt;code&gt;feature_availability&lt;/code&gt; first. A field out of its documented range is refused with
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; &lt;code&gt;intro_listener_names&lt;/code&gt; is valid on this level only.&lt;/p&gt;
+       * &lt;p&gt;When it takes effect: the intro settings are read at the moment of each transfer, so an edit applies to the
+       * next transfer of every running call. Whether the bot&amp;apos;s OWN transfers to a human can get an intro is fixed
+       * when a listener or caller is DEPLOYED: switching &lt;code&gt;apply_to_bot_transfers&lt;/code&gt; (or &lt;code&gt;enabled&lt;/code&gt;)
+       * on reaches a running listener, and a pooled caller deployed before the edit, only after they are redeployed.
+       * Switching it off applies to the next bot transfer of every running call, which is then sent without an
+       * intro.&lt;/p&gt;
+       * &lt;p&gt;Unset: no project defaults; only the call&amp;apos;s and the transfer&amp;apos;s values and the built-in defaults
+       * apply (&lt;code&gt;enabled&lt;/code&gt; unset everywhere is &lt;code&gt;false&lt;/code&gt;). Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or its leaf paths, e.g. &lt;code&gt;warm_transfer_defaults.enabled&lt;/code&gt;. The
+       * update itself reloads no Asterisk and ends no call; a changed &lt;code&gt;intro_listener_names&lt;/code&gt; reaches the
+       * project&amp;apos;s Asterisk the next time its configuration is written, e.g. on the next deploy.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmTransferConfig warm_transfer_defaults = 22;</code>
@@ -6559,9 +7669,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
           ondewo.vtsi.ProjectsOuterClass.VtsiProjectFeatureAvailability, ondewo.vtsi.ProjectsOuterClass.VtsiProjectFeatureAvailability.Builder, ondewo.vtsi.ProjectsOuterClass.VtsiProjectFeatureAvailabilityOrBuilder> featureAvailabilityBuilder_;
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6572,9 +7686,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6589,9 +7707,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6611,9 +7733,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6631,9 +7757,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6658,9 +7788,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6677,9 +7811,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6691,9 +7829,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6708,9 +7850,13 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Output only. Which features can run in this project with the deployment, the Asterisk and the listeners it
-       * has now, computed on every &lt;code&gt;GetVtsiProject&lt;/code&gt; / &lt;code&gt;ListVtsiProjects&lt;/code&gt; (it costs no RPC).
-       * Read it instead of learning from a refusal. Ignored on create and update.
+       * Output only. Which optional call features can run in this project right now, given the deployment&amp;apos;s
+       * switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity. Computed on every
+       * &lt;code&gt;GetVtsiProject&lt;/code&gt;, &lt;code&gt;ListVtsiProjects&lt;/code&gt; and &lt;code&gt;UpdateVtsiProject&lt;/code&gt; answer at no extra
+       * cost. Read it before offering or configuring a feature instead of learning from a refusal: e.g. a
+       * &lt;code&gt;warm_intro&lt;/code&gt; other than &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means a warm intro cannot be
+       * expected to run in this project, whatever &lt;code&gt;warm_transfer_defaults&lt;/code&gt; or a call configures.
+       * Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Ignored on create and update.
        * </pre>
        *
        * <code>.ondewo.vtsi.VtsiProjectFeatureAvailability feature_availability = 23;</code>
@@ -6732,11 +7878,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private boolean ivrMenusEnabled_ ;
       /**
        * <pre>
-       * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-       * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-       * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-       * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-       * ends no call.
+       * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+       * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+       * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+       * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+       * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+       * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+       * this switch. There is no per-call setting.&lt;/p&gt;
+       * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+       * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+       * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
        * </pre>
        *
        * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -6748,11 +7899,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-       * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-       * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-       * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-       * ends no call.
+       * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+       * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+       * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+       * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+       * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+       * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+       * this switch. There is no per-call setting.&lt;/p&gt;
+       * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+       * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+       * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
        * </pre>
        *
        * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -6764,11 +7920,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-       * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-       * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-       * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-       * ends no call.
+       * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+       * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+       * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+       * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+       * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+       * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+       * this switch. There is no per-call setting.&lt;/p&gt;
+       * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+       * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+       * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
        * </pre>
        *
        * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -6784,11 +7945,16 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Whether the project&amp;apos;s published IVR menus route its inbound phone numbers. Unset means
-       * &lt;code&gt;true&lt;/code&gt;. &lt;code&gt;false&lt;/code&gt; switches every route off at once (every inbound number reaches the
-       * listener queue as without a menu) and keeps the menus and their phone number bindings, so &lt;code&gt;true&lt;/code&gt;
-       * restores them. Updatable with the update mask path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; it reloads no Asterisk and
-       * ends no call.
+       * OPTIONAL: The project&amp;apos;s master switch for IVR menus: whether its PUBLISHED IVR menus answer the inbound
+       * phone numbers they are bound to. Unset means &lt;code&gt;true&lt;/code&gt;.
+       * &lt;p&gt;&lt;code&gt;false&lt;/code&gt; switches every route of the project off at once: an inbound call to any number reaches
+       * the project&amp;apos;s listener queue exactly as if no menu existed. The menus and their phone number bindings are
+       * kept and can still be edited and published, so setting &lt;code&gt;true&lt;/code&gt; again restores every route as
+       * published. It does not change &lt;code&gt;feature_availability.ivr&lt;/code&gt;, which is about the deployment, not
+       * this switch. There is no per-call setting.&lt;/p&gt;
+       * &lt;p&gt;Withheld from &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask
+       * path &lt;code&gt;ivr_menus_enabled&lt;/code&gt;; on a &lt;code&gt;DEPLOYED&lt;/code&gt; project it only rewrites the inbound routes of
+       * the running Asterisk: no reload, and no call ends.&lt;/p&gt;
        * </pre>
        *
        * <code>optional bool ivr_menus_enabled = 24;</code>
@@ -6838,15 +8004,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6867,15 +8046,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6886,15 +8078,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6911,15 +8116,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6941,15 +8159,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6972,15 +8203,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -6997,15 +8241,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -7024,15 +8281,28 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * OPTIONAL: Directory of the project&amp;apos;s human transfer targets, keyed by the target: an E.164 phone number
-       * (&lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
-       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project. It names a target in a warm intro
-       * (&lt;code&gt;{callee_name}&lt;/code&gt;) and describes it, below a transfer&amp;apos;s own
-       * &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; / &lt;code&gt;callee_description&lt;/code&gt; and the softphone
-       * account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;. That is how the bot&amp;apos;s own handover to
-       * a target names the right person. At most 200 entries; an invalid key or entry is refused with
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Updatable with the update mask path
-       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk.
+       * OPTIONAL: Directory of the project&amp;apos;s HUMAN transfer targets: who a target is and what they do, so that a
+       * warm intro can name the target (&lt;code&gt;{callee_name}&lt;/code&gt;) and brief the bot about them. It changes what the
+       * intro bot SAYS, never where a call is transferred to.
+       * &lt;p&gt;Keyed by the target: an E.164 phone number (&lt;code&gt;+&lt;/code&gt; and 7 to 15 digits,
+       * &lt;code&gt;^&#92;+[1-9][0-9]{6,14}$&lt;/code&gt;, which must also pass &lt;code&gt;transfer_phone_number_allowlist&lt;/code&gt;) or the
+       * &lt;code&gt;sip_username&lt;/code&gt; of a softphone account of the project.&lt;/p&gt;
+       * &lt;p&gt;How it combines: the name and the description are each taken from the first source that has one: the
+       * transfer&amp;apos;s effective &lt;code&gt;WarmTransferConfig.callee_display_name&lt;/code&gt; /
+       * &lt;code&gt;callee_description&lt;/code&gt; (the transfer, the call, then &lt;code&gt;warm_transfer_defaults&lt;/code&gt;), then the
+       * target softphone account&amp;apos;s &lt;code&gt;display_name&lt;/code&gt; / &lt;code&gt;description&lt;/code&gt;, then this directory. With
+       * none, the intro speaks a variant without a name. This is how the bot&amp;apos;s own handover to a target (the NLU
+       * agent naming a softphone user, e.g. &lt;code&gt;berger&lt;/code&gt;) names the right person.&lt;/p&gt;
+       * &lt;p&gt;Example (JSON):&lt;/p&gt;
+       * &lt;pre&gt;&lt;code&gt;{&amp;quot;berger&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Frau Berger, Buchhaltung&amp;quot;,
+       * &amp;quot;description&amp;quot;: &amp;quot;Handles invoices and reminders&amp;quot;},
+       * &amp;quot;+4312345678&amp;quot;: {&amp;quot;displayName&amp;quot;: &amp;quot;Support hotline&amp;quot;}}&lt;/code&gt;&lt;/pre&gt;
+       * &lt;p&gt;Read at the moment of each warm intro, so an edit applies to the next transfer. At most 200 entries; a key
+       * that is neither an allowed phone number nor a softphone user name of the project, or an invalid entry (see
+       * &lt;code&gt;TransferTargetDirectoryItem&lt;/code&gt;), is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it. Empty (the
+       * default): targets are named only by the transfer&amp;apos;s settings and the softphone accounts. Withheld from
+       * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; and &lt;code&gt;PROJECT_USER&lt;/code&gt;. Updatable with the update mask path
+       * &lt;code&gt;transfer_target_directory&lt;/code&gt; (the whole map is replaced). Touches no Asterisk and ends no call.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, .ondewo.vtsi.TransferTargetDirectoryItem&gt; transfer_target_directory = 25;</code>
@@ -7109,7 +8379,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+     * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+     * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
      * </pre>
      *
      * <code>string display_name = 1;</code>
@@ -7118,7 +8389,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     java.lang.String getDisplayName();
     /**
      * <pre>
-     * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+     * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+     * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
      * </pre>
      *
      * <code>string display_name = 1;</code>
@@ -7129,7 +8401,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+     * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+     * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
      * </pre>
      *
      * <code>string description = 2;</code>
@@ -7138,7 +8411,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     java.lang.String getDescription();
     /**
      * <pre>
-     * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+     * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+     * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
      * </pre>
      *
      * <code>string description = 2;</code>
@@ -7149,7 +8423,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One human transfer target of &lt;code&gt;VtsiProject.transfer_target_directory&lt;/code&gt;. Carries no secret&lt;/p&gt;
+   * One human transfer target of &lt;code&gt;VtsiProject.transfer_target_directory&lt;/code&gt;: how a warm intro names and describes the person behind one phone number or softphone account. Both texts are given to the intro bot and may be spoken to the target; neither may contain SIP markup (&lt;code&gt;&amp;lt;SIP:&lt;/code&gt;), which is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Carries no secret.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.TransferTargetDirectoryItem}
@@ -7200,7 +8474,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     private volatile java.lang.Object displayName_ = "";
     /**
      * <pre>
-     * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+     * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+     * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
      * </pre>
      *
      * <code>string display_name = 1;</code>
@@ -7221,7 +8496,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+     * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+     * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
      * </pre>
      *
      * <code>string display_name = 1;</code>
@@ -7247,7 +8523,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     private volatile java.lang.Object description_ = "";
     /**
      * <pre>
-     * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+     * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+     * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
      * </pre>
      *
      * <code>string description = 2;</code>
@@ -7268,7 +8545,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+     * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+     * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
      * </pre>
      *
      * <code>string description = 2;</code>
@@ -7461,7 +8739,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One human transfer target of &lt;code&gt;VtsiProject.transfer_target_directory&lt;/code&gt;. Carries no secret&lt;/p&gt;
+     * One human transfer target of &lt;code&gt;VtsiProject.transfer_target_directory&lt;/code&gt;: how a warm intro names and describes the person behind one phone number or softphone account. Both texts are given to the intro bot and may be spoken to the target; neither may contain SIP markup (&lt;code&gt;&amp;lt;SIP:&lt;/code&gt;), which is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Carries no secret.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.TransferTargetDirectoryItem}
@@ -7618,7 +8896,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private java.lang.Object displayName_ = "";
       /**
        * <pre>
-       * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+       * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+       * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
        * </pre>
        *
        * <code>string display_name = 1;</code>
@@ -7638,7 +8917,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+       * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+       * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
        * </pre>
        *
        * <code>string display_name = 1;</code>
@@ -7659,7 +8939,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+       * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+       * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
        * </pre>
        *
        * <code>string display_name = 1;</code>
@@ -7676,7 +8957,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+       * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+       * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
        * </pre>
        *
        * <code>string display_name = 1;</code>
@@ -7690,7 +8972,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Who the target is, e.g. &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters
+       * Required. Who the target is, spoken as &lt;code&gt;{callee_name}&lt;/code&gt; in a warm intro, e.g.
+       * &lt;code&gt;Frau Berger, Buchhaltung&lt;/code&gt;. 1 to 128 characters, not blank.
        * </pre>
        *
        * <code>string display_name = 1;</code>
@@ -7710,7 +8993,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private java.lang.Object description_ = "";
       /**
        * <pre>
-       * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+       * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+       * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
        * </pre>
        *
        * <code>string description = 2;</code>
@@ -7730,7 +9014,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+       * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+       * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
        * </pre>
        *
        * <code>string description = 2;</code>
@@ -7751,7 +9036,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+       * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+       * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
        * </pre>
        *
        * <code>string description = 2;</code>
@@ -7768,7 +9054,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+       * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+       * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
        * </pre>
        *
        * <code>string description = 2;</code>
@@ -7782,7 +9069,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * The target&amp;apos;s role and context, for a warm intro&amp;apos;s briefing. At most 512 characters
+       * OPTIONAL: The target&amp;apos;s role and context, given to the intro bot for its briefing, e.g.
+       * &lt;code&gt;Handles invoices and payment reminders&lt;/code&gt;. At most 512 characters; empty: no description.
        * </pre>
        *
        * <code>string description = 2;</code>
@@ -7856,7 +9144,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * Whether a WARM transfer can run a warm intro
+     * Whether a WARM transfer of this project can run a warm intro. Anything but
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -7865,7 +9156,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     int getWarmIntroValue();
     /**
      * <pre>
-     * Whether a WARM transfer can run a warm intro
+     * Whether a WARM transfer of this project can run a warm intro. Anything but
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -7875,7 +9169,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (LLM summary, hold music) are accepted
+     * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (an LLM-written summary, hold music for the
+     * caller) are accepted: &lt;code&gt;true&lt;/code&gt; exactly when the deployment has enabled warm intros AND phase B. While
+     * &lt;code&gt;false&lt;/code&gt;, setting one of them at any level is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>bool warm_intro_phase_b = 2;</code>
@@ -7885,7 +9182,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * Whether the project can publish and route IVR menus
+     * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+     * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -7894,7 +9192,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     int getIvrValue();
     /**
      * <pre>
-     * Whether the project can publish and route IVR menus
+     * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+     * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -7904,7 +9203,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Which features can run in a VTSI project. Output only&lt;/p&gt;
+   * Which optional call features can run in a VTSI project, and if not, why. Output only; computed from the deployment&amp;apos;s switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity, never from a single call&amp;apos;s configuration.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.VtsiProjectFeatureAvailability}
@@ -7954,7 +9253,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     private int warmIntro_ = 0;
     /**
      * <pre>
-     * Whether a WARM transfer can run a warm intro
+     * Whether a WARM transfer of this project can run a warm intro. Anything but
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -7965,7 +9267,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * Whether a WARM transfer can run a warm intro
+     * Whether a WARM transfer of this project can run a warm intro. Anything but
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+     * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
      * </pre>
      *
      * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -7980,7 +9285,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     private boolean warmIntroPhaseB_ = false;
     /**
      * <pre>
-     * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (LLM summary, hold music) are accepted
+     * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (an LLM-written summary, hold music for the
+     * caller) are accepted: &lt;code&gt;true&lt;/code&gt; exactly when the deployment has enabled warm intros AND phase B. While
+     * &lt;code&gt;false&lt;/code&gt;, setting one of them at any level is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+     * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>bool warm_intro_phase_b = 2;</code>
@@ -7995,7 +9303,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     private int ivr_ = 0;
     /**
      * <pre>
-     * Whether the project can publish and route IVR menus
+     * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+     * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8006,7 +9315,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * Whether the project can publish and route IVR menus
+     * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+     * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8201,7 +9511,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Which features can run in a VTSI project. Output only&lt;/p&gt;
+     * Which optional call features can run in a VTSI project, and if not, why. Output only; computed from the deployment&amp;apos;s switches, where the project&amp;apos;s Asterisk runs and the project&amp;apos;s listener capacity, never from a single call&amp;apos;s configuration.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.VtsiProjectFeatureAvailability}
@@ -8366,7 +9676,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private int warmIntro_ = 0;
       /**
        * <pre>
-       * Whether a WARM transfer can run a warm intro
+       * Whether a WARM transfer of this project can run a warm intro. Anything but
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -8377,7 +9690,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether a WARM transfer can run a warm intro
+       * Whether a WARM transfer of this project can run a warm intro. Anything but
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -8392,7 +9708,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether a WARM transfer can run a warm intro
+       * Whether a WARM transfer of this project can run a warm intro. Anything but
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -8405,7 +9724,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether a WARM transfer can run a warm intro
+       * Whether a WARM transfer of this project can run a warm intro. Anything but
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -8422,7 +9744,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether a WARM transfer can run a warm intro
+       * Whether a WARM transfer of this project can run a warm intro. Anything but
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_AVAILABLE&lt;/code&gt; means an intro cannot be expected to run, whatever
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt;, a call or a transfer configures; with
+       * &lt;code&gt;WARM_INTRO_AVAILABILITY_DISABLED_BY_DEPLOYMENT&lt;/code&gt; a WARM transfer joins its target without one.
        * </pre>
        *
        * <code>.ondewo.vtsi.WarmIntroAvailability warm_intro = 1;</code>
@@ -8438,7 +9763,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private boolean warmIntroPhaseB_ ;
       /**
        * <pre>
-       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (LLM summary, hold music) are accepted
+       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (an LLM-written summary, hold music for the
+       * caller) are accepted: &lt;code&gt;true&lt;/code&gt; exactly when the deployment has enabled warm intros AND phase B. While
+       * &lt;code&gt;false&lt;/code&gt;, setting one of them at any level is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>bool warm_intro_phase_b = 2;</code>
@@ -8450,7 +9778,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (LLM summary, hold music) are accepted
+       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (an LLM-written summary, hold music for the
+       * caller) are accepted: &lt;code&gt;true&lt;/code&gt; exactly when the deployment has enabled warm intros AND phase B. While
+       * &lt;code&gt;false&lt;/code&gt;, setting one of them at any level is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>bool warm_intro_phase_b = 2;</code>
@@ -8466,7 +9797,10 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (LLM summary, hold music) are accepted
+       * Whether the phase-B fields of &lt;code&gt;WarmTransferConfig&lt;/code&gt; (an LLM-written summary, hold music for the
+       * caller) are accepted: &lt;code&gt;true&lt;/code&gt; exactly when the deployment has enabled warm intros AND phase B. While
+       * &lt;code&gt;false&lt;/code&gt;, setting one of them at any level is refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt;
+       * &lt;code&gt;reason=phase-b-not-enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>bool warm_intro_phase_b = 2;</code>
@@ -8482,7 +9816,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       private int ivr_ = 0;
       /**
        * <pre>
-       * Whether the project can publish and route IVR menus
+       * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+       * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8493,7 +9828,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the project can publish and route IVR menus
+       * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+       * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8508,7 +9844,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the project can publish and route IVR menus
+       * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+       * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8521,7 +9858,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the project can publish and route IVR menus
+       * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+       * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -8538,7 +9876,8 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
       }
       /**
        * <pre>
-       * Whether the project can publish and route IVR menus
+       * Whether the project can publish IVR menus and route inbound numbers through them. Independent of the
+       * project&amp;apos;s own switch &lt;code&gt;VtsiProject.ivr_menus_enabled&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.IvrAvailability ivr = 3;</code>
@@ -14540,7 +15879,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
      *
      * <code>string error_message = 2 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-     *     See ondewo/vtsi/projects.proto;l=644
+     *     See ondewo/vtsi/projects.proto;l=708
      * @return The errorMessage.
      */
     @java.lang.Deprecated java.lang.String getErrorMessage();
@@ -14552,7 +15891,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
      *
      * <code>string error_message = 2 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-     *     See ondewo/vtsi/projects.proto;l=644
+     *     See ondewo/vtsi/projects.proto;l=708
      * @return The bytes for errorMessage.
      */
     @java.lang.Deprecated com.google.protobuf.ByteString
@@ -14680,7 +16019,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
      *
      * <code>string error_message = 2 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-     *     See ondewo/vtsi/projects.proto;l=644
+     *     See ondewo/vtsi/projects.proto;l=708
      * @return The errorMessage.
      */
     @java.lang.Override
@@ -14704,7 +16043,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
      *
      * <code>string error_message = 2 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-     *     See ondewo/vtsi/projects.proto;l=644
+     *     See ondewo/vtsi/projects.proto;l=708
      * @return The bytes for errorMessage.
      */
     @java.lang.Override
@@ -15307,7 +16646,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
        *
        * <code>string error_message = 2 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-       *     See ondewo/vtsi/projects.proto;l=644
+       *     See ondewo/vtsi/projects.proto;l=708
        * @return The errorMessage.
        */
       @java.lang.Deprecated public java.lang.String getErrorMessage() {
@@ -15330,7 +16669,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
        *
        * <code>string error_message = 2 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-       *     See ondewo/vtsi/projects.proto;l=644
+       *     See ondewo/vtsi/projects.proto;l=708
        * @return The bytes for errorMessage.
        */
       @java.lang.Deprecated public com.google.protobuf.ByteString
@@ -15354,7 +16693,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
        *
        * <code>string error_message = 2 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-       *     See ondewo/vtsi/projects.proto;l=644
+       *     See ondewo/vtsi/projects.proto;l=708
        * @param value The errorMessage to set.
        * @return This builder for chaining.
        */
@@ -15374,7 +16713,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
        *
        * <code>string error_message = 2 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-       *     See ondewo/vtsi/projects.proto;l=644
+       *     See ondewo/vtsi/projects.proto;l=708
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearErrorMessage() {
@@ -15391,7 +16730,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
        *
        * <code>string error_message = 2 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CreateVtsiProjectRequest.error_message is deprecated.
-       *     See ondewo/vtsi/projects.proto;l=644
+       *     See ondewo/vtsi/projects.proto;l=708
        * @param value The bytes for errorMessage to set.
        * @return This builder for chaining.
        */
@@ -17775,8 +19114,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
   }
   /**
    * <pre>
-   * Request to list VTSI projects. The filters are combined with AND; the values within one repeated
-   * field are combined with OR; an unset field or an empty repeated field does not filter.
+   * Request to list VTSI projects. The filters are combined with AND; the values within one repeated field are combined with OR; an unset field or an empty repeated field does not filter.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListVtsiProjectsRequest}
@@ -18621,8 +19959,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * Request to list VTSI projects. The filters are combined with AND; the values within one repeated
-     * field are combined with OR; an unset field or an empty repeated field does not filter.
+     * Request to list VTSI projects. The filters are combined with AND; the values within one repeated field are combined with OR; an unset field or an empty repeated field does not filter.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListVtsiProjectsRequest}
@@ -21610,8 +22947,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
 
     /**
      * <pre>
-     * Enum to specify the sorting field for VTSI projects.
-     * Enum defining the field by which VTSI projects can be sorted
+     * Enum to specify the sorting field for VTSI projects. Enum defining the field by which VTSI projects can be sorted
      * </pre>
      *
      * Protobuf enum {@code ondewo.vtsi.VtsiProjectSorting.VtsiProjectSortingField}
@@ -25340,9 +26676,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
   }
   /**
    * <pre>
-   * Request to delete a VTSI project
-   * A deployed VTSI project is undeployed automatically before it is deleted (see
-   * &lt;a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject"&gt;DeleteVtsiProject&lt;/a&gt;).
+   * Request to delete a VTSI project A deployed VTSI project is undeployed automatically before it is deleted (see &lt;a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject"&gt;DeleteVtsiProject&lt;/a&gt;).
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteVtsiProjectRequest}
@@ -25596,9 +26930,7 @@ ondewo.vtsi.ProjectsOuterClass.TransferTargetDirectoryItem defaultValue) {
     }
     /**
      * <pre>
-     * Request to delete a VTSI project
-     * A deployed VTSI project is undeployed automatically before it is deleted (see
-     * &lt;a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject"&gt;DeleteVtsiProject&lt;/a&gt;).
+     * Request to delete a VTSI project A deployed VTSI project is undeployed automatically before it is deleted (see &lt;a href="index.html#ondewo.vtsi.Projects.DeleteVtsiProject"&gt;DeleteVtsiProject&lt;/a&gt;).
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteVtsiProjectRequest}

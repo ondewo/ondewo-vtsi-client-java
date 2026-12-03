@@ -29,30 +29,12 @@ public final class EventsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * Every event VTSI reports. Values are grouped by resource in blocks of 100; numbers are stable.
-   * &lt;p&gt;&lt;b&gt;Attributes.&lt;/b&gt; &lt;code&gt;VtsiEventMessage.attributes&lt;/code&gt; carries the event-specific values listed at
-   * each value below; a key whose value is unknown is left out, and keys not listed are never sent. Formats:
-   * counts and numbers are base-10 integers without separators (&lt;code&gt;3&lt;/code&gt;); booleans are
-   * &lt;code&gt;true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;; times are RFC 3339 in UTC with a numeric offset
-   * (&lt;code&gt;2026-10-11T12:00:00+00:00&lt;/code&gt;, fractional seconds possible); resource names are complete
-   * (&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;); &lt;code&gt;updated_fields&lt;/code&gt; is a
-   * comma-separated list of &lt;code&gt;update_mask&lt;/code&gt; paths without spaces (&lt;code&gt;display_name,url&lt;/code&gt;);
-   * a campaign &lt;code&gt;state&lt;/code&gt; / &lt;code&gt;previous_state&lt;/code&gt; is the &lt;code&gt;CampaignState&lt;/code&gt; name WITHOUT
-   * its &lt;code&gt;CAMPAIGN_STATE_&lt;/code&gt; prefix (&lt;code&gt;RUNNING&lt;/code&gt;). An event carries at most 20 attributes and
-   * a value at most 256 characters (longer values are cut); &lt;code&gt;description&lt;/code&gt; and
-   * &lt;code&gt;sip_status_description&lt;/code&gt; at most 1024 characters.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Call status attributes&lt;/b&gt;, on every event derived from a change of a call&amp;apos;s SIP status (marked
-   * "call status attributes" below): &lt;code&gt;caller_name&lt;/code&gt;, &lt;code&gt;listener_name&lt;/code&gt; or
-   * &lt;code&gt;scheduled_caller_name&lt;/code&gt; (the resource that owns the call, the one that applies) and
-   * &lt;code&gt;phone_number&lt;/code&gt; (the callee or caller number in clear, where recorded; treat it as personal
-   * data). Such an event also sets &lt;code&gt;call_name&lt;/code&gt;, &lt;code&gt;sip_status_type&lt;/code&gt;,
-   * &lt;code&gt;previous_sip_status_type&lt;/code&gt; (unset for a new call record), &lt;code&gt;sip_status_description&lt;/code&gt;
-   * and &lt;code&gt;resource_sequence&lt;/code&gt; (the call&amp;apos;s status change number), and has a deterministic
-   * &lt;code&gt;event_id&lt;/code&gt;, so replicas observing the same change report one event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Campaign call attributes&lt;/b&gt;, on the &lt;code&gt;VTSI_EVENT_CAMPAIGN_CALL_*&lt;/code&gt; events:
-   * &lt;code&gt;attempt_number&lt;/code&gt; (attempts started so far), &lt;code&gt;phone_number&lt;/code&gt; (the callee in clear) and
-   * &lt;code&gt;caller_name&lt;/code&gt; (caller of the current or last attempt). They also set &lt;code&gt;call_name&lt;/code&gt;,
-   * &lt;code&gt;campaign_name&lt;/code&gt;, &lt;code&gt;sip_status_type&lt;/code&gt;, &lt;code&gt;sip_status_description&lt;/code&gt; and
-   * &lt;code&gt;resource_sequence&lt;/code&gt;; never &lt;code&gt;campaign_statistics&lt;/code&gt;.&lt;/p&gt;
+   *
+   * &lt;b&gt;Attributes.&lt;/b&gt; &lt;code&gt;VtsiEventMessage.attributes&lt;/code&gt; carries the event-specific values listed at each value below; a key whose value is unknown is left out, and keys not listed are never sent. Formats: counts and numbers are base-10 integers without separators (&lt;code&gt;3&lt;/code&gt;); booleans are &lt;code&gt;true&lt;/code&gt; / &lt;code&gt;false&lt;/code&gt;; times are RFC 3339 in UTC with a numeric offset (&lt;code&gt;2026-10-11T12:00:00+00:00&lt;/code&gt;, fractional seconds possible); resource names are complete (&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;); &lt;code&gt;updated_fields&lt;/code&gt; is a comma-separated list of &lt;code&gt;update_mask&lt;/code&gt; paths without spaces (&lt;code&gt;display_name,url&lt;/code&gt;); a campaign &lt;code&gt;state&lt;/code&gt; / &lt;code&gt;previous_state&lt;/code&gt; is the &lt;code&gt;CampaignState&lt;/code&gt; name WITHOUT its &lt;code&gt;CAMPAIGN_STATE_&lt;/code&gt; prefix (&lt;code&gt;RUNNING&lt;/code&gt;). An event carries at most 20 attributes and a value at most 256 characters (longer values are cut); &lt;code&gt;description&lt;/code&gt; and &lt;code&gt;sip_status_description&lt;/code&gt; at most 1024 characters.
+   *
+   * &lt;b&gt;Call status attributes&lt;/b&gt;, on every event derived from a change of a call&amp;apos;s SIP status (marked "call status attributes" below): &lt;code&gt;caller_name&lt;/code&gt;, &lt;code&gt;listener_name&lt;/code&gt; or &lt;code&gt;scheduled_caller_name&lt;/code&gt; (the resource that owns the call, the one that applies) and &lt;code&gt;phone_number&lt;/code&gt; (the callee or caller number in clear, where recorded; treat it as personal data). Such an event also sets &lt;code&gt;call_name&lt;/code&gt;, &lt;code&gt;sip_status_type&lt;/code&gt;, &lt;code&gt;previous_sip_status_type&lt;/code&gt; (unset for a new call record), &lt;code&gt;sip_status_description&lt;/code&gt; and &lt;code&gt;resource_sequence&lt;/code&gt; (the call&amp;apos;s status change number), and has a deterministic &lt;code&gt;event_id&lt;/code&gt;, so replicas observing the same change report one event.
+   *
+   * &lt;b&gt;Campaign call attributes&lt;/b&gt;, on the &lt;code&gt;VTSI_EVENT_CAMPAIGN_CALL_*&lt;/code&gt; events: &lt;code&gt;attempt_number&lt;/code&gt; (attempts started so far), &lt;code&gt;phone_number&lt;/code&gt; (the callee in clear) and &lt;code&gt;caller_name&lt;/code&gt; (caller of the current or last attempt). They also set &lt;code&gt;call_name&lt;/code&gt;, &lt;code&gt;campaign_name&lt;/code&gt;, &lt;code&gt;sip_status_type&lt;/code&gt;, &lt;code&gt;sip_status_description&lt;/code&gt; and &lt;code&gt;resource_sequence&lt;/code&gt;; never &lt;code&gt;campaign_statistics&lt;/code&gt;.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.VtsiEvent}
@@ -2369,10 +2351,8 @@ public final class EventsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * HTTP method of a webhook request.
-   * &lt;p&gt;Note: the zero value &lt;code&gt;WEBHOOK_HTTP_METHOD_UNSPECIFIED&lt;/code&gt; is not "no method" but means
-   * &lt;code&gt;POST&lt;/code&gt;, the default. It keeps its released name for wire and source compatibility; a webhook
-   * written with it is stored and sent as POST, and &lt;code&gt;Webhook.http_method&lt;/code&gt; then reads back
-   * &lt;code&gt;WEBHOOK_HTTP_METHOD_POST&lt;/code&gt;.&lt;/p&gt;
+   *
+   * Note: the zero value &lt;code&gt;WEBHOOK_HTTP_METHOD_UNSPECIFIED&lt;/code&gt; is not "no method" but means &lt;code&gt;POST&lt;/code&gt;, the default. It keeps its released name for wire and source compatibility; a webhook written with it is stored and sent as POST, and &lt;code&gt;Webhook.http_method&lt;/code&gt; then reads back &lt;code&gt;WEBHOOK_HTTP_METHOD_POST&lt;/code&gt;.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.WebhookHttpMethod}
@@ -2895,8 +2875,7 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * One event. This is the body of a webhook request (proto3 JSON with the original field names)
-   * and the unit of the &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream.
+   * One event. This is the body of a webhook request (proto3 JSON with the original field names) and the unit of the &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.VtsiEventMessage}
@@ -3934,8 +3913,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * One event. This is the body of a webhook request (proto3 JSON with the original field names)
-     * and the unit of the &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream.
+     * One event. This is the body of a webhook request (proto3 JSON with the original field names) and the unit of the &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.VtsiEventMessage}
@@ -9900,8 +9878,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Delivery counters of a webhook. Approximate: summed over every server replica and flushed every
-   * few seconds.
+   * Delivery counters of a webhook. Approximate: summed over every server replica and flushed every few seconds.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.WebhookDeliveryStatistics}
@@ -10374,8 +10351,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Delivery counters of a webhook. Approximate: summed over every server replica and flushed every
-     * few seconds.
+     * Delivery counters of a webhook. Approximate: summed over every server replica and flushed every few seconds.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.WebhookDeliveryStatistics}
@@ -15163,9 +15139,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Selects events for &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; without a stored subscription, and narrows a
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; window. Every set field narrows the selection (AND); the entries of one
-   * list are alternatives (OR).
+   * Selects events for &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; without a stored subscription, and narrows a &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; window. Every set field narrows the selection (AND); the entries of one list are alternatives (OR).
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.VtsiEventFilter}
@@ -15775,9 +15749,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Selects events for &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; without a stored subscription, and narrows a
-     * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; window. Every set field narrows the selection (AND); the entries of one
-     * list are alternatives (OR).
+     * Selects events for &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; without a stored subscription, and narrows a &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; window. Every set field narrows the selection (AND); the entries of one list are alternatives (OR).
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.VtsiEventFilter}

@@ -4,7 +4,7 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+ * ONDEWO VTSI API
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -1595,7 +1595,7 @@ public final class CallsGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public interface AsyncService {
@@ -2523,7 +2523,7 @@ public final class CallsGrpc {
   /**
    * Base class for the server implementation of the service Calls.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public static abstract class CallsImplBase
@@ -2537,7 +2537,7 @@ public final class CallsGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Calls.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public static final class CallsStub
@@ -3525,7 +3525,7 @@ public final class CallsGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Calls.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public static final class CallsBlockingV2Stub
@@ -4474,7 +4474,7 @@ public final class CallsGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Calls.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public static final class CallsBlockingStub
@@ -5391,7 +5391,7 @@ public final class CallsGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Calls.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
+   * ONDEWO VTSI API
    * </pre>
    */
   public static final class CallsFutureStub

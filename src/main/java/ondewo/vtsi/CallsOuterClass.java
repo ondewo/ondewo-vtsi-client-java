@@ -233,7 +233,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;How a call is transferred&lt;/p&gt;
+   * How a call is transferred
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.TransferMode}
@@ -393,7 +393,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;Outcome of a transfer&lt;/p&gt;
+   * Outcome of a transfer
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.TransferOutcome}
@@ -733,7 +733,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;Desired setting of one media control flag of a call&lt;/p&gt;
+   * Desired setting of one media control flag of a call
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallMediaSetting}
@@ -887,7 +887,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;How an invited participant takes part in a call&lt;/p&gt;
+   * How an invited participant takes part in a call
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.ParticipantMode}
@@ -1041,7 +1041,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;What the bot does while a CONFERENCE participant is ringing or joined&lt;/p&gt;
+   * What the bot does while a CONFERENCE participant is ringing or joined
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.BotPolicyOnJoin}
@@ -1212,7 +1212,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;State of an invited participant&lt;/p&gt;
+   * State of an invited participant
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.ParticipantState}
@@ -1400,9 +1400,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;Why an invited participant failed or left: the typed form of &lt;code&gt;CallParticipant.end_reason&lt;/code&gt;, one value
-   * per string that field documents. New values may be added; a client that meets a value it does not know reads
-   * &lt;code&gt;CallParticipant.end_reason&lt;/code&gt; instead.&lt;/p&gt;
+   * Why an invited participant failed or left: the typed form of &lt;code&gt;CallParticipant.end_reason&lt;/code&gt;, one value per string that field documents. New values may be added; a client that meets a value it does not know reads &lt;code&gt;CallParticipant.end_reason&lt;/code&gt; instead.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.ParticipantEndReason}
@@ -1677,7 +1675,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;Mode of a call audio stream&lt;/p&gt;
+   * Mode of a call audio stream
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallAudioMode}
@@ -1831,7 +1829,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * &lt;p&gt;Why a call audio stream ended&lt;/p&gt;
+   * Why a call audio stream ended
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallAudioEndReason}
@@ -2053,11 +2051,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * How much of a &lt;code&gt;Call&lt;/code&gt;, &lt;code&gt;Caller&lt;/code&gt;, &lt;code&gt;Listener&lt;/code&gt; or &lt;code&gt;ScheduledCaller&lt;/code&gt; a read
-   * RPC populates. The &lt;code&gt;call_view&lt;/code&gt; fields that take it are &lt;code&gt;optional&lt;/code&gt;, so an unset view can be
-   * told apart from &lt;code&gt;MINIMUM&lt;/code&gt;; each request documents what an unset view means. Quirk kept for wire
-   * compatibility: the zero value is &lt;code&gt;MINIMUM&lt;/code&gt;, not an &lt;code&gt;*_UNSPECIFIED&lt;/code&gt; sentinel, so a client
-   * that SETS the field to its zero value asks for the minimum view.
+   * How much of a &lt;code&gt;Call&lt;/code&gt;, &lt;code&gt;Caller&lt;/code&gt;, &lt;code&gt;Listener&lt;/code&gt; or &lt;code&gt;ScheduledCaller&lt;/code&gt; a read RPC populates. The &lt;code&gt;call_view&lt;/code&gt; fields that take it are &lt;code&gt;optional&lt;/code&gt;, so an unset view can be told apart from &lt;code&gt;MINIMUM&lt;/code&gt;; each request documents what an unset view means. Quirk kept for wire compatibility: the zero value is &lt;code&gt;MINIMUM&lt;/code&gt;, not an &lt;code&gt;*_UNSPECIFIED&lt;/code&gt; sentinel, so a client that SETS the field to its zero value asks for the minimum view.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallView}
@@ -2368,10 +2362,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * The kind of resource a call, a status or a statistics bucket belongs to.
-   * &lt;p&gt;Quirk kept for wire compatibility: the zero value is &lt;code&gt;BOTH&lt;/code&gt;, not an &lt;code&gt;*_UNSPECIFIED&lt;/code&gt;
-   * sentinel. It is never the type of a stored call: &lt;code&gt;Call.call_type&lt;/code&gt; is &lt;code&gt;LISTENER&lt;/code&gt;,
-   * &lt;code&gt;CALLER&lt;/code&gt; or, for a call placed by a scheduled caller, &lt;code&gt;SCHEDULED_CALLER&lt;/code&gt;. In
-   * &lt;code&gt;CallFilter.call_types&lt;/code&gt; an empty list, or a list holding &lt;code&gt;BOTH&lt;/code&gt;, matches every call.&lt;/p&gt;
+   *
+   * Quirk kept for wire compatibility: the zero value is &lt;code&gt;BOTH&lt;/code&gt;, not an &lt;code&gt;*_UNSPECIFIED&lt;/code&gt; sentinel. It is never the type of a stored call: &lt;code&gt;Call.call_type&lt;/code&gt; is &lt;code&gt;LISTENER&lt;/code&gt;, &lt;code&gt;CALLER&lt;/code&gt; or, for a call placed by a scheduled caller, &lt;code&gt;SCHEDULED_CALLER&lt;/code&gt;. In &lt;code&gt;CallFilter.call_types&lt;/code&gt; an empty list, or a list holding &lt;code&gt;BOTH&lt;/code&gt;, matches every call.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallType}
@@ -3241,8 +3233,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3251,8 +3248,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasSipBaseConfig();
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3261,8 +3263,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.SipBaseConfig getSipBaseConfig();
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3271,8 +3278,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -3281,8 +3300,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -3291,8 +3322,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.CommonServicesConfig getCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -3391,9 +3434,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * Listener represents a listener instance that waits for incoming calls.
-   * &lt;p&gt;A listener is persistent: its container takes one call after the other, and &lt;code&gt;call_name&lt;/code&gt; names
-   * the current call (or the record that waits for the next one). Listeners are never pooled, so a
-   * &lt;code&gt;Listener&lt;/code&gt; has no &lt;code&gt;pooled&lt;/code&gt; field.&lt;/p&gt;
+   *
+   * A listener is persistent: its container takes one call after the other, and &lt;code&gt;call_name&lt;/code&gt; names the current call (or the record that waits for the next one). Listeners are never pooled, so a &lt;code&gt;Listener&lt;/code&gt; has no &lt;code&gt;pooled&lt;/code&gt; field.
+   *
+   * Its configuration (&lt;code&gt;sip_base_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) is applied ONCE, when the listener&amp;apos;s container is deployed, and then governs EVERY inbound call that container answers: the same agent, voices, turn taking, interruption handling and timing for the first call and for the hundredth. Each call still starts clean (its own NLU session, nothing carried over from the previous call); only the configuration is shared.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.Listener}
@@ -3548,8 +3592,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.SipBaseConfig sipBaseConfig_;
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3561,8 +3610,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3574,8 +3628,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+     * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+     * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+     * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+     * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+     * container and every call it answers keep the configuration they were deployed with until the server
+     * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -3589,8 +3648,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.CommonServicesConfig commonServicesConfig_;
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -3602,8 +3673,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -3615,8 +3698,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+     * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+     * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+     * returned only to a caller who may see the whole project; every other caller receives only the identity and
+     * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+     * everything else left empty.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both. The returned configuration is what was requested, not the
+     * resolved values.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+     * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+     * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4018,9 +4113,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Listener represents a listener instance that waits for incoming calls.
-     * &lt;p&gt;A listener is persistent: its container takes one call after the other, and &lt;code&gt;call_name&lt;/code&gt; names
-     * the current call (or the record that waits for the next one). Listeners are never pooled, so a
-     * &lt;code&gt;Listener&lt;/code&gt; has no &lt;code&gt;pooled&lt;/code&gt; field.&lt;/p&gt;
+     *
+     * A listener is persistent: its container takes one call after the other, and &lt;code&gt;call_name&lt;/code&gt; names the current call (or the record that waits for the next one). Listeners are never pooled, so a &lt;code&gt;Listener&lt;/code&gt; has no &lt;code&gt;pooled&lt;/code&gt; field.
+     *
+     * Its configuration (&lt;code&gt;sip_base_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) is applied ONCE, when the listener&amp;apos;s container is deployed, and then governs EVERY inbound call that container answers: the same agent, voices, turn taking, interruption handling and timing for the first call and for the hundredth. Each call still starts clean (its own NLU session, nothing carried over from the previous call); only the configuration is shared.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.Listener}
@@ -4494,8 +4590,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.SipBaseConfig, ondewo.vtsi.CallConfigs.SipBaseConfig.Builder, ondewo.vtsi.CallConfigs.SipBaseConfigOrBuilder> sipBaseConfigBuilder_;
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4506,8 +4607,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4522,8 +4628,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4543,8 +4654,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4562,8 +4678,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4588,8 +4709,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4606,8 +4732,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4619,8 +4750,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4635,8 +4771,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP service configuration of the listener&amp;apos;s container, i.e. which ondewo-sip image version
+       * (&lt;code&gt;sip_sim_version&lt;/code&gt;) answers the listener&amp;apos;s calls. As stored: a request that left
+       * &lt;code&gt;sip_sim_version&lt;/code&gt; empty is stored (and returned) with the image tag the server deployed, the
+       * deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;. Applies to every call of the listener.
+       * Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;, which changes the STORED configuration only: the running
+       * container and every call it answers keep the configuration they were deployed with until the server
+       * recreates the listener (see &lt;code&gt;UpdateListener&lt;/code&gt;).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 3;</code>
@@ -4660,8 +4801,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.CommonServicesConfig, ondewo.vtsi.CallConfigs.CommonServicesConfig.Builder, ondewo.vtsi.CallConfigs.CommonServicesConfigOrBuilder> commonServicesConfigBuilder_;
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4672,8 +4825,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4688,8 +4853,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4709,8 +4886,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4728,8 +4917,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4754,8 +4955,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4772,8 +4985,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4785,8 +5010,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -4801,8 +5038,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateListener&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of every call of the listener: speech-to-text, NLU agent, text-to-speech, CSI and,
+       * in &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers and handles the call&amp;apos;s media. Populated in the
+       * &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role: the whole configuration, credentials included, is
+       * returned only to a caller who may see the whole project; every other caller receives only the identity and
+       * routing fields (agent, language, service hosts and ports, ...) and &lt;code&gt;voice_interaction_config&lt;/code&gt;,
+       * everything else left empty.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both. The returned configuration is what was requested, not the
+       * resolved values.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateListener&lt;/code&gt; (stored configuration only, see there): a change reaches the
+       * listener&amp;apos;s calls only once the server recreates the listener from it. To apply a new configuration to
+       * the calls right away, stop the listener (which hangs up its current call) and start a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5326,8 +5575,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5336,8 +5590,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasSipCallerConfig();
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5346,8 +5605,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.SipCallerConfig getSipCallerConfig();
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5356,8 +5620,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5366,8 +5638,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5376,8 +5656,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.CommonServicesConfig getCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5522,6 +5810,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * Caller represents a caller instance that initiates outbound calls
+   *
+   * Its configuration (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) is the configuration of the outbound call(s) it places. A ONE-SHOT caller is exactly one call: the configuration applies to that call and to nothing else. A POOLED caller (&lt;code&gt;pooled&lt;/code&gt;, deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt;, on by default) is kept warm after its call and reused for a later &lt;code&gt;StartCaller&lt;/code&gt; only when that request asks for the IDENTICAL configuration: everything except &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt;, which are sent per call, must match, the SIP image version and the credentials included. A request that differs in any other field is served by a newly deployed caller, so a pooled caller never places a call with another request&amp;apos;s configuration.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.Caller}
@@ -5677,8 +5967,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.SipCallerConfig sipCallerConfig_;
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5690,8 +5985,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5703,8 +6003,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-     * there).
+     * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+     * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+     * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+     * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+     * &lt;code&gt;SHALLOW&lt;/code&gt; and
+     * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+     * only and never a running call (see there).
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -5718,8 +6023,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.CommonServicesConfig commonServicesConfig_;
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5731,8 +6044,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -5744,8 +6065,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-     * (stored configuration only, see there).
+     * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+     * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+     * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+     * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+     * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+     * default. A value set here wins over both.&lt;/p&gt;
+     * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+     * call that is running or was already placed.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -6247,6 +6576,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Caller represents a caller instance that initiates outbound calls
+     *
+     * Its configuration (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) is the configuration of the outbound call(s) it places. A ONE-SHOT caller is exactly one call: the configuration applies to that call and to nothing else. A POOLED caller (&lt;code&gt;pooled&lt;/code&gt;, deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt;, on by default) is kept warm after its call and reused for a later &lt;code&gt;StartCaller&lt;/code&gt; only when that request asks for the IDENTICAL configuration: everything except &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt;, which are sent per call, must match, the SIP image version and the credentials included. A request that differs in any other field is served by a newly deployed caller, so a pooled caller never places a call with another request&amp;apos;s configuration.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.Caller}
@@ -6746,8 +7077,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.SipCallerConfig, ondewo.vtsi.CallConfigs.SipCallerConfig.Builder, ondewo.vtsi.CallConfigs.SipCallerConfigOrBuilder> sipCallerConfigBuilder_;
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6758,8 +7094,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6774,8 +7115,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6795,8 +7141,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6814,8 +7165,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6840,8 +7196,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6858,8 +7219,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6871,8 +7237,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6887,8 +7258,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see
-       * there).
+       * SIP configuration of the caller&amp;apos;s call: the callee it dials (&lt;code&gt;callee_id&lt;/code&gt;), the SIP headers
+       * sent on the INVITE (&lt;code&gt;sip_headers&lt;/code&gt;) and the ondewo-sip image version
+       * (&lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt;; stored with the tag the server deployed, the deployment
+       * setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;, when the request left it empty). Populated in the
+       * &lt;code&gt;SHALLOW&lt;/code&gt; and
+       * &lt;code&gt;FULL&lt;/code&gt; views. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;, which changes the STORED configuration
+       * only and never a running call (see there).
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 3;</code>
@@ -6912,8 +7288,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.CommonServicesConfig, ondewo.vtsi.CallConfigs.CommonServicesConfig.Builder, ondewo.vtsi.CallConfigs.CommonServicesConfigOrBuilder> commonServicesConfigBuilder_;
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -6924,8 +7308,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -6940,8 +7332,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -6961,8 +7361,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -6980,8 +7388,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -7006,8 +7422,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -7024,8 +7448,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -7037,8 +7469,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -7053,8 +7493,16 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI. Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt;
-       * (stored configuration only, see there).
+       * Service configuration of the caller&amp;apos;s call(s): speech-to-text, NLU agent, text-to-speech, CSI and, in
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; and &lt;code&gt;sip_vtsi_config&lt;/code&gt;, how the bot listens, takes turns,
+       * lets itself be interrupted, times its answers, detects answering machines and handles the call&amp;apos;s media.
+       * Populated in the &lt;code&gt;FULL&lt;/code&gt; view only, and redacted by role like
+       * &lt;code&gt;Listener.common_services_config&lt;/code&gt;.
+       * &lt;p&gt;A field left unset here was left unset by the request, and the call INHERITS for it: the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting where the server&amp;apos;s operator configured one, otherwise the built-in
+       * default. A value set here wins over both.&lt;/p&gt;
+       * &lt;p&gt;Updatable with &lt;code&gt;UpdateCaller&lt;/code&gt; (stored configuration only, see there): no update ever changes a
+       * call that is running or was already placed.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -7729,7 +8177,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7738,7 +8189,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasSipBaseConfig();
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7747,7 +8201,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.SipBaseConfig getSipBaseConfig();
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7756,7 +8213,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -7765,7 +8235,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -7774,7 +8257,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.CommonServicesConfig getCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -7861,6 +8357,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * Request for starting a listener
+   *
+   * The listener&amp;apos;s configuration is fixed when its container is deployed and then applies to EVERY inbound call the listener answers, one after the other, until the listener is stopped or the server recreates it (see &lt;code&gt;UpdateListener&lt;/code&gt;). Example: to let callers of one hotline interrupt the bot, start its listeners with &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled = true&lt;/code&gt;; every call those listeners take then allows barge-in, while a listener started without the block keeps the default.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StartListenerRequest}
@@ -7957,7 +8455,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.SipBaseConfig sipBaseConfig_;
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7969,7 +8470,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7981,7 +8485,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration
+     * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+     * image version; empty uses the server&amp;apos;s default (deployment setting
+     * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+     * and returns.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -7995,7 +8502,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.CommonServicesConfig commonServicesConfig_;
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8007,7 +8527,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8019,7 +8552,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+     * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+     * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+     * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+     * out.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+     * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8345,6 +8891,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Request for starting a listener
+     *
+     * The listener&amp;apos;s configuration is fixed when its container is deployed and then applies to EVERY inbound call the listener answers, one after the other, until the listener is stopped or the server recreates it (see &lt;code&gt;UpdateListener&lt;/code&gt;). Example: to let callers of one hotline interrupt the bot, start its listeners with &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled = true&lt;/code&gt;; every call those listeners take then allows barge-in, while a listener started without the block keeps the default.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StartListenerRequest}
@@ -8666,7 +9214,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.SipBaseConfig, ondewo.vtsi.CallConfigs.SipBaseConfig.Builder, ondewo.vtsi.CallConfigs.SipBaseConfigOrBuilder> sipBaseConfigBuilder_;
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8677,7 +9228,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8692,7 +9246,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8712,7 +9269,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8730,7 +9290,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8755,7 +9318,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8772,7 +9338,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8784,7 +9353,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8799,7 +9371,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP service configuration of the listener&amp;apos;s container. &lt;code&gt;sip_sim_version&lt;/code&gt; picks the ondewo-sip
+       * image version; empty uses the server&amp;apos;s default (deployment setting
+       * &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;), and the tag actually deployed is what the listener stores
+       * and returns.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipBaseConfig sip_base_config = 2;</code>
@@ -8823,7 +9398,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.CommonServicesConfig, ondewo.vtsi.CallConfigs.CommonServicesConfig.Builder, ondewo.vtsi.CallConfigs.CommonServicesConfigOrBuilder> commonServicesConfigBuilder_;
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8834,7 +9422,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8849,7 +9450,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8869,7 +9483,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8887,7 +9514,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8912,7 +9552,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8929,7 +9582,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8941,7 +9607,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -8956,7 +9635,20 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of every call this listener will answer: speech-to-text, NLU agent, text-to-speech,
+       * CSI, the voice interaction (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response
+       * timing, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration starts nothing and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt; is refused on a listener
+       * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, &lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;): a listener never dials
+       * out.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this listener&amp;apos;s calls. A deployment setting is read when the listener&amp;apos;s container is
+       * deployed, so a later change of it reaches a running listener only when the listener is recreated.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -10421,7 +11113,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10430,7 +11125,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getListenerRequestsList();
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10438,7 +11136,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallsOuterClass.StartListenerRequest getListenerRequests(int index);
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10446,7 +11147,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     int getListenerRequestsCount();
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10455,7 +11159,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getListenerRequestsOrBuilderList();
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10672,7 +11379,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private java.util.List<ondewo.vtsi.CallsOuterClass.StartListenerRequest> listenerRequests_;
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10683,7 +11393,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10695,7 +11408,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10706,7 +11422,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -10717,7 +11436,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Listeners that should be started
+     * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+     * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+     * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+     * without; nothing is shared between the entries.
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11457,7 +12179,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11471,7 +12196,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11485,7 +12213,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11499,7 +12230,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11520,7 +12254,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11538,7 +12275,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11558,7 +12298,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11579,7 +12322,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11597,7 +12343,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11615,7 +12364,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11634,7 +12386,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11651,7 +12406,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11668,7 +12426,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11679,7 +12440,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11693,7 +12457,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11708,7 +12475,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11719,7 +12489,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -11731,7 +12504,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Listeners that should be started
+       * Listeners that should be started, each with its OWN configuration (&lt;code&gt;sip_base_config&lt;/code&gt;,
+       * &lt;code&gt;common_services_config&lt;/code&gt;), which applies to every inbound call that listener answers. Entries
+       * may carry different configurations, e.g. a group of listeners with interruptions enabled beside a group
+       * without; nothing is shared between the entries.
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartListenerRequest listener_requests = 2;</code>
@@ -13574,7 +14350,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13583,7 +14364,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasSipCallerConfig();
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13592,7 +14378,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.SipCallerConfig getSipCallerConfig();
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13601,7 +14392,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -13610,7 +14417,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -13619,7 +14442,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.CommonServicesConfig getCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -13707,6 +14546,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * Request for starting a caller
+   *
+   * One request is one outbound call, and its configuration applies to that call only. Example: to place a call whose bot the callee may interrupt, set &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled = true&lt;/code&gt; (the other fields of &lt;code&gt;interruption_handling_config&lt;/code&gt; then tune when speech counts as an interruption); the next request without that block places its call with the default, in which the callee&amp;apos;s speech does not interrupt the bot.
+   *
+   * The same message is the entry of &lt;code&gt;StartCallersRequest&lt;/code&gt;, of a scheduled caller (&lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;) and of a campaign (&lt;code&gt;AddCallersToCampaignRequest&lt;/code&gt;), with the differences described at those fields.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StartCallerRequest}
@@ -13803,7 +14646,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.SipCallerConfig sipCallerConfig_;
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13815,7 +14663,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13827,7 +14680,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * SIP service configuration
+     * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+     * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+     * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+     * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+     * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+     * warm caller.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -13841,7 +14699,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.CommonServicesConfig commonServicesConfig_;
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -13853,7 +14727,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -13865,7 +14755,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+     * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+     * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+     * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+     * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+     * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+     * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+     * over both for this call.&lt;/p&gt;
+     * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+     * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+     * connect but behaves the same. Answering machine detection
+     * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+     * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+     * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14192,6 +15098,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Request for starting a caller
+     *
+     * One request is one outbound call, and its configuration applies to that call only. Example: to place a call whose bot the callee may interrupt, set &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled = true&lt;/code&gt; (the other fields of &lt;code&gt;interruption_handling_config&lt;/code&gt; then tune when speech counts as an interruption); the next request without that block places its call with the default, in which the callee&amp;apos;s speech does not interrupt the bot.
+     *
+     * The same message is the entry of &lt;code&gt;StartCallersRequest&lt;/code&gt;, of a scheduled caller (&lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;) and of a campaign (&lt;code&gt;AddCallersToCampaignRequest&lt;/code&gt;), with the differences described at those fields.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StartCallerRequest}
@@ -14513,7 +15423,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.SipCallerConfig, ondewo.vtsi.CallConfigs.SipCallerConfig.Builder, ondewo.vtsi.CallConfigs.SipCallerConfigOrBuilder> sipCallerConfigBuilder_;
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14524,7 +15439,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14539,7 +15459,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14559,7 +15484,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14577,7 +15507,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14602,7 +15537,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14619,7 +15559,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14631,7 +15576,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14646,7 +15596,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * SIP service configuration
+       * SIP configuration of the call: &lt;code&gt;callee_id&lt;/code&gt; (required: whom to dial), &lt;code&gt;sip_headers&lt;/code&gt; (sent
+       * on the INVITE, at most 64) and &lt;code&gt;sip_base_config.sip_sim_version&lt;/code&gt; (the ondewo-sip image version;
+       * empty uses the server&amp;apos;s default, deployment setting &lt;code&gt;ONDEWO_VTSI_DEFAULT_SIP_IMAGE_TAG&lt;/code&gt;). A
+       * missing &lt;code&gt;callee_id&lt;/code&gt; or too many headers is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. On a pooled caller the
+       * callee and the headers are sent per call, so two requests that differ only there can be served by the same
+       * warm caller.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 2;</code>
@@ -14670,7 +15625,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.CommonServicesConfig, ondewo.vtsi.CallConfigs.CommonServicesConfig.Builder, ondewo.vtsi.CallConfigs.CommonServicesConfigOrBuilder> commonServicesConfigBuilder_;
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14681,7 +15652,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14696,7 +15683,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14716,7 +15719,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14734,7 +15753,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14759,7 +15794,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14776,7 +15827,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14788,7 +15855,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -14803,7 +15886,23 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call: speech-to-text, NLU agent, text-to-speech, CSI, the voice interaction
+       * (&lt;code&gt;voice_interaction_config&lt;/code&gt;: turn detection, interruptions, response timing, answering machine
+       * detection, transfers, DTMF) and the call&amp;apos;s media (&lt;code&gt;sip_vtsi_config&lt;/code&gt;).
+       * &lt;p&gt;Validated as a whole before anything is started, including live checks against the configured NLU, S2T
+       * and T2S services (and RabbitMQ when configured); a refused configuration places no call and is answered
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;, an unreachable service with &lt;code&gt;UNAVAILABLE&lt;/code&gt;. A value outside a
+       * field&amp;apos;s documented range is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+       * &lt;p&gt;Inheritance: every field left unset inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting
+       * where the server&amp;apos;s operator configured one, otherwise the built-in default; a value set here wins
+       * over both for this call.&lt;/p&gt;
+       * &lt;p&gt;Pooled callers: the call is served by a warm pooled caller only when one runs exactly this
+       * configuration (credentials included); otherwise a new caller is deployed for it, which takes longer to
+       * connect but behaves the same. Answering machine detection
+       * (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) runs only on a pooled caller:
+       * while the deployment setting &lt;code&gt;ONDEWO_VTSI_CALLER_PERSISTENT&lt;/code&gt; is off, and on every scheduled
+       * caller, a request carrying it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 3;</code>
@@ -16271,7 +17370,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16280,7 +17383,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getCallerRequestsList();
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16288,7 +17395,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallsOuterClass.StartCallerRequest getCallerRequests(int index);
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16296,7 +17407,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     int getCallerRequestsCount();
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16305,7 +17420,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getCallerRequestsOrBuilderList();
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16522,7 +17641,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private java.util.List<ondewo.vtsi.CallsOuterClass.StartCallerRequest> callerRequests_;
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16533,7 +17656,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16545,7 +17672,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16556,7 +17687,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -16567,7 +17702,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Callers that should be started
+     * Callers that should be started, one outbound call each, each with its OWN configuration
+     * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+     * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+     * against the upstream services once. Pooled callers are matched per entry (see
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17307,7 +18446,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17321,7 +18464,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17335,7 +18482,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17349,7 +18500,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17370,7 +18525,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17388,7 +18547,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17408,7 +18571,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17429,7 +18596,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17447,7 +18618,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17465,7 +18640,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17484,7 +18663,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17501,7 +18684,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17518,7 +18705,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17529,7 +18720,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17543,7 +18738,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17558,7 +18757,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17569,7 +18772,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -17581,7 +18788,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Callers that should be started
+       * Callers that should be started, one outbound call each, each with its OWN configuration
+       * (&lt;code&gt;sip_caller_config&lt;/code&gt;, &lt;code&gt;common_services_config&lt;/code&gt;) that applies to its own call only.
+       * Entries may differ in any field; entries that share one &lt;code&gt;common_services_config&lt;/code&gt; are validated
+       * against the upstream services once. Pooled callers are matched per entry (see
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -45176,6 +46387,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45187,6 +46405,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45198,6 +46423,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45223,6 +46455,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -45265,6 +46503,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -45307,6 +46551,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -45455,6 +46705,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45469,6 +46726,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45483,6 +46747,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
      * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+     * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+     * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+     * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+     * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+     * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+     * it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -45513,6 +46784,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -45558,6 +46835,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -45603,6 +46886,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
      * replaced as a whole, never appended to; a named scalar left at its zero value writes what
      * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+     * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+     * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+     * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+     * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+     * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+     * default);&lt;/li&gt;
      * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
      * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
      * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46147,6 +47436,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46160,6 +47456,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46177,6 +47480,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46199,6 +47509,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46219,6 +47536,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46246,6 +47570,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46265,6 +47596,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46279,6 +47617,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46296,6 +47641,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The caller to update, identified by &lt;code&gt;caller.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/callers/&amp;lt;caller_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new values
        * of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the caller&amp;apos;s STORED configuration, never a call. A call that is running
+       * or was already placed keeps the configuration its container was deployed with. A one-shot caller places
+       * no further call, so for it the update changes only what is stored and returned. A pooled caller is
+       * deployed from the stored configuration only when the server recycles the project&amp;apos;s pooled callers
+       * (see &lt;code&gt;Calls.UpdateCaller&lt;/code&gt;); until then it keeps running, and being matched by, the
+       * configuration it was deployed with. To place a call with a new configuration, start a new caller with
+       * it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Caller caller = 1;</code>
@@ -46336,6 +47688,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46380,6 +47738,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46428,6 +47792,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46481,6 +47851,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46532,6 +47908,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46590,6 +47972,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46640,6 +48028,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46685,6 +48079,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -46733,6 +48133,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;li&gt;a path naming a scalar, repeated or map field replaces exactly that field; a repeated or map field is
        * replaced as a whole, never appended to; a named scalar left at its zero value writes what
        * &lt;code&gt;StartCaller&lt;/code&gt; stores for that value (the create default);&lt;/li&gt;
+       * &lt;li&gt;a path naming an &lt;code&gt;optional&lt;/code&gt; field (e.g.
+       * &lt;code&gt;common_services_config.voice_interaction_config.interruption_handling_config.enabled&lt;/code&gt;)
+       * writes the value sent when the request&amp;apos;s &lt;code&gt;caller&lt;/code&gt; sets it, &lt;code&gt;false&lt;/code&gt; and
+       * &lt;code&gt;0&lt;/code&gt; included, and CLEARS it when it does not, so that the configuration inherits that
+       * setting again (the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in
+       * default);&lt;/li&gt;
        * &lt;li&gt;a field that no path names is left untouched;&lt;/li&gt;
        * &lt;li&gt;a path naming a member of a &lt;code&gt;oneof&lt;/code&gt; (e.g.
        * &lt;code&gt;common_services_config.nlu_vtsi_config.auth_token&lt;/code&gt;) SETS that member, clearing the other
@@ -47207,8 +48613,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCaller"&gt;Calls.UpdateCaller&lt;/a&gt;, and one
-   * entry of &lt;code&gt;UpdateCallersResponse&lt;/code&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCaller"&gt;Calls.UpdateCaller&lt;/a&gt;, and one entry of &lt;code&gt;UpdateCallersResponse&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateCallerResponse}
@@ -47587,8 +48992,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCaller"&gt;Calls.UpdateCaller&lt;/a&gt;, and one
-     * entry of &lt;code&gt;UpdateCallersResponse&lt;/code&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCaller"&gt;Calls.UpdateCaller&lt;/a&gt;, and one entry of &lt;code&gt;UpdateCallersResponse&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateCallerResponse}
@@ -48221,7 +49625,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48230,7 +49635,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getUpdateCallerRequestsList();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48238,7 +49644,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallsOuterClass.UpdateCallerRequest getUpdateCallerRequests(int index);
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48246,7 +49653,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     int getUpdateCallerRequestsCount();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48255,7 +49663,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getUpdateCallerRequestsOrBuilderList();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48315,15 +49724,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCallers"&gt;Calls.UpdateCallers&lt;/a&gt;.
-   * &lt;p&gt;Rejected as a whole, nothing being written, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same caller, an entry
-   * whose &lt;code&gt;caller.name&lt;/code&gt; is malformed or whose project segment differs from
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt; or &lt;code&gt;validate_only&lt;/code&gt; set, or an unknown
-   * &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown
-   * project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on
-   * or a role below the one &lt;code&gt;UpdateCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a
-   * well-formed name of the right project that names no caller is that entry&amp;apos;s
-   * &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+   *
+   * Rejected as a whole, nothing being written, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same caller, an entry whose &lt;code&gt;caller.name&lt;/code&gt; is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt; or &lt;code&gt;validate_only&lt;/code&gt; set, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one &lt;code&gt;UpdateCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateCallersRequest}
@@ -48424,7 +49826,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private java.util.List<ondewo.vtsi.CallsOuterClass.UpdateCallerRequest> updateCallerRequests_;
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48435,7 +49838,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48447,7 +49851,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48458,7 +49863,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48469,7 +49875,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+     * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -48754,15 +50161,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCallers"&gt;Calls.UpdateCallers&lt;/a&gt;.
-     * &lt;p&gt;Rejected as a whole, nothing being written, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-     * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same caller, an entry
-     * whose &lt;code&gt;caller.name&lt;/code&gt; is malformed or whose project segment differs from
-     * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt; or &lt;code&gt;validate_only&lt;/code&gt; set, or an unknown
-     * &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown
-     * project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on
-     * or a role below the one &lt;code&gt;UpdateCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a
-     * well-formed name of the right project that names no caller is that entry&amp;apos;s
-     * &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+     *
+     * Rejected as a whole, nothing being written, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same caller, an entry whose &lt;code&gt;caller.name&lt;/code&gt; is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt; or &lt;code&gt;validate_only&lt;/code&gt; set, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one &lt;code&gt;UpdateCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateCallersRequest}
@@ -49114,7 +50514,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49128,7 +50529,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49142,7 +50544,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49156,7 +50559,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49177,7 +50581,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49195,7 +50600,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49215,7 +50621,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49236,7 +50643,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49254,7 +50662,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49272,7 +50681,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49291,7 +50701,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49308,7 +50719,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49325,7 +50737,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49336,7 +50749,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49350,7 +50764,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49365,7 +50780,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49376,7 +50792,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -49388,7 +50805,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateCaller&lt;/code&gt;: each changes the stored
+       * configuration of its caller only, and no running or placed call (see &lt;code&gt;UpdateCallerRequest.caller&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateCallerRequest update_caller_requests = 2;</code>
@@ -50969,6 +52387,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -50980,6 +52406,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -50991,6 +52425,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51152,6 +52594,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51166,6 +52616,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51180,6 +52638,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
      * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
      * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+     * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+     * redeploy the listener: its running container answers its current call and every following inbound call
+     * with the configuration it was deployed with. The stored configuration takes effect only when the server
+     * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+     * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+     * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+     * configuration. To make every following call use the new configuration at once, stop the listener and start
+     * a new one with it.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51748,6 +53214,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51761,6 +53235,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51778,6 +53260,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51800,6 +53290,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51820,6 +53318,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51847,6 +53353,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51866,6 +53380,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51880,6 +53402,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -51897,6 +53427,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The listener to update, identified by &lt;code&gt;listener.name&lt;/code&gt;
        * (&lt;pre&gt;&lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/listeners/&amp;lt;listener_uuid&amp;gt;&lt;/code&gt;&lt;/pre&gt;), carrying the new
        * values of the fields named in &lt;code&gt;update_mask&lt;/code&gt;. Its fields that no path names are ignored.
+       * &lt;p&gt;What the new values change: the listener&amp;apos;s STORED configuration. &lt;code&gt;UpdateListener&lt;/code&gt; does NOT
+       * redeploy the listener: its running container answers its current call and every following inbound call
+       * with the configuration it was deployed with. The stored configuration takes effect only when the server
+       * recreates the listener from it, i.e. when it recycles the project&amp;apos;s listeners onto its Asterisk (an
+       * &lt;code&gt;UpdateVtsiProject&lt;/code&gt; of a deployed project, the recovery after the project&amp;apos;s Asterisk
+       * restarted, a change of the project&amp;apos;s TLS trust anchor); a restart of the same container keeps the old
+       * configuration. To make every following call use the new configuration at once, stop the listener and start
+       * a new one with it.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.Listener listener = 1;</code>
@@ -52515,8 +54053,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListener"&gt;Calls.UpdateListener&lt;/a&gt;, and
-   * one entry of &lt;code&gt;UpdateListenersResponse&lt;/code&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListener"&gt;Calls.UpdateListener&lt;/a&gt;, and one entry of &lt;code&gt;UpdateListenersResponse&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateListenerResponse}
@@ -52890,8 +54427,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListener"&gt;Calls.UpdateListener&lt;/a&gt;, and
-     * one entry of &lt;code&gt;UpdateListenersResponse&lt;/code&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListener"&gt;Calls.UpdateListener&lt;/a&gt;, and one entry of &lt;code&gt;UpdateListenersResponse&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateListenerResponse}
@@ -53513,7 +55049,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53522,7 +55060,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getUpdateListenerRequestsList();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53530,7 +55070,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallsOuterClass.UpdateListenerRequest getUpdateListenerRequests(int index);
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53538,7 +55080,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     int getUpdateListenerRequestsCount();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53547,7 +55091,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
         getUpdateListenerRequestsOrBuilderList();
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53609,9 +55155,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   /**
    * <pre>
    * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListeners"&gt;Calls.UpdateListeners&lt;/a&gt;.
-   * &lt;p&gt;Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with listeners instead of callers and
-   * &lt;code&gt;UpdateListener&lt;/code&gt; as the role reference; every other error is reported per entry, e.g. a
-   * well-formed name of the right project that names no listener is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+   *
+   * Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with listeners instead of callers and &lt;code&gt;UpdateListener&lt;/code&gt; as the role reference; every other error is reported per entry, e.g. a well-formed name of the right project that names no listener is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateListenersRequest}
@@ -53712,7 +55257,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private java.util.List<ondewo.vtsi.CallsOuterClass.UpdateListenerRequest> updateListenerRequests_;
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53723,7 +55270,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53735,7 +55284,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53746,7 +55297,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -53757,7 +55310,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+     * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+     * configuration of its listener only, which its calls use once the server recreates the listener, never
+     * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54044,9 +55599,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateListeners"&gt;Calls.UpdateListeners&lt;/a&gt;.
-     * &lt;p&gt;Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with listeners instead of callers and
-     * &lt;code&gt;UpdateListener&lt;/code&gt; as the role reference; every other error is reported per entry, e.g. a
-     * well-formed name of the right project that names no listener is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+     *
+     * Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with listeners instead of callers and &lt;code&gt;UpdateListener&lt;/code&gt; as the role reference; every other error is reported per entry, e.g. a well-formed name of the right project that names no listener is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateListenersRequest}
@@ -54398,7 +55952,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54412,7 +55968,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54426,7 +55984,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54440,7 +56000,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54461,7 +56023,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54479,7 +56043,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54499,7 +56065,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54520,7 +56088,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54538,7 +56108,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54556,7 +56128,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54575,7 +56149,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54592,7 +56168,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54609,7 +56187,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54620,7 +56200,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54634,7 +56216,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54649,7 +56233,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54660,7 +56246,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -54672,7 +56260,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;.
+       * The updates, applied one by one and each like &lt;code&gt;UpdateListener&lt;/code&gt;: each changes the stored
+       * configuration of its listener only, which its calls use once the server recreates the listener, never
+       * before (see &lt;code&gt;UpdateListenerRequest.listener&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.UpdateListenerRequest update_listener_requests = 2;</code>
@@ -56280,6 +57870,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -56292,6 +57891,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -56304,6 +57912,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -56512,6 +58129,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -56527,6 +58153,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -56542,6 +58177,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
      * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
      * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+     * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+     * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+     * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+     * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+     * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+     * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57196,6 +58840,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57210,6 +58863,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57228,6 +58890,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57251,6 +58922,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57272,6 +58952,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57300,6 +58989,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57320,6 +59018,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57335,6 +59042,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57353,6 +59069,15 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;StartCaller&lt;/code&gt; (the live checks of the configuration run when the call is started, not when it
        * is scheduled). Its own &lt;code&gt;field_mask&lt;/code&gt; and &lt;code&gt;validate_only&lt;/code&gt; must be unset, otherwise the
        * request is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * &lt;p&gt;Its &lt;code&gt;sip_caller_config&lt;/code&gt; and &lt;code&gt;common_services_config&lt;/code&gt; are stored now and are the
+       * configuration of the one call placed when the scheduled caller fires, with the same inheritance as
+       * &lt;code&gt;StartCallerRequest.common_services_config&lt;/code&gt; (unset fields take the deployment-wide
+       * &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting in force at that time, otherwise the built-in default). After creation
+       * only &lt;code&gt;scheduled_time&lt;/code&gt; and &lt;code&gt;sip_caller_config.sip_headers&lt;/code&gt; can be changed
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;); for any other change cancel it and create a new one. A scheduled
+       * caller is never served by a pooled caller: its call always gets a newly deployed caller, so answering
+       * machine detection (&lt;code&gt;voice_interaction_config.answering_machine_detection_config&lt;/code&gt;) is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=amd-requires-persistent-caller&lt;/code&gt;).&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.vtsi.StartCallerRequest request = 2;</code>
@@ -57900,7 +59625,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -57912,7 +59638,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -57923,7 +59650,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -57934,7 +59662,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -57946,7 +59675,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58143,7 +59873,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58157,7 +59888,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58172,7 +59904,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58186,7 +59919,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58200,7 +59934,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
      * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
      * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+     * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+     * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58891,7 +60626,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58908,7 +60644,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58925,7 +60662,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58942,7 +60680,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58966,7 +60705,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -58987,7 +60727,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59010,7 +60751,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59034,7 +60776,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59055,7 +60798,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59076,7 +60820,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59098,7 +60843,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59118,7 +60864,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59138,7 +60885,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59152,7 +60900,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59169,7 +60918,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59187,7 +60937,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59201,7 +60952,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -59216,7 +60968,8 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * The scheduled callers to create, 1 to 1000, each like &lt;code&gt;StartScheduledCaller&lt;/code&gt; and on its own (not
        * atomic: an entry that fails is reported in its &lt;code&gt;StartScheduledCallerResponse.error_message&lt;/code&gt; and
        * does not stop the others). Each entry&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt; is overwritten with this
-       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset.
+       * request&amp;apos;s; its &lt;code&gt;field_mask&lt;/code&gt; must be unset. Every entry carries its own configuration, which
+       * applies to its own call only (see &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;).
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -60758,6 +62511,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60767,6 +62532,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60775,6 +62552,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60783,6 +62572,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60792,6 +62593,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60967,6 +62780,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60978,6 +62803,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -60990,6 +62827,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61001,6 +62850,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61012,6 +62873,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+     * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+     * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+     * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+     * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+     * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+     * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+     * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+     * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+     * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+     * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+     * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+     * configuration.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61684,6 +63557,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61698,6 +63583,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61712,6 +63609,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61726,6 +63635,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61747,6 +63668,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61765,6 +63698,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61785,6 +63730,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61806,6 +63763,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61824,6 +63793,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61842,6 +63823,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61861,6 +63854,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61878,6 +63883,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61895,6 +63912,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61906,6 +63935,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61920,6 +63961,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61935,6 +63988,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61946,6 +64011,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -61958,6 +64035,18 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Callers to add, at least one. The project&amp;apos;s caller limit is checked per started call, not for the request.
+       * &lt;p&gt;Each entry is one campaign call. Its configuration is merged OVER the campaign&amp;apos;s call defaults
+       * (&lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;), the
+       * entry&amp;apos;s own value winning, so an entry may leave out whatever the campaign supplies; the effective
+       * configuration must be one a &lt;code&gt;StartCallerRequest&lt;/code&gt; would be accepted with. The campaign defaults
+       * are read again whenever the call is dispatched (its first attempt and every retry), so a campaign update
+       * reaches every attempt not yet dispatched; only the callee is fixed when the call is added (see
+       * &lt;code&gt;Campaign.campaign_sip_caller_config&lt;/code&gt;). A field set neither by the entry nor by the campaign
+       * inherits the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default. Example: set
+       * &lt;code&gt;voice_interaction_config&lt;/code&gt; once in the campaign&amp;apos;s defaults to give every call of the
+       * campaign the same turn taking, and set only &lt;code&gt;sip_caller_config.callee_id&lt;/code&gt; per entry. Campaign
+       * calls are served by pooled callers like &lt;code&gt;StartCaller&lt;/code&gt; requests with the same effective
+       * configuration.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartCallerRequest caller_requests = 2;</code>
@@ -63502,6 +65591,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63512,6 +65604,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63521,6 +65616,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63530,6 +65628,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63540,6 +65641,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63612,8 +65716,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.AddScheduledCallersToCampaignRequest}
@@ -63717,6 +65820,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63729,6 +65835,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63742,6 +65851,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63754,6 +65866,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -63766,6 +65881,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
      * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+     * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+     * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+     * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
      * </pre>
      *
      * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64083,8 +66201,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.AddScheduledCallersToCampaignRequest}
@@ -64440,6 +66557,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64455,6 +66575,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64470,6 +66593,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64485,6 +66611,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64507,6 +66636,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64526,6 +66658,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64547,6 +66682,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64569,6 +66707,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64588,6 +66729,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64607,6 +66751,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64627,6 +66774,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64645,6 +66795,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64663,6 +66816,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64675,6 +66831,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64690,6 +66849,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64706,6 +66868,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64718,6 +66883,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -64731,6 +66899,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
        * <pre>
        * Scheduled callers to add, at least one. A scheduled caller of a campaign can be cancelled with
        * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; only while its campaign call has no attempt dispatching or in progress.
+       * &lt;p&gt;Each entry&amp;apos;s configuration (&lt;code&gt;request&lt;/code&gt;) is merged over the campaign&amp;apos;s call defaults at
+       * every dispatch, exactly as for &lt;code&gt;AddCallersToCampaignRequest.caller_requests&lt;/code&gt;, and applies to that
+       * entry&amp;apos;s call only. Like every scheduled caller, its calls are never served by a pooled caller.&lt;/p&gt;
        * </pre>
        *
        * <code>repeated .ondewo.vtsi.StartScheduledCallerRequest scheduled_caller_requests = 2;</code>
@@ -65240,8 +67411,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.AddScheduledCallersToCampaignResponse}
@@ -65710,8 +67880,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.AddScheduledCallersToCampaignResponse}
@@ -67858,7 +70027,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -67867,7 +70042,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -67876,7 +70057,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallConfigs.CommonServicesConfig getCommonServicesConfig();
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -67919,7 +70106,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -67929,7 +70119,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -67939,7 +70132,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -68352,7 +70548,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     private ondewo.vtsi.CallConfigs.CommonServicesConfig commonServicesConfig_;
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -68364,7 +70566,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -68376,7 +70584,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+     * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+     * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+     * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+     * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+     * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+     * cancel the scheduled caller and create a new one to change it. Redacted by role like
+     * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
      * </pre>
      *
      * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -68435,7 +70649,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -68448,7 +70665,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -68461,7 +70681,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+     * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+     * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+     * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+     * header change is used by the call placed after it, never by a call already placed.
      * </pre>
      *
      * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -69920,7 +72143,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
           ondewo.vtsi.CallConfigs.CommonServicesConfig, ondewo.vtsi.CallConfigs.CommonServicesConfig.Builder, ondewo.vtsi.CallConfigs.CommonServicesConfigOrBuilder> commonServicesConfigBuilder_;
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -69931,7 +72160,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -69946,7 +72181,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -69966,7 +72207,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -69984,7 +72231,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -70009,7 +72262,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -70026,7 +72285,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -70038,7 +72303,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -70053,7 +72324,13 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       }
       /**
        * <pre>
-       * Service Configs of Speech-2-Text, NLU, Text-2-Speech and CSI
+       * Service configuration of the call this scheduled caller places when it fires (speech-to-text, NLU agent,
+       * text-to-speech, CSI, voice interaction and the call&amp;apos;s media), as stored from
+       * &lt;code&gt;StartScheduledCallerRequest.request&lt;/code&gt;. Fields left unset inherit, when the call is placed, the
+       * deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting, otherwise the built-in default; of a campaign&amp;apos;s
+       * scheduled caller the campaign&amp;apos;s call defaults are merged under it at every dispatch. Not updatable:
+       * cancel the scheduled caller and create a new one to change it. Redacted by role like
+       * &lt;code&gt;Caller.common_services_config&lt;/code&gt;.
        * </pre>
        *
        * <code>.ondewo.vtsi.CommonServicesConfig common_services_config = 4;</code>
@@ -70253,7 +72530,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70265,7 +72545,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70281,7 +72564,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70302,7 +72588,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70321,7 +72610,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70347,7 +72639,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70365,7 +72660,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70378,7 +72676,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -70394,7 +72695,10 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Full SIP caller configuration, including the callee_id that will be dialled and the sip_headers
-       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message
+       * that will be sent. sip_config (field 3) carries only the sip_base_config half of this message.
+       * Applies to the one call placed when the scheduled caller fires. Only &lt;code&gt;sip_headers&lt;/code&gt; is updatable
+       * (&lt;code&gt;UpdateScheduledCaller&lt;/code&gt;, while the status is &lt;code&gt;SCHEDULED_CALLER_STATUS_PENDING&lt;/code&gt;); a
+       * header change is used by the call placed after it, never by a call already placed.
        * </pre>
        *
        * <code>.ondewo.vtsi.SipCallerConfig sip_caller_config = 6;</code>
@@ -78965,15 +81269,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
-   * &lt;p&gt;Rejected as a whole, nothing being cancelled, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, a name given twice, a name that is malformed or
-   * whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path
-   * (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization
-   * enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one
-   * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of
-   * the right project that names no scheduled caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
+   *
+   * Rejected as a whole, nothing being cancelled, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, a name given twice, a name that is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one &lt;code&gt;CancelScheduledCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no scheduled caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CancelScheduledCallersRequest}
@@ -79375,15 +81673,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
-     * &lt;p&gt;Rejected as a whole, nothing being cancelled, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-     * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, a name given twice, a name that is malformed or
-     * whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path
-     * (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization
-     * enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one
-     * &lt;code&gt;CancelScheduledCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of
-     * the right project that names no scheduled caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
+     *
+     * Rejected as a whole, nothing being cancelled, with: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, a name given twice, a name that is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, or an unknown &lt;code&gt;field_mask&lt;/code&gt; path (each naming the entry index or the path); &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; with authorization enforced &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on or a role below the one &lt;code&gt;CancelScheduledCaller&lt;/code&gt; requires. Every other error is reported per entry, e.g. a well-formed name of the right project that names no scheduled caller is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CancelScheduledCallersRequest}
@@ -80187,8 +82479,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CancelScheduledCallersResponse}
@@ -80598,8 +82889,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.CancelScheduledCallers"&gt;Calls.CancelScheduledCallers&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CancelScheduledCallersResponse}
@@ -81562,8 +83852,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller"&gt;Calls.UpdateScheduledCaller&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller"&gt;Calls.UpdateScheduledCaller&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateScheduledCallerRequest}
@@ -81982,8 +84271,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller"&gt;Calls.UpdateScheduledCaller&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateScheduledCaller"&gt;Calls.UpdateScheduledCaller&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateScheduledCallerRequest}
@@ -82999,8 +85287,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller"&gt;Calls.RetryScheduledCaller&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller"&gt;Calls.RetryScheduledCaller&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RetryScheduledCallerRequest}
@@ -83436,8 +85723,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller"&gt;Calls.RetryScheduledCaller&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.RetryScheduledCaller"&gt;Calls.RetryScheduledCaller&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RetryScheduledCallerRequest}
@@ -88825,8 +91111,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with
-   * &lt;code&gt;call_filter&lt;/code&gt;, those of them the filter matches.
+   * Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with &lt;code&gt;call_filter&lt;/code&gt;, those of them the filter matches.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StopAllCallsRequest}
@@ -89228,8 +91513,7 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with
-     * &lt;code&gt;call_filter&lt;/code&gt;, those of them the filter matches.
+     * Request to stop all calls of a VTSI project (hang them up and release their listeners and callers), or, with &lt;code&gt;call_filter&lt;/code&gt;, those of them the filter matches.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StopAllCallsRequest}
@@ -90046,7 +92330,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
      * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+     * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+     * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+     * before 9.0.0: a failure after the call was found is reported in
+     * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
      * </pre>
      *
      * <code>string transfer_id = 3;</code>
@@ -90057,7 +92346,12 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * <pre>
      * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
      * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+     * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+     * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+     * before 9.0.0: a failure after the call was found is reported in
+     * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
      * </pre>
      *
      * <code>string transfer_id = 3;</code>
@@ -90068,7 +92362,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90077,7 +92373,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     boolean hasTarget();
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90086,7 +92384,9 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     ondewo.vtsi.CallsOuterClass.CallTarget getTarget();
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90095,7 +92395,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
 
     /**
      * <pre>
-     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+     * target that is busy or does not answer after the REFER was accepted loses the caller.
+     * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+     * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
      * </pre>
      *
      * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -90104,7 +92408,11 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
     int getModeValue();
     /**
      * <pre>
-     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+     * target that is busy or does not answer after the REFER was accepted loses the caller.
+     * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+     * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
      * </pre>
      *
      * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -90117,7 +92425,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90128,7 +92443,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90146,7 +92468,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90158,7 +92487,14 @@ public final class CallsOuterClass extends com.google.protobuf.GeneratedFile {
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90173,7 +92509,14 @@ java.lang.String defaultValue);
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90184,7 +92527,9 @@ java.lang.String defaultValue);
     /**
      * <pre>
      * WARM only: how long the target may ring, in seconds, &lt;code&gt;5&lt;/code&gt; to &lt;code&gt;120&lt;/code&gt;. &lt;code&gt;0&lt;/code&gt; means
-     * &lt;code&gt;30&lt;/code&gt;
+     * &lt;code&gt;30&lt;/code&gt;. When the target has not answered by then, the transfer ends with its no-answer outcome and the
+     * caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-ring-timeout&lt;/code&gt;)
      * </pre>
      *
      * <code>int32 ring_timeout_s = 7;</code>
@@ -90234,15 +92579,21 @@ java.lang.String defaultValue);
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -90258,15 +92609,21 @@ java.lang.String defaultValue);
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -90282,15 +92639,21 @@ java.lang.String defaultValue);
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -90305,6 +92668,10 @@ java.lang.String defaultValue);
   /**
    * <pre>
    * Request to transfer calls
+   *
+   * An operator-initiated transfer of ONE live call, the one &lt;code&gt;call_name&lt;/code&gt; names. It configures this transfer only: nothing here changes the call&amp;apos;s configuration, a later transfer, or the transfers the bot itself starts from the NLU agent (those follow the call&amp;apos;s &lt;code&gt;VoiceInteractionConfig.bot_transfer_config&lt;/code&gt;). The call must be connected. The project&amp;apos;s &lt;code&gt;VtsiProject.transfer_phone_number_allowlist&lt;/code&gt; applies to every phone-number target, typed or raw.
+   *
+   * Example, a warm handover (Asterisk 22 projects) to a human agent that first rings their phone for up to 45 seconds: &lt;code&gt;target.phone_number = &amp;quot;+4312345678&amp;quot;&lt;/code&gt;, &lt;code&gt;mode = TRANSFER_MODE_WARM&lt;/code&gt;, &lt;code&gt;ring_timeout_s = 45&lt;/code&gt;. If the agent does not answer, the caller stays with the bot.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.TransferCallRequest}
@@ -90471,7 +92838,12 @@ java.lang.String defaultValue);
      * <pre>
      * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
      * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+     * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+     * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+     * before 9.0.0: a failure after the call was found is reported in
+     * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
      * </pre>
      *
      * <code>string transfer_id = 3;</code>
@@ -90494,7 +92866,12 @@ java.lang.String defaultValue);
      * <pre>
      * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
      * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+     * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+     * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+     * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+     * before 9.0.0: a failure after the call was found is reported in
+     * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
      * </pre>
      *
      * <code>string transfer_id = 3;</code>
@@ -90519,7 +92896,9 @@ java.lang.String defaultValue);
     private ondewo.vtsi.CallsOuterClass.CallTarget target_;
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90531,7 +92910,9 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90543,7 +92924,9 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+     * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+     * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+     * Required for a WARM transfer.
      * </pre>
      *
      * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -90557,7 +92940,11 @@ java.lang.String defaultValue);
     private int mode_ = 0;
     /**
      * <pre>
-     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+     * target that is busy or does not answer after the REFER was accepted loses the caller.
+     * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+     * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
      * </pre>
      *
      * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -90568,7 +92955,11 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+     * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+     * target that is busy or does not answer after the REFER was accepted loses the caller.
+     * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+     * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
      * </pre>
      *
      * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -90610,7 +93001,14 @@ java.lang.String defaultValue);
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90634,7 +93032,14 @@ java.lang.String defaultValue);
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90648,7 +93053,14 @@ java.lang.String defaultValue);
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90669,7 +93081,14 @@ java.lang.String defaultValue) {
      * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
      * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
      * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-     * number target
+     * number target.
+     * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+     * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+     * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+     * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+     * the call is untouched. Example:
+     * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+     * softphone or listener see which customer is coming.&lt;/p&gt;
      * </pre>
      *
      * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -90691,7 +93110,9 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * WARM only: how long the target may ring, in seconds, &lt;code&gt;5&lt;/code&gt; to &lt;code&gt;120&lt;/code&gt;. &lt;code&gt;0&lt;/code&gt; means
-     * &lt;code&gt;30&lt;/code&gt;
+     * &lt;code&gt;30&lt;/code&gt;. When the target has not answered by then, the transfer ends with its no-answer outcome and the
+     * caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is
+     * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-ring-timeout&lt;/code&gt;)
      * </pre>
      *
      * <code>int32 ring_timeout_s = 7;</code>
@@ -90773,15 +93194,21 @@ java.lang.String defaultValue) {
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -90800,15 +93227,21 @@ java.lang.String defaultValue) {
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -90827,15 +93260,21 @@ java.lang.String defaultValue) {
      * <pre>
      * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
      * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+     * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+     * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+     * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+     * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+     * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+     * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+     * alone decide whether the intro runs. Set with
      * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
      * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
      * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
      * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-     * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-     * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+     * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+     * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+     * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
      * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
      * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
      * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -91118,6 +93557,10 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * Request to transfer calls
+     *
+     * An operator-initiated transfer of ONE live call, the one &lt;code&gt;call_name&lt;/code&gt; names. It configures this transfer only: nothing here changes the call&amp;apos;s configuration, a later transfer, or the transfers the bot itself starts from the NLU agent (those follow the call&amp;apos;s &lt;code&gt;VoiceInteractionConfig.bot_transfer_config&lt;/code&gt;). The call must be connected. The project&amp;apos;s &lt;code&gt;VtsiProject.transfer_phone_number_allowlist&lt;/code&gt; applies to every phone-number target, typed or raw.
+     *
+     * Example, a warm handover (Asterisk 22 projects) to a human agent that first rings their phone for up to 45 seconds: &lt;code&gt;target.phone_number = &amp;quot;+4312345678&amp;quot;&lt;/code&gt;, &lt;code&gt;mode = TRANSFER_MODE_WARM&lt;/code&gt;, &lt;code&gt;ring_timeout_s = 45&lt;/code&gt;. If the agent does not answer, the caller stays with the bot.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.TransferCallRequest}
@@ -91612,7 +94055,12 @@ java.lang.String defaultValue) {
        * <pre>
        * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
        * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+       * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+       * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+       * before 9.0.0: a failure after the call was found is reported in
+       * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
        * </pre>
        *
        * <code>string transfer_id = 3;</code>
@@ -91634,7 +94082,12 @@ java.lang.String defaultValue) {
        * <pre>
        * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
        * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+       * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+       * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+       * before 9.0.0: a failure after the call was found is reported in
+       * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
        * </pre>
        *
        * <code>string transfer_id = 3;</code>
@@ -91657,7 +94110,12 @@ java.lang.String defaultValue) {
        * <pre>
        * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
        * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+       * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+       * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+       * before 9.0.0: a failure after the call was found is reported in
+       * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
        * </pre>
        *
        * <code>string transfer_id = 3;</code>
@@ -91676,7 +94134,12 @@ java.lang.String defaultValue) {
        * <pre>
        * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
        * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+       * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+       * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+       * before 9.0.0: a failure after the call was found is reported in
+       * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
        * </pre>
        *
        * <code>string transfer_id = 3;</code>
@@ -91692,7 +94155,12 @@ java.lang.String defaultValue) {
        * <pre>
        * LEGACY raw target: the dialplan extension, voip number or phone number to transfer the call to. Validated against
        * &lt;code&gt;^&#92;+?[A-Za-z0-9._-]{1,64}$&lt;/code&gt;. Mutually exclusive with &lt;code&gt;target&lt;/code&gt;: setting both is
-       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Always a BLIND transfer: with &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; it is refused
+       * with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=warm-requires-typed-target&lt;/code&gt;). A phone number spelled
+       * here is checked against the project&amp;apos;s transfer allowlist like a typed one. A request that sets ONLY
+       * this field (no &lt;code&gt;mode&lt;/code&gt;, &lt;code&gt;headers&lt;/code&gt; or &lt;code&gt;ring_timeout_s&lt;/code&gt;) is answered as
+       * before 9.0.0: a failure after the call was found is reported in
+       * &lt;code&gt;TransferCallResponse.error_message&lt;/code&gt; rather than as a gRPC status.
        * </pre>
        *
        * <code>string transfer_id = 3;</code>
@@ -91714,7 +94182,9 @@ java.lang.String defaultValue) {
           ondewo.vtsi.CallsOuterClass.CallTarget, ondewo.vtsi.CallsOuterClass.CallTarget.Builder, ondewo.vtsi.CallsOuterClass.CallTargetOrBuilder> targetBuilder_;
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91725,7 +94195,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91740,7 +94212,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91760,7 +94234,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91778,7 +94254,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91803,7 +94281,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91820,7 +94300,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91832,7 +94314,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91847,7 +94331,9 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;
+       * Typed target of the transfer, resolved and validated by the server. Mutually exclusive with &lt;code&gt;transfer_id&lt;/code&gt;.
+       * Exactly one of the two must be set; neither is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
+       * Required for a WARM transfer.
        * </pre>
        *
        * <code>.ondewo.vtsi.CallTarget target = 4;</code>
@@ -91869,7 +94355,11 @@ java.lang.String defaultValue) {
       private int mode_ = 0;
       /**
        * <pre>
-       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+       * target that is busy or does not answer after the REFER was accepted loses the caller.
+       * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+       * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
        * </pre>
        *
        * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -91880,7 +94370,11 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+       * target that is busy or does not answer after the REFER was accepted loses the caller.
+       * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+       * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
        * </pre>
        *
        * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -91895,7 +94389,11 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+       * target that is busy or does not answer after the REFER was accepted loses the caller.
+       * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+       * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
        * </pre>
        *
        * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -91908,7 +94406,11 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+       * target that is busy or does not answer after the REFER was accepted loses the caller.
+       * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+       * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
        * </pre>
        *
        * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -91925,7 +94427,11 @@ java.lang.String defaultValue) {
       }
       /**
        * <pre>
-       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;
+       * How to transfer. Unspecified means &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt;: the call is handed to the dialplan, and a
+       * target that is busy or does not answer after the REFER was accepted loses the caller.
+       * &lt;code&gt;TRANSFER_MODE_WARM&lt;/code&gt; rings the target first and keeps the caller with the bot when the target does
+       * not join; it needs a typed &lt;code&gt;target&lt;/code&gt; other than an IVR menu. An unknown value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-mode&lt;/code&gt;)
        * </pre>
        *
        * <code>.ondewo.vtsi.TransferMode mode = 5;</code>
@@ -91969,7 +94475,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -91993,7 +94506,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92007,7 +94527,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92028,7 +94555,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92055,7 +94589,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92081,7 +94622,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92101,7 +94649,14 @@ java.lang.String defaultValue) {
        * Optional headers handed to the transfer target. Keys must match &lt;code&gt;X-ondewo-[A-Za-z0-9-]{1,64}&lt;/code&gt;, at most 16
        * entries, values at most 256 bytes. Merged over the call&amp;apos;s own headers. They are delivered through the
        * dialplan, not on the SIP REFER (Asterisk does not forward REFER headers to the target). Not delivered to a phone
-       * number target
+       * number target.
+       * &lt;p&gt;The call&amp;apos;s own headers are the SIP headers it was started with; the merge ignores case, a header named
+       * here replacing the call&amp;apos;s header of the same name, and the same name given twice in different case is
+       * refused. A key, count or value outside the limits, or a value with a control character, is refused before
+       * anything is sent (&lt;code&gt;error_reason&lt;/code&gt; &lt;code&gt;invalid-header&lt;/code&gt; / &lt;code&gt;too-many-headers&lt;/code&gt;), and
+       * the call is untouched. Example:
+       * &lt;code&gt;{&amp;quot;X-ondewo-customer-id&amp;quot;: &amp;quot;4711&amp;quot;}&lt;/code&gt; lets the receiving agent&amp;apos;s
+       * softphone or listener see which customer is coming.&lt;/p&gt;
        * </pre>
        *
        * <code>map&lt;string, string&gt; headers = 6;</code>
@@ -92118,7 +94673,9 @@ java.lang.String defaultValue) {
       /**
        * <pre>
        * WARM only: how long the target may ring, in seconds, &lt;code&gt;5&lt;/code&gt; to &lt;code&gt;120&lt;/code&gt;. &lt;code&gt;0&lt;/code&gt; means
-       * &lt;code&gt;30&lt;/code&gt;
+       * &lt;code&gt;30&lt;/code&gt;. When the target has not answered by then, the transfer ends with its no-answer outcome and the
+       * caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-ring-timeout&lt;/code&gt;)
        * </pre>
        *
        * <code>int32 ring_timeout_s = 7;</code>
@@ -92131,7 +94688,9 @@ java.lang.String defaultValue) {
       /**
        * <pre>
        * WARM only: how long the target may ring, in seconds, &lt;code&gt;5&lt;/code&gt; to &lt;code&gt;120&lt;/code&gt;. &lt;code&gt;0&lt;/code&gt; means
-       * &lt;code&gt;30&lt;/code&gt;
+       * &lt;code&gt;30&lt;/code&gt;. When the target has not answered by then, the transfer ends with its no-answer outcome and the
+       * caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-ring-timeout&lt;/code&gt;)
        * </pre>
        *
        * <code>int32 ring_timeout_s = 7;</code>
@@ -92148,7 +94707,9 @@ java.lang.String defaultValue) {
       /**
        * <pre>
        * WARM only: how long the target may ring, in seconds, &lt;code&gt;5&lt;/code&gt; to &lt;code&gt;120&lt;/code&gt;. &lt;code&gt;0&lt;/code&gt; means
-       * &lt;code&gt;30&lt;/code&gt;
+       * &lt;code&gt;30&lt;/code&gt;. When the target has not answered by then, the transfer ends with its no-answer outcome and the
+       * caller stays with the bot. Checked also on a BLIND transfer, where it has no effect: any other value is
+       * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; (&lt;code&gt;reason=invalid-ring-timeout&lt;/code&gt;)
        * </pre>
        *
        * <code>int32 ring_timeout_s = 7;</code>
@@ -92305,15 +94866,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92331,15 +94898,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92361,15 +94934,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92396,15 +94975,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92429,15 +95014,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92469,15 +95060,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92501,15 +95098,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92528,15 +95131,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92558,15 +95167,21 @@ java.lang.String defaultValue) {
        * <pre>
        * WARM only: the warm intro of this transfer, merged field by field over the call&amp;apos;s
        * &lt;code&gt;VoiceInteractionConfig.warm_transfer_config&lt;/code&gt; and the project&amp;apos;s
-       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;). Set with
+       * &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; (see &lt;code&gt;WarmTransferConfig&lt;/code&gt;): a field set here wins
+       * for this transfer only, a field left unset takes the call&amp;apos;s value, then the project&amp;apos;s, then the
+       * built-in default documented at the field (for &lt;code&gt;ready_question&lt;/code&gt;, &lt;code&gt;accept_question&lt;/code&gt;,
+       * &lt;code&gt;decline_reason_question&lt;/code&gt;, &lt;code&gt;caller_declined_message&lt;/code&gt; and
+       * &lt;code&gt;caller_unreachable_message&lt;/code&gt;, the NLU agent&amp;apos;s warm transfer text comes before the built-in
+       * one). The deployment switch decides only whether warm intros can run at all. Unset as a whole, those levels
+       * alone decide whether the intro runs. Set with
        * &lt;code&gt;TRANSFER_MODE_BLIND&lt;/code&gt; it is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. When the effective config
        * enables the intro, the target must be a human (&lt;code&gt;phone_number&lt;/code&gt; or
        * &lt;code&gt;softphone_account_name&lt;/code&gt;; a listener, the listener queue or an IVR menu is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; &lt;code&gt;reason=warm-intro-target-not-human&lt;/code&gt;), and these preconditions are
        * checked before anything rings, each refused with &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; and the reason:
-       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt;,
-       * &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session), &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the
-       * project has no listener to run the intro), &lt;code&gt;warm-intro-needs-session-from-sip-context&lt;/code&gt;,
+       * &lt;code&gt;warm-intro-disabled&lt;/code&gt; (the deployment switch is off), &lt;code&gt;asterisk-not-local&lt;/code&gt; /
+       * &lt;code&gt;asterisk-version-unsupported&lt;/code&gt;, &lt;code&gt;no-nlu-session&lt;/code&gt; (the call has no live NLU session),
+       * &lt;code&gt;warm-intro-needs-listener&lt;/code&gt; (the project has no listener to run the intro),
        * &lt;code&gt;warm-intro-cross-project&lt;/code&gt; (the listeners use another NLU project than the call),
        * &lt;code&gt;warm-intro-notice-unsupported&lt;/code&gt; (the call&amp;apos;s SIP container cannot deliver the outcome to the
        * caller), &lt;code&gt;call-control-disabled&lt;/code&gt; and &lt;code&gt;phase-b-not-enabled&lt;/code&gt;. The response is then
@@ -92819,7 +95434,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Target of a transfer&lt;/p&gt;
+   * Target of a transfer
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallTarget}
@@ -93453,7 +96068,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Target of a transfer&lt;/p&gt;
+     * Target of a transfer
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallTarget}
@@ -94410,7 +97025,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;The project&amp;apos;s listener queue as a transfer target. Carries no fields&lt;/p&gt;
+   * The project&amp;apos;s listener queue as a transfer target. Carries no fields
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListenerQueueTarget}
@@ -94601,7 +97216,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;The project&amp;apos;s listener queue as a transfer target. Carries no fields&lt;/p&gt;
+     * The project&amp;apos;s listener queue as a transfer target. Carries no fields
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListenerQueueTarget}
@@ -96772,7 +99387,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Record of the last transfer attempt of a call&lt;/p&gt;
+   * Record of the last transfer attempt of a call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallTransferRecord}
@@ -97352,7 +99967,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Record of the last transfer attempt of a call&lt;/p&gt;
+     * Record of the last transfer attempt of a call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallTransferRecord}
@@ -98655,7 +101270,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Effective media control state of a call&lt;/p&gt;
+   * Effective media control state of a call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallMediaControlState}
@@ -98957,7 +101572,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Effective media control state of a call&lt;/p&gt;
+     * Effective media control state of a call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallMediaControlState}
@@ -99615,7 +102230,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;A participant invited into a call&lt;/p&gt;
+   * A participant invited into a call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallParticipant}
@@ -100368,7 +102983,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;A participant invited into a call&lt;/p&gt;
+     * A participant invited into a call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallParticipant}
@@ -102058,7 +104673,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request to invite a softphone account into a call&lt;/p&gt;
+   * Request to invite a softphone account into a call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.InviteToCallRequest}
@@ -102664,7 +105279,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request to invite a softphone account into a call&lt;/p&gt;
+     * Request to invite a softphone account into a call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.InviteToCallRequest}
@@ -103740,7 +106355,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Response of &lt;code&gt;InviteToCall&lt;/code&gt;&lt;/p&gt;
+   * Response of &lt;code&gt;InviteToCall&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.InviteToCallResponse}
@@ -104167,7 +106782,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Response of &lt;code&gt;InviteToCall&lt;/code&gt;&lt;/p&gt;
+     * Response of &lt;code&gt;InviteToCall&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.InviteToCallResponse}
@@ -104921,7 +107536,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request of &lt;code&gt;SendCallDtmf&lt;/code&gt;&lt;/p&gt;
+   * Request of &lt;code&gt;SendCallDtmf&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SendCallDtmfRequest}
@@ -105293,7 +107908,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request of &lt;code&gt;SendCallDtmf&lt;/code&gt;&lt;/p&gt;
+     * Request of &lt;code&gt;SendCallDtmf&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SendCallDtmfRequest}
@@ -105849,7 +108464,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Response of &lt;code&gt;SendCallDtmf&lt;/code&gt;&lt;/p&gt;
+   * Response of &lt;code&gt;SendCallDtmf&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SendCallDtmfResponse}
@@ -106187,7 +108802,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Response of &lt;code&gt;SendCallDtmf&lt;/code&gt;&lt;/p&gt;
+     * Response of &lt;code&gt;SendCallDtmf&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SendCallDtmfResponse}
@@ -106702,7 +109317,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request to hang up a participant of a call&lt;/p&gt;
+   * Request to hang up a participant of a call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RemoveCallParticipantRequest}
@@ -107076,7 +109691,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request to hang up a participant of a call&lt;/p&gt;
+     * Request to hang up a participant of a call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RemoveCallParticipantRequest}
@@ -107676,7 +110291,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Response of &lt;code&gt;RemoveCallParticipant&lt;/code&gt;&lt;/p&gt;
+   * Response of &lt;code&gt;RemoveCallParticipant&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.RemoveCallParticipantResponse}
@@ -108103,7 +110718,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Response of &lt;code&gt;RemoveCallParticipant&lt;/code&gt;&lt;/p&gt;
+     * Response of &lt;code&gt;RemoveCallParticipant&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.RemoveCallParticipantResponse}
@@ -108889,7 +111504,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request to mute the bot of a call and/or stop it listening&lt;/p&gt;
+   * Request to mute the bot of a call and/or stop it listening
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SetCallMediaControlRequest}
@@ -109291,7 +111906,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request to mute the bot of a call and/or stop it listening&lt;/p&gt;
+     * Request to mute the bot of a call and/or stop it listening
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SetCallMediaControlRequest}
@@ -109994,7 +112609,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Response of &lt;code&gt;SetCallMediaControl&lt;/code&gt;&lt;/p&gt;
+   * Response of &lt;code&gt;SetCallMediaControl&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.SetCallMediaControlResponse}
@@ -110449,7 +113064,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Response of &lt;code&gt;SetCallMediaControl&lt;/code&gt;&lt;/p&gt;
+     * Response of &lt;code&gt;SetCallMediaControl&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.SetCallMediaControlResponse}
@@ -111290,7 +113905,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Configuration of a call audio stream. The first request of &lt;code&gt;StreamCallAudio&lt;/code&gt;&lt;/p&gt;
+   * Configuration of a call audio stream. The first request of &lt;code&gt;StreamCallAudio&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCallAudioConfig}
@@ -111719,7 +114334,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Configuration of a call audio stream. The first request of &lt;code&gt;StreamCallAudio&lt;/code&gt;&lt;/p&gt;
+     * Configuration of a call audio stream. The first request of &lt;code&gt;StreamCallAudio&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCallAudioConfig}
@@ -112389,7 +115004,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One 20 ms frame of call audio&lt;/p&gt;
+   * One 20 ms frame of call audio
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallAudioFrame}
@@ -112639,7 +115254,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One 20 ms frame of call audio&lt;/p&gt;
+     * One 20 ms frame of call audio
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallAudioFrame}
@@ -113009,7 +115624,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request of &lt;code&gt;StreamCallAudio&lt;/code&gt;&lt;/p&gt;
+   * Request of &lt;code&gt;StreamCallAudio&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCallAudioRequest}
@@ -113421,7 +116036,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request of &lt;code&gt;StreamCallAudio&lt;/code&gt;&lt;/p&gt;
+     * Request of &lt;code&gt;StreamCallAudio&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCallAudioRequest}
@@ -114150,7 +116765,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Sent once when a call audio stream is connected&lt;/p&gt;
+   * Sent once when a call audio stream is connected
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallAudioStarted}
@@ -114493,7 +117108,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Sent once when a call audio stream is connected&lt;/p&gt;
+     * Sent once when a call audio stream is connected
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallAudioStarted}
@@ -115028,7 +117643,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Counters of a call audio stream, sent periodically&lt;/p&gt;
+   * Counters of a call audio stream, sent periodically
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallAudioStats}
@@ -115359,7 +117974,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Counters of a call audio stream, sent periodically&lt;/p&gt;
+     * Counters of a call audio stream, sent periodically
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallAudioStats}
@@ -115861,7 +118476,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Sent once when a call audio stream ends normally&lt;/p&gt;
+   * Sent once when a call audio stream ends normally
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallAudioEnded}
@@ -116152,7 +118767,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Sent once when a call audio stream ends normally&lt;/p&gt;
+     * Sent once when a call audio stream ends normally
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallAudioEnded}
@@ -116635,7 +119250,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Response of &lt;code&gt;StreamCallAudio&lt;/code&gt; and &lt;code&gt;ListenCallAudio&lt;/code&gt;&lt;/p&gt;
+   * Response of &lt;code&gt;StreamCallAudio&lt;/code&gt; and &lt;code&gt;ListenCallAudio&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCallAudioResponse}
@@ -117118,7 +119733,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Response of &lt;code&gt;StreamCallAudio&lt;/code&gt; and &lt;code&gt;ListenCallAudio&lt;/code&gt;&lt;/p&gt;
+     * Response of &lt;code&gt;StreamCallAudio&lt;/code&gt; and &lt;code&gt;ListenCallAudio&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCallAudioResponse}
@@ -118140,7 +120755,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Request of &lt;code&gt;ListenCallAudio&lt;/code&gt;&lt;/p&gt;
+   * Request of &lt;code&gt;ListenCallAudio&lt;/code&gt;
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListenCallAudioRequest}
@@ -118391,7 +121006,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Request of &lt;code&gt;ListenCallAudio&lt;/code&gt;&lt;/p&gt;
+     * Request of &lt;code&gt;ListenCallAudio&lt;/code&gt;
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListenCallAudioRequest}
@@ -123379,12 +125994,40 @@ java.lang.String defaultValue);
      */
     com.google.protobuf.ByteString
         getIvrMenuNameBytes();
+
+    /**
+     * <pre>
+     * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+     * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+     * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+     * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+     * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+     * SHALLOW and FULL views
+     * </pre>
+     *
+     * <code>string dialed_number = 30;</code>
+     * @return The dialedNumber.
+     */
+    java.lang.String getDialedNumber();
+    /**
+     * <pre>
+     * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+     * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+     * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+     * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+     * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+     * SHALLOW and FULL views
+     * </pre>
+     *
+     * <code>string dialed_number = 30;</code>
+     * @return The bytes for dialedNumber.
+     */
+    com.google.protobuf.ByteString
+        getDialedNumberBytes();
   }
   /**
    * <pre>
-   * A call of a listener or caller: one record per call, kept after the call ended. Every field is output only
-   * except &lt;code&gt;labels&lt;/code&gt; (see &lt;code&gt;UpdateCall&lt;/code&gt;). The WAITING record of a persistent listener or pooled
-   * caller (status &lt;code&gt;NO_ONGOING_CALL&lt;/code&gt;, not active, no start time) is a &lt;code&gt;Call&lt;/code&gt; too.
+   * A call of a listener or caller: one record per call, kept after the call ended. Every field is output only except &lt;code&gt;labels&lt;/code&gt; (see &lt;code&gt;UpdateCall&lt;/code&gt;). The WAITING record of a persistent listener or pooled caller (status &lt;code&gt;NO_ONGOING_CALL&lt;/code&gt;, not active, no start time) is a &lt;code&gt;Call&lt;/code&gt; too.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.Call}
@@ -123424,6 +126067,7 @@ java.lang.String defaultValue);
       ivrMenuDisplayName_ = "";
       ivrPath_ = "";
       ivrMenuName_ = "";
+      dialedNumber_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -124835,6 +127479,63 @@ java.lang.String defaultValue) {
       }
     }
 
+    public static final int DIALED_NUMBER_FIELD_NUMBER = 30;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object dialedNumber_ = "";
+    /**
+     * <pre>
+     * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+     * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+     * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+     * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+     * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+     * SHALLOW and FULL views
+     * </pre>
+     *
+     * <code>string dialed_number = 30;</code>
+     * @return The dialedNumber.
+     */
+    @java.lang.Override
+    public java.lang.String getDialedNumber() {
+      java.lang.Object ref = dialedNumber_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        dialedNumber_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+     * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+     * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+     * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+     * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+     * SHALLOW and FULL views
+     * </pre>
+     *
+     * <code>string dialed_number = 30;</code>
+     * @return The bytes for dialedNumber.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getDialedNumberBytes() {
+      java.lang.Object ref = dialedNumber_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        dialedNumber_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -124938,6 +127639,9 @@ java.lang.String defaultValue) {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ivrMenuName_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 29, ivrMenuName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(dialedNumber_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 30, dialedNumber_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -125057,6 +127761,9 @@ java.lang.String defaultValue) {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(ivrMenuName_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(29, ivrMenuName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(dialedNumber_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(30, dialedNumber_);
       }
       return size;
     }
@@ -125182,6 +127889,8 @@ java.lang.String defaultValue) {
           .equals(other.getIvrPath())) return false;
       if (!getIvrMenuName()
           .equals(other.getIvrMenuName())) return false;
+      if (!getDialedNumber()
+          .equals(other.getDialedNumber())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -125287,6 +127996,8 @@ java.lang.String defaultValue) {
       hash = (53 * hash) + getIvrPath().hashCode();
       hash = (37 * hash) + IVR_MENU_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getIvrMenuName().hashCode();
+      hash = (37 * hash) + DIALED_NUMBER_FIELD_NUMBER;
+      hash = (53 * hash) + getDialedNumber().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -125386,9 +128097,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * A call of a listener or caller: one record per call, kept after the call ended. Every field is output only
-     * except &lt;code&gt;labels&lt;/code&gt; (see &lt;code&gt;UpdateCall&lt;/code&gt;). The WAITING record of a persistent listener or pooled
-     * caller (status &lt;code&gt;NO_ONGOING_CALL&lt;/code&gt;, not active, no start time) is a &lt;code&gt;Call&lt;/code&gt; too.
+     * A call of a listener or caller: one record per call, kept after the call ended. Every field is output only except &lt;code&gt;labels&lt;/code&gt; (see &lt;code&gt;UpdateCall&lt;/code&gt;). The WAITING record of a persistent listener or pooled caller (status &lt;code&gt;NO_ONGOING_CALL&lt;/code&gt;, not active, no start time) is a &lt;code&gt;Call&lt;/code&gt; too.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.Call}
@@ -125527,6 +128236,7 @@ java.lang.String defaultValue) {
         ivrMenuDisplayName_ = "";
         ivrPath_ = "";
         ivrMenuName_ = "";
+        dialedNumber_ = "";
         return this;
       }
 
@@ -125690,6 +128400,9 @@ java.lang.String defaultValue) {
         if (((from_bitField0_ & 0x10000000) != 0)) {
           result.ivrMenuName_ = ivrMenuName_;
         }
+        if (((from_bitField0_ & 0x20000000) != 0)) {
+          result.dialedNumber_ = dialedNumber_;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -125837,6 +128550,11 @@ java.lang.String defaultValue) {
         if (!other.getIvrMenuName().isEmpty()) {
           ivrMenuName_ = other.ivrMenuName_;
           bitField0_ |= 0x10000000;
+          onChanged();
+        }
+        if (!other.getDialedNumber().isEmpty()) {
+          dialedNumber_ = other.dialedNumber_;
+          bitField0_ |= 0x20000000;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -126038,6 +128756,11 @@ java.lang.String defaultValue) {
                 bitField0_ |= 0x10000000;
                 break;
               } // case 234
+              case 242: {
+                dialedNumber_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x20000000;
+                break;
+              } // case 242
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -129660,6 +132383,123 @@ java.lang.String defaultValue) {
         return this;
       }
 
+      private java.lang.Object dialedNumber_ = "";
+      /**
+       * <pre>
+       * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+       * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+       * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+       * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+       * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+       * SHALLOW and FULL views
+       * </pre>
+       *
+       * <code>string dialed_number = 30;</code>
+       * @return The dialedNumber.
+       */
+      public java.lang.String getDialedNumber() {
+        java.lang.Object ref = dialedNumber_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          dialedNumber_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+       * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+       * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+       * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+       * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+       * SHALLOW and FULL views
+       * </pre>
+       *
+       * <code>string dialed_number = 30;</code>
+       * @return The bytes for dialedNumber.
+       */
+      public com.google.protobuf.ByteString
+          getDialedNumberBytes() {
+        java.lang.Object ref = dialedNumber_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          dialedNumber_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+       * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+       * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+       * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+       * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+       * SHALLOW and FULL views
+       * </pre>
+       *
+       * <code>string dialed_number = 30;</code>
+       * @param value The dialedNumber to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDialedNumber(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        dialedNumber_ = value;
+        bitField0_ |= 0x20000000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+       * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+       * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+       * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+       * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+       * SHALLOW and FULL views
+       * </pre>
+       *
+       * <code>string dialed_number = 30;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDialedNumber() {
+        dialedNumber_ = getDefaultInstance().getDialedNumber();
+        bitField0_ = (bitField0_ & ~0x20000000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Output only. The inbound phone number the caller dialled, as the project&amp;apos;s Asterisk received it from the
+       * carrier trunk (from &lt;code&gt;X-ondewo-dialed-number&lt;/code&gt;, which the trunk&amp;apos;s IVR entry hook sets on every
+       * inbound call), e.g. &lt;code&gt;+493052187211&lt;/code&gt;: digits with an optional leading &lt;code&gt;+&lt;/code&gt;, at most 32
+       * characters. It is the company&amp;apos;s own number, not the caller&amp;apos;s (that is &lt;code&gt;phone_number&lt;/code&gt;).
+       * Empty when the call did not come in over the carrier trunk, or the dialled number was not numeric. Set in the
+       * SHALLOW and FULL views
+       * </pre>
+       *
+       * <code>string dialed_number = 30;</code>
+       * @param value The bytes for dialedNumber to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDialedNumberBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        dialedNumber_ = value;
+        bitField0_ |= 0x20000000;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:ondewo.vtsi.Call)
     }
 
@@ -129933,7 +132773,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @return A list containing the sipPorts.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -129947,7 +132787,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @return The count of sipPorts.
      */
     @java.lang.Deprecated int getSipPortsCount();
@@ -129960,7 +132800,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @param index The index of the element to return.
      * @return The sipPorts at the given index.
      */
@@ -129974,7 +132814,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @param index The index of the value to return.
      * @return The bytes of the sipPorts at the given index.
      */
@@ -129989,7 +132829,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @return A list containing the csiPorts.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -130002,7 +132842,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @return The count of csiPorts.
      */
     @java.lang.Deprecated int getCsiPortsCount();
@@ -130014,7 +132854,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @param index The index of the element to return.
      * @return The csiPorts at the given index.
      */
@@ -130027,7 +132867,7 @@ java.lang.String defaultValue) {
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @param index The index of the value to return.
      * @return The bytes of the csiPorts at the given index.
      */
@@ -130743,13 +133583,7 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * Narrows a set of calls of one project: the calls &lt;code&gt;ListCalls&lt;/code&gt; lists, &lt;code&gt;GetCallStatistics&lt;/code&gt;
-   * counts and &lt;code&gt;StopAllCalls&lt;/code&gt; stops. Every field is optional; an unset field, or an empty repeated field
-   * or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except
-   * &lt;code&gt;caller_names&lt;/code&gt; and &lt;code&gt;listener_names&lt;/code&gt;, which are OR-ed with each other), and the entries
-   * of &lt;code&gt;labels&lt;/code&gt; with AND. The project is the enclosing request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;.
-   * An invalid value is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, before anything is read or
-   * stopped.
+   * Narrows a set of calls of one project: the calls &lt;code&gt;ListCalls&lt;/code&gt; lists, &lt;code&gt;GetCallStatistics&lt;/code&gt; counts and &lt;code&gt;StopAllCalls&lt;/code&gt; stops. Every field is optional; an unset field, or an empty repeated field or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except &lt;code&gt;caller_names&lt;/code&gt; and &lt;code&gt;listener_names&lt;/code&gt;, which are OR-ed with each other), and the entries of &lt;code&gt;labels&lt;/code&gt; with AND. The project is the enclosing request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;. An invalid value is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, before anything is read or stopped.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallFilter}
@@ -131155,7 +133989,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @return A list containing the sipPorts.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -131171,7 +134005,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @return The count of sipPorts.
      */
     @java.lang.Deprecated public int getSipPortsCount() {
@@ -131186,7 +134020,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @param index The index of the element to return.
      * @return The sipPorts at the given index.
      */
@@ -131202,7 +134036,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string sip_ports = 6 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3331
+     *     See ondewo/vtsi/calls.proto;l=3472
      * @param index The index of the value to return.
      * @return The bytes of the sipPorts at the given index.
      */
@@ -131223,7 +134057,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @return A list containing the csiPorts.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -131238,7 +134072,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @return The count of csiPorts.
      */
     @java.lang.Deprecated public int getCsiPortsCount() {
@@ -131252,7 +134086,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @param index The index of the element to return.
      * @return The csiPorts at the given index.
      */
@@ -131267,7 +134101,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string csi_ports = 7 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/calls.proto;l=3335
+     *     See ondewo/vtsi/calls.proto;l=3476
      * @param index The index of the value to return.
      * @return The bytes of the csiPorts at the given index.
      */
@@ -132921,13 +135755,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Narrows a set of calls of one project: the calls &lt;code&gt;ListCalls&lt;/code&gt; lists, &lt;code&gt;GetCallStatistics&lt;/code&gt;
-     * counts and &lt;code&gt;StopAllCalls&lt;/code&gt; stops. Every field is optional; an unset field, or an empty repeated field
-     * or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except
-     * &lt;code&gt;caller_names&lt;/code&gt; and &lt;code&gt;listener_names&lt;/code&gt;, which are OR-ed with each other), and the entries
-     * of &lt;code&gt;labels&lt;/code&gt; with AND. The project is the enclosing request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;.
-     * An invalid value is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, before anything is read or
-     * stopped.
+     * Narrows a set of calls of one project: the calls &lt;code&gt;ListCalls&lt;/code&gt; lists, &lt;code&gt;GetCallStatistics&lt;/code&gt; counts and &lt;code&gt;StopAllCalls&lt;/code&gt; stops. Every field is optional; an unset field, or an empty repeated field or map, does not filter. Fields are combined with AND, the values within one repeated field with OR (except &lt;code&gt;caller_names&lt;/code&gt; and &lt;code&gt;listener_names&lt;/code&gt;, which are OR-ed with each other), and the entries of &lt;code&gt;labels&lt;/code&gt; with AND. The project is the enclosing request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;. An invalid value is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming the field, before anything is read or stopped.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallFilter}
@@ -134387,7 +137215,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @return A list containing the sipPorts.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -134404,7 +137232,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @return The count of sipPorts.
        */
       @java.lang.Deprecated public int getSipPortsCount() {
@@ -134419,7 +137247,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param index The index of the element to return.
        * @return The sipPorts at the given index.
        */
@@ -134435,7 +137263,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param index The index of the value to return.
        * @return The bytes of the sipPorts at the given index.
        */
@@ -134452,7 +137280,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param index The index to set the value at.
        * @param value The sipPorts to set.
        * @return This builder for chaining.
@@ -134475,7 +137303,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param value The sipPorts to add.
        * @return This builder for chaining.
        */
@@ -134497,7 +137325,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param values The sipPorts to add.
        * @return This builder for chaining.
        */
@@ -134519,7 +137347,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSipPorts() {
@@ -134538,7 +137366,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string sip_ports = 6 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3331
+       *     See ondewo/vtsi/calls.proto;l=3472
        * @param value The bytes of the sipPorts to add.
        * @return This builder for chaining.
        */
@@ -134569,7 +137397,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @return A list containing the csiPorts.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -134585,7 +137413,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @return The count of csiPorts.
        */
       @java.lang.Deprecated public int getCsiPortsCount() {
@@ -134599,7 +137427,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param index The index of the element to return.
        * @return The csiPorts at the given index.
        */
@@ -134614,7 +137442,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param index The index of the value to return.
        * @return The bytes of the csiPorts at the given index.
        */
@@ -134630,7 +137458,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param index The index to set the value at.
        * @param value The csiPorts to set.
        * @return This builder for chaining.
@@ -134652,7 +137480,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param value The csiPorts to add.
        * @return This builder for chaining.
        */
@@ -134673,7 +137501,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param values The csiPorts to add.
        * @return This builder for chaining.
        */
@@ -134694,7 +137522,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearCsiPorts() {
@@ -134712,7 +137540,7 @@ java.lang.String defaultValue) {
        *
        * <code>repeated string csi_ports = 7 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/calls.proto;l=3335
+       *     See ondewo/vtsi/calls.proto;l=3476
        * @param value The bytes of the csiPorts to add.
        * @return This builder for chaining.
        */
@@ -142830,8 +145658,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCall"&gt;Calls.UpdateCall&lt;/a&gt;, and one entry
-   * of &lt;code&gt;UpdateCallsResponse&lt;/code&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCall"&gt;Calls.UpdateCall&lt;/a&gt;, and one entry of &lt;code&gt;UpdateCallsResponse&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateCallResponse}
@@ -143200,8 +146027,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCall"&gt;Calls.UpdateCall&lt;/a&gt;, and one entry
-     * of &lt;code&gt;UpdateCallsResponse&lt;/code&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCall"&gt;Calls.UpdateCall&lt;/a&gt;, and one entry of &lt;code&gt;UpdateCallsResponse&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateCallResponse}
@@ -143890,14 +146716,8 @@ java.lang.String defaultValue) {
   /**
    * <pre>
    * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCalls"&gt;Calls.UpdateCalls&lt;/a&gt;.
-   * &lt;p&gt;Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with calls instead of callers and
-   * &lt;code&gt;UpdateCall&lt;/code&gt; as the role reference (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same call, an entry
-   * whose &lt;code&gt;call.name&lt;/code&gt; is malformed or whose project segment differs from
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt;, an unknown
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;);
-   * every other error is reported per entry, e.g. a well-formed name of the right project that names no call is
-   * that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+   *
+   * Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with calls instead of callers and &lt;code&gt;UpdateCall&lt;/code&gt; as the role reference (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same call, an entry whose &lt;code&gt;call.name&lt;/code&gt; is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt;, an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;); every other error is reported per entry, e.g. a well-formed name of the right project that names no call is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.UpdateCallsRequest}
@@ -144298,14 +147118,8 @@ java.lang.String defaultValue) {
     /**
      * <pre>
      * The request message for &lt;a href="index.html#ondewo.vtsi.Calls.UpdateCalls"&gt;Calls.UpdateCalls&lt;/a&gt;.
-     * &lt;p&gt;Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with calls instead of callers and
-     * &lt;code&gt;UpdateCall&lt;/code&gt; as the role reference (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
-     * &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same call, an entry
-     * whose &lt;code&gt;call.name&lt;/code&gt; is malformed or whose project segment differs from
-     * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt;, an unknown
-     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;);
-     * every other error is reported per entry, e.g. a well-formed name of the right project that names no call is
-     * that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.&lt;/p&gt;
+     *
+     * Rejected as a whole exactly like &lt;code&gt;UpdateCallersRequest&lt;/code&gt;, with calls instead of callers and &lt;code&gt;UpdateCall&lt;/code&gt; as the role reference (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, no entry, more than 1000 entries, two entries naming the same call, an entry whose &lt;code&gt;call.name&lt;/code&gt; is malformed or whose project segment differs from &lt;code&gt;vtsi_project_name&lt;/code&gt;, an entry with its own &lt;code&gt;field_mask&lt;/code&gt;, an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt;); every other error is reported per entry, e.g. a well-formed name of the right project that names no call is that entry&amp;apos;s &lt;code&gt;NOT_FOUND&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.UpdateCallsRequest}
@@ -148589,8 +151403,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Number of calls with one answering machine detection verdict, an entry of
-   * &lt;code&gt;CallStatistics.amd_verdict_counts&lt;/code&gt;.
+   * Number of calls with one answering machine detection verdict, an entry of &lt;code&gt;CallStatistics.amd_verdict_counts&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.AmdVerdictCount}
@@ -148849,8 +151662,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Number of calls with one answering machine detection verdict, an entry of
-     * &lt;code&gt;CallStatistics.amd_verdict_counts&lt;/code&gt;.
+     * Number of calls with one answering machine detection verdict, an entry of &lt;code&gt;CallStatistics.amd_verdict_counts&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.AmdVerdictCount}
@@ -149202,8 +152014,7 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Number of calls whose last transfer attempt had one outcome, an entry of
-   * &lt;code&gt;CallStatistics.transfer_outcome_counts&lt;/code&gt;.
+   * Number of calls whose last transfer attempt had one outcome, an entry of &lt;code&gt;CallStatistics.transfer_outcome_counts&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.TransferOutcomeCount}
@@ -149462,8 +152273,7 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Number of calls whose last transfer attempt had one outcome, an entry of
-     * &lt;code&gt;CallStatistics.transfer_outcome_counts&lt;/code&gt;.
+     * Number of calls whose last transfer attempt had one outcome, an entry of &lt;code&gt;CallStatistics.transfer_outcome_counts&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.TransferOutcomeCount}
@@ -150077,12 +152887,9 @@ java.lang.String defaultValue) {
   }
   /**
    * <pre>
-   * Aggregate figures over the calls of a project that a &lt;code&gt;CallFilter&lt;/code&gt; matches, as returned by
-   * &lt;a href="index.html#ondewo.vtsi.Calls.GetCallStatistics"&gt;Calls.GetCallStatistics&lt;/a&gt;.
-   * &lt;p&gt;Every figure is computed in ONE read of the call records, so the figures are consistent with each other at
-   * the moment of that read (e.g. the entries of &lt;code&gt;sip_status_type_counts&lt;/code&gt; add up to &lt;code&gt;total&lt;/code&gt;).
-   * Every &lt;code&gt;*_counts&lt;/code&gt; list holds one entry per value that occurs at least once (a value with count 0 is
-   * left out), ordered by the enum number, ascending.&lt;/p&gt;
+   * Aggregate figures over the calls of a project that a &lt;code&gt;CallFilter&lt;/code&gt; matches, as returned by &lt;a href="index.html#ondewo.vtsi.Calls.GetCallStatistics"&gt;Calls.GetCallStatistics&lt;/a&gt;.
+   *
+   * Every figure is computed in ONE read of the call records, so the figures are consistent with each other at the moment of that read (e.g. the entries of &lt;code&gt;sip_status_type_counts&lt;/code&gt; add up to &lt;code&gt;total&lt;/code&gt;). Every &lt;code&gt;*_counts&lt;/code&gt; list holds one entry per value that occurs at least once (a value with count 0 is left out), ordered by the enum number, ascending.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallStatistics}
@@ -150851,12 +153658,9 @@ java.lang.String defaultValue) {
     }
     /**
      * <pre>
-     * Aggregate figures over the calls of a project that a &lt;code&gt;CallFilter&lt;/code&gt; matches, as returned by
-     * &lt;a href="index.html#ondewo.vtsi.Calls.GetCallStatistics"&gt;Calls.GetCallStatistics&lt;/a&gt;.
-     * &lt;p&gt;Every figure is computed in ONE read of the call records, so the figures are consistent with each other at
-     * the moment of that read (e.g. the entries of &lt;code&gt;sip_status_type_counts&lt;/code&gt; add up to &lt;code&gt;total&lt;/code&gt;).
-     * Every &lt;code&gt;*_counts&lt;/code&gt; list holds one entry per value that occurs at least once (a value with count 0 is
-     * left out), ordered by the enum number, ascending.&lt;/p&gt;
+     * Aggregate figures over the calls of a project that a &lt;code&gt;CallFilter&lt;/code&gt; matches, as returned by &lt;a href="index.html#ondewo.vtsi.Calls.GetCallStatistics"&gt;Calls.GetCallStatistics&lt;/a&gt;.
+     *
+     * Every figure is computed in ONE read of the call records, so the figures are consistent with each other at the moment of that read (e.g. the entries of &lt;code&gt;sip_status_type_counts&lt;/code&gt; add up to &lt;code&gt;total&lt;/code&gt;). Every &lt;code&gt;*_counts&lt;/code&gt; list holds one entry per value that occurs at least once (a value with count 0 is left out), ordered by the enum number, ascending.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallStatistics}
@@ -163960,7 +166764,7 @@ java.lang.String defaultValue) {
       "vtsi_project_name\030\001 \001(\t\022\021\n\tcall_name\030\002 \001" +
       "(\t\022-\n\tcall_view\030\003 \001(\0162\025.ondewo.vtsi.Call" +
       "ViewH\000\210\001\001\022.\n\nfield_mask\030\004 \001(\0132\032.google.p" +
-      "rotobuf.FieldMaskB\014\n\n_call_view\"\226\013\n\004Call" +
+      "rotobuf.FieldMaskB\014\n\n_call_view\"\255\013\n\004Call" +
       "\022\014\n\004name\030\001 \001(\t\022\023\n\013sip_account\030\002 \001(\t\022\026\n\016c" +
       "ontainer_name\030\003 \001(\t\022(\n\tcall_type\030\004 \001(\0162\025" +
       ".ondewo.vtsi.CallType\022\024\n\014phone_number\030\005 " +
@@ -163989,300 +166793,300 @@ java.lang.String defaultValue) {
       "\022\023\n\013sip_call_id\030\031 \001(\t\022-\n\006labels\030\032 \003(\0132\035." +
       "ondewo.vtsi.Call.LabelsEntry\022\035\n\025ivr_menu" +
       "_display_name\030\033 \001(\t\022\020\n\010ivr_path\030\034 \001(\t\022\025\n" +
-      "\rivr_menu_name\030\035 \001(\t\032-\n\013LabelsEntry\022\013\n\003k" +
-      "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B\r\n\013_sip_stat" +
-      "usB\025\n\023_sip_status_historyB\024\n\022_services_s" +
-      "tatusesB\031\n\027_common_services_configB\013\n\t_s" +
-      "ip_portB\013\n\t_csi_portB\023\n\021_nlu_session_nam" +
-      "eB\014\n\n_platformsB\025\n\023_redial_recommendedB\020" +
-      "\n\016_redial_reasonB.\n,_answering_machine_d" +
-      "etection_end_description\"\376\007\n\nCallFilter\022" +
-      "\022\n\ncall_names\030\001 \003(\t\022\031\n\021nlu_session_names" +
-      "\030\002 \003(\t\022\024\n\014sip_accounts\030\003 \003(\t\022\025\n\rphone_nu" +
-      "mbers\030\004 \003(\t\022\027\n\017container_names\030\005 \003(\t\022\025\n\t" +
-      "sip_ports\030\006 \003(\tB\002\030\001\022\025\n\tcsi_ports\030\007 \003(\tB\002" +
-      "\030\001\022)\n\ncall_types\030\010 \003(\0162\025.ondewo.vtsi.Cal" +
-      "lType\022:\n\020sip_status_types\030\t \003(\0162 .ondewo" +
-      ".sip.SipStatus.StatusType\0221\n\013call_status" +
-      "\030\n \001(\0162\027.ondewo.vtsi.CallStatusH\001\210\001\001\0223\n\n" +
-      "start_time\030\013 \001(\0132\032.google.protobuf.Times" +
-      "tampH\002\210\001\001\0221\n\010end_time\030\014 \001(\0132\032.google.pro" +
-      "tobuf.TimestampH\003\210\001\001\022\036\n\021duration_in_s_mi" +
-      "n\030\r \001(\002H\004\210\001\001\022\036\n\021duration_in_s_max\030\016 \001(\002H" +
-      "\005\210\001\001\0226\n\tplatforms\030\017 \003(\0162#.ondewo.nlu.Int" +
-      "ent.Message.Platform\022\027\n\rcampaign_name\030\020 " +
-      "\001(\tH\000\022\037\n\025campaign_display_name\030\021 \001(\tH\000\0223" +
-      "\n\006labels\030\022 \003(\0132#.ondewo.vtsi.CallFilter." +
-      "LabelsEntry\022\024\n\014caller_names\030\023 \003(\t\022\026\n\016lis" +
-      "tener_names\030\024 \003(\t\022\037\n\022redial_recommended\030" +
-      "\025 \001(\010H\006\210\001\001\0227\n\021transfer_outcomes\030\026 \003(\0162\034." +
-      "ondewo.vtsi.TransferOutcome\022\030\n\020sip_port_" +
-      "numbers\030\027 \003(\005\022\030\n\020csi_port_numbers\030\030 \003(\005\032" +
-      "-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001" +
-      "(\t:\0028\001B\n\n\010campaignB\016\n\014_call_statusB\r\n\013_s" +
-      "tart_timeB\013\n\t_end_timeB\024\n\022_duration_in_s" +
-      "_minB\024\n\022_duration_in_s_maxB\025\n\023_redial_re" +
-      "commended\"\320\001\n\013CallSorting\022@\n\rsorting_fie" +
-      "ld\030\001 \001(\0162).ondewo.vtsi.CallSorting.CallS" +
-      "ortingField\0229\n\014sorting_mode\030\002 \001(\0162#.onde" +
-      "wo.vtsi.VtsiProjectSortingMode\"D\n\020CallSo" +
-      "rtingField\022\023\n\017NO_CALL_SORTING\020\000\022\033\n\027SORT_" +
-      "CALL_BY_START_TIME\020\001\"\310\002\n\020ListCallsReques" +
-      "t\022\031\n\021vtsi_project_name\030\001 \001(\t\022-\n\tcall_vie" +
-      "w\030\002 \001(\0162\025.ondewo.vtsi.CallViewH\000\210\001\001\0221\n\013c" +
-      "all_filter\030\003 \001(\0132\027.ondewo.vtsi.CallFilte" +
-      "rH\001\210\001\001\022\027\n\npage_token\030\004 \001(\tH\002\210\001\001\022.\n\nfield" +
-      "_mask\030\005 \001(\0132\032.google.protobuf.FieldMask\022" +
-      "\021\n\tpage_size\030\006 \001(\005\022.\n\014call_sorting\030\007 \001(\013" +
-      "2\030.ondewo.vtsi.CallSortingB\014\n\n_call_view" +
-      "B\016\n\014_call_filterB\r\n\013_page_token\"b\n\021ListC" +
-      "allsResponse\022 \n\005calls\030\001 \003(\0132\021.ondewo.vts" +
-      "i.Call\022\027\n\017next_page_token\030\002 \001(\t\022\022\n\ntotal" +
-      "_size\030\003 \001(\005\"\225\001\n\021UpdateCallRequest\022\037\n\004cal" +
-      "l\030\001 \001(\0132\021.ondewo.vtsi.Call\022/\n\013update_mas" +
-      "k\030\002 \001(\0132\032.google.protobuf.FieldMask\022.\n\nf" +
-      "ield_mask\030\003 \001(\0132\032.google.protobuf.FieldM" +
-      "ask\"Z\n\022UpdateCallResponse\022\014\n\004name\030\001 \001(\t\022" +
-      "\037\n\004call\030\002 \001(\0132\021.ondewo.vtsi.Call\022\025\n\rerro" +
-      "r_message\030\003 \001(\t\"\235\001\n\022UpdateCallsRequest\022\031" +
-      "\n\021vtsi_project_name\030\001 \001(\t\022<\n\024update_call" +
-      "_requests\030\002 \003(\0132\036.ondewo.vtsi.UpdateCall" +
-      "Request\022.\n\nfield_mask\030\003 \001(\0132\032.google.pro" +
-      "tobuf.FieldMask\"\207\001\n\023UpdateCallsResponse\022" +
-      "\031\n\021vtsi_project_name\030\001 \001(\t\022>\n\025update_cal" +
-      "l_responses\030\002 \003(\0132\037.ondewo.vtsi.UpdateCa" +
-      "llResponse\022\025\n\rerror_message\030\003 \001(\t\"c\n\030Get" +
-      "CallStatisticsRequest\022\031\n\021vtsi_project_na" +
-      "me\030\001 \001(\t\022,\n\013call_filter\030\002 \001(\0132\027.ondewo.v" +
-      "tsi.CallFilter\"^\n\022SipStatusTypeCount\0229\n\017" +
-      "sip_status_type\030\001 \001(\0162 .ondewo.sip.SipSt" +
-      "atus.StatusType\022\r\n\005count\030\002 \001(\005\"H\n\rCallTy" +
-      "peCount\022(\n\tcall_type\030\001 \001(\0162\025.ondewo.vtsi" +
-      ".CallType\022\r\n\005count\030\002 \001(\005\"f\n\017AmdVerdictCo" +
-      "unt\022D\n\007verdict\030\001 \001(\01623.ondewo.sip.Answer" +
-      "ingMachineDetectionResult.Verdict\022\r\n\005cou" +
-      "nt\030\002 \001(\005\"T\n\024TransferOutcomeCount\022-\n\007outc" +
-      "ome\030\001 \001(\0162\034.ondewo.vtsi.TransferOutcome\022" +
-      "\r\n\005count\030\002 \001(\005\"\246\003\n\016CallStatistics\022\031\n\021vts" +
-      "i_project_name\030\001 \001(\t\022\r\n\005total\030\002 \001(\005\022\016\n\006a" +
-      "ctive\030\003 \001(\005\022?\n\026sip_status_type_counts\030\004 " +
-      "\003(\0132\037.ondewo.vtsi.SipStatusTypeCount\0224\n\020" +
-      "call_type_counts\030\005 \003(\0132\032.ondewo.vtsi.Cal" +
-      "lTypeCount\022\023\n\013ended_calls\030\006 \001(\005\022\030\n\020total" +
-      "_duration_s\030\007 \001(\001\022\032\n\022average_duration_s\030" +
-      "\010 \001(\001\022\032\n\022redial_recommended\030\t \001(\005\0228\n\022amd" +
-      "_verdict_counts\030\n \003(\0132\034.ondewo.vtsi.AmdV" +
-      "erdictCount\022B\n\027transfer_outcome_counts\030\013" +
-      " \003(\0132!.ondewo.vtsi.TransferOutcomeCount\"" +
-      "\212\002\n\023AllServicesStatuses\022.\n\nstatus_sip\030\001 " +
-      "\001(\0132\032.ondewo.vtsi.ServiceStatus\0223\n\017statu" +
-      "s_asterisk\030\002 \001(\0132\032.ondewo.vtsi.ServiceSt" +
-      "atus\022.\n\nstatus_nlu\030\003 \001(\0132\032.ondewo.vtsi.S" +
-      "erviceStatus\022.\n\nstatus_stt\030\004 \001(\0132\032.ondew" +
-      "o.vtsi.ServiceStatus\022.\n\nstatus_tts\030\005 \001(\013" +
-      "2\032.ondewo.vtsi.ServiceStatus\"7\n\rServiceS" +
-      "tatus\022\017\n\007healthy\030\001 \001(\010\022\025\n\rerror_message\030" +
-      "\002 \001(\t\"\356\003\n\022CallResourceStatus\022\025\n\rresource" +
-      "_name\030\001 \001(\t\022(\n\tcall_type\030\002 \001(\0162\025.ondewo." +
-      "vtsi.CallType\022\021\n\tcall_name\030\003 \001(\t\022\016\n\006acti" +
-      "ve\030\004 \001(\010\0229\n\017sip_status_type\030\005 \001(\0162 .onde" +
-      "wo.sip.SipStatus.StatusType\022\036\n\026sip_statu" +
-      "s_description\030\006 \001(\t\022.\n\nstart_time\030\007 \001(\0132" +
-      "\032.google.protobuf.Timestamp\022,\n\010end_time\030" +
-      "\010 \001(\0132\032.google.protobuf.Timestamp\022\024\n\014pho" +
-      "ne_number\030\t \001(\t\022C\n\027scheduled_caller_stat" +
-      "us\030\n \001(\0162\".ondewo.vtsi.ScheduledCallerSt" +
-      "atus\0222\n\016scheduled_time\030\013 \001(\0132\032.google.pr" +
-      "otobuf.Timestamp\022\025\n\rcampaign_name\030\014 \001(\t\022" +
-      "\025\n\rerror_message\030\r \001(\t\"a\n\031StreamCallerSt" +
-      "atusRequest\022\031\n\021vtsi_project_name\030\001 \001(\t\022\024" +
-      "\n\014caller_names\030\002 \003(\t\022\023\n\013active_only\030\003 \001(" +
-      "\010\"e\n\033StreamListenerStatusRequest\022\031\n\021vtsi" +
-      "_project_name\030\001 \001(\t\022\026\n\016listener_names\030\002 " +
-      "\003(\t\022\023\n\013active_only\030\003 \001(\010\"\254\001\n\"StreamSched" +
-      "uledCallerStatusRequest\022\031\n\021vtsi_project_" +
-      "name\030\001 \001(\t\022\036\n\026scheduled_caller_names\030\002 \003" +
-      "(\t\0224\n\010statuses\030\003 \003(\0162\".ondewo.vtsi.Sched" +
-      "uledCallerStatus\022\025\n\rcampaign_name\030\004 \001(\t\"" +
-      "\267\001\n StreamCallResourceStatusResponse\0221\n\010" +
-      "statuses\030\001 \003(\0132\037.ondewo.vtsi.CallResourc" +
-      "eStatus\022\036\n\026removed_resource_names\030\002 \003(\t\022" +
-      "\020\n\010snapshot\030\003 \001(\010\022\032\n\022snapshot_truncated\030" +
-      "\004 \001(\010\022\022\n\nend_reason\030\005 \001(\t*\366\001\n\025ScheduledC" +
-      "allerStatus\022\'\n#SCHEDULED_CALLER_STATUS_U" +
-      "NSPECIFIED\020\000\022#\n\037SCHEDULED_CALLER_STATUS_" +
-      "PENDING\020\001\022\"\n\036SCHEDULED_CALLER_STATUS_FIR" +
-      "ING\020\002\022 \n\034SCHEDULED_CALLER_STATUS_DONE\020\003\022" +
-      "\"\n\036SCHEDULED_CALLER_STATUS_FAILED\020\004\022%\n!S" +
-      "CHEDULED_CALLER_STATUS_CANCELLED\020\005*^\n\014Tr" +
-      "ansferMode\022\035\n\031TRANSFER_MODE_UNSPECIFIED\020" +
-      "\000\022\027\n\023TRANSFER_MODE_BLIND\020\001\022\026\n\022TRANSFER_M" +
-      "ODE_WARM\020\002*\333\003\n\017TransferOutcome\022 \n\034TRANSF" +
-      "ER_OUTCOME_UNSPECIFIED\020\000\022\035\n\031TRANSFER_OUT" +
-      "COME_ACCEPTED\020\001\022\034\n\030TRANSFER_OUTCOME_PEND" +
-      "ING\020\002\022#\n\037TRANSFER_OUTCOME_TARGET_INVALID" +
-      "\020\003\022#\n\037TRANSFER_OUTCOME_REFER_REJECTED\020\004\022" +
-      "\034\n\030TRANSFER_OUTCOME_TIMEOUT\020\005\022\037\n\033TRANSFE" +
-      "R_OUTCOME_CALL_ENDED\020\006\022(\n$TRANSFER_OUTCO" +
-      "ME_CALL_SCOPE_MISMATCH\020\007\022$\n TRANSFER_OUT" +
-      "COME_SIP_UNREACHABLE\020\010\022\035\n\031TRANSFER_OUTCO" +
-      "ME_DECLINED\020\t\022 \n\034TRANSFER_OUTCOME_NO_DEC" +
-      "ISION\020\n\022\'\n#TRANSFER_OUTCOME_TARGET_UNAVA" +
-      "ILABLE\020\013\022&\n\"TRANSFER_OUTCOME_INTRO_UNAVA" +
-      "ILABLE\020\014*k\n\020CallMediaSetting\022 \n\034CALL_MED" +
-      "IA_SETTING_UNCHANGED\020\000\022\031\n\025CALL_MEDIA_SET" +
-      "TING_ON\020\001\022\032\n\026CALL_MEDIA_SETTING_OFF\020\002*r\n" +
-      "\017ParticipantMode\022 \n\034PARTICIPANT_MODE_UNS" +
-      "PECIFIED\020\000\022\037\n\033PARTICIPANT_MODE_CONFERENC" +
-      "E\020\001\022\034\n\030PARTICIPANT_MODE_MONITOR\020\002*\230\001\n\017Bo" +
-      "tPolicyOnJoin\022\"\n\036BOT_POLICY_ON_JOIN_UNSP" +
-      "ECIFIED\020\000\022\034\n\030BOT_POLICY_ON_JOIN_PAUSE\020\001\022" +
-      "&\n\"BOT_POLICY_ON_JOIN_PAUSE_LISTENING\020\002\022" +
-      "\033\n\027BOT_POLICY_ON_JOIN_KEEP\020\003*\254\001\n\020Partici" +
-      "pantState\022!\n\035PARTICIPANT_STATE_UNSPECIFI" +
-      "ED\020\000\022\035\n\031PARTICIPANT_STATE_RINGING\020\001\022\034\n\030P" +
-      "ARTICIPANT_STATE_JOINED\020\002\022\034\n\030PARTICIPANT" +
-      "_STATE_FAILED\020\003\022\032\n\026PARTICIPANT_STATE_LEF" +
-      "T\020\004*\227\003\n\024ParticipantEndReason\022&\n\"PARTICIP" +
-      "ANT_END_REASON_UNSPECIFIED\020\000\022$\n PARTICIP" +
-      "ANT_END_REASON_NO_ANSWER\020\001\022\037\n\033PARTICIPAN" +
-      "T_END_REASON_BUSY\020\002\022.\n*PARTICIPANT_END_R" +
-      "EASON_CHANNEL_UNAVAILABLE\020\003\022%\n!PARTICIPA" +
-      "NT_END_REASON_CALL_ENDED\020\004\022\"\n\036PARTICIPAN" +
-      "T_END_REASON_REMOVED\020\005\022!\n\035PARTICIPANT_EN" +
-      "D_REASON_HANGUP\020\006\022&\n\"PARTICIPANT_END_REA" +
-      "SON_HANDED_OVER\020\007\022&\n\"PARTICIPANT_END_REA" +
-      "SON_JOIN_FAILED\020\010\022\"\n\036PARTICIPANT_END_REA" +
-      "SON_TIMEOUT\020\t*f\n\rCallAudioMode\022\037\n\033CALL_A" +
-      "UDIO_MODE_UNSPECIFIED\020\000\022\032\n\026CALL_AUDIO_MO" +
-      "DE_LISTEN\020\001\022\030\n\024CALL_AUDIO_MODE_TALK\020\002*\245\002" +
-      "\n\022CallAudioEndReason\022%\n!CALL_AUDIO_END_R" +
-      "EASON_UNSPECIFIED\020\000\022\'\n#CALL_AUDIO_END_RE" +
-      "ASON_CLIENT_CLOSED\020\001\022$\n CALL_AUDIO_END_R" +
-      "EASON_CALL_ENDED\020\002\022*\n&CALL_AUDIO_END_REA" +
-      "SON_CALL_TRANSFERRED\020\003\022&\n\"CALL_AUDIO_END" +
-      "_REASON_MAX_DURATION\020\004\022!\n\035CALL_AUDIO_END" +
-      "_REASON_STALLED\020\005\022\"\n\036CALL_AUDIO_END_REAS" +
-      "ON_INTERNAL\020\006*.\n\010CallView\022\013\n\007MINIMUM\020\000\022\013" +
-      "\n\007SHALLOW\020\001\022\010\n\004FULL\020\002*[\n\nCallStatus\022\033\n\027C" +
-      "ALL_STATUS_UNSPECIFIED\020\000\022\026\n\022CALL_STATUS_" +
-      "ACTIVE\020\001\022\030\n\024CALL_STATUS_INACTIVE\020\002*D\n\010Ca" +
-      "llType\022\010\n\004BOTH\020\000\022\014\n\010LISTENER\020\001\022\n\n\006CALLER" +
-      "\020\002\022\024\n\020SCHEDULED_CALLER\020\0032\254#\n\005Calls\022P\n\013St" +
-      "artCaller\022\037.ondewo.vtsi.StartCallerReque" +
-      "st\032 .ondewo.vtsi.StartCallerResponse\022S\n\014" +
-      "StartCallers\022 .ondewo.vtsi.StartCallersR" +
-      "equest\032!.ondewo.vtsi.StartCallersRespons" +
-      "e\022P\n\013ListCallers\022\037.ondewo.vtsi.ListCalle" +
-      "rsRequest\032 .ondewo.vtsi.ListCallersRespo" +
-      "nse\022?\n\tGetCaller\022\035.ondewo.vtsi.GetCaller" +
-      "Request\032\023.ondewo.vtsi.Caller\022S\n\014UpdateCa" +
-      "ller\022 .ondewo.vtsi.UpdateCallerRequest\032!" +
-      ".ondewo.vtsi.UpdateCallerResponse\022V\n\rUpd" +
-      "ateCallers\022!.ondewo.vtsi.UpdateCallersRe" +
-      "quest\032\".ondewo.vtsi.UpdateCallersRespons" +
-      "e\022S\n\014DeleteCaller\022 .ondewo.vtsi.DeleteCa" +
-      "llerRequest\032!.ondewo.vtsi.DeleteCallerRe" +
-      "sponse\022V\n\rDeleteCallers\022!.ondewo.vtsi.De" +
-      "leteCallersRequest\032\".ondewo.vtsi.DeleteC" +
-      "allersResponse\022M\n\nStopCaller\022\036.ondewo.vt" +
-      "si.StopCallerRequest\032\037.ondewo.vtsi.StopC" +
-      "allerResponse\022P\n\013StopCallers\022\037.ondewo.vt" +
-      "si.StopCallersRequest\032 .ondewo.vtsi.Stop" +
-      "CallersResponse\022V\n\rStartListener\022!.ondew" +
-      "o.vtsi.StartListenerRequest\032\".ondewo.vts" +
-      "i.StartListenerResponse\022Y\n\016StartListener" +
-      "s\022\".ondewo.vtsi.StartListenersRequest\032#." +
-      "ondewo.vtsi.StartListenersResponse\022S\n\014St" +
-      "opListener\022 .ondewo.vtsi.StopListenerReq" +
-      "uest\032!.ondewo.vtsi.StopListenerResponse\022" +
-      "V\n\rStopListeners\022!.ondewo.vtsi.StopListe" +
-      "nersRequest\032\".ondewo.vtsi.StopListenersR" +
-      "esponse\022V\n\rListListeners\022!.ondewo.vtsi.L" +
-      "istListenersRequest\032\".ondewo.vtsi.ListLi" +
-      "stenersResponse\022E\n\013GetListener\022\037.ondewo." +
-      "vtsi.GetListenerRequest\032\025.ondewo.vtsi.Li" +
-      "stener\022Y\n\016UpdateListener\022\".ondewo.vtsi.U" +
-      "pdateListenerRequest\032#.ondewo.vtsi.Updat" +
-      "eListenerResponse\022\\\n\017UpdateListeners\022#.o" +
-      "ndewo.vtsi.UpdateListenersRequest\032$.onde" +
-      "wo.vtsi.UpdateListenersResponse\022Y\n\016Delet" +
-      "eListener\022\".ondewo.vtsi.DeleteListenerRe" +
-      "quest\032#.ondewo.vtsi.DeleteListenerRespon" +
-      "se\022\\\n\017DeleteListeners\022#.ondewo.vtsi.Dele" +
-      "teListenersRequest\032$.ondewo.vtsi.DeleteL" +
-      "istenersResponse\022k\n\024StartScheduledCaller" +
-      "\022(.ondewo.vtsi.StartScheduledCallerReque" +
-      "st\032).ondewo.vtsi.StartScheduledCallerRes" +
-      "ponse\022n\n\025StartScheduledCallers\022).ondewo." +
-      "vtsi.StartScheduledCallersRequest\032*.onde" +
-      "wo.vtsi.StartScheduledCallersResponse\022k\n" +
-      "\024AddCallersToCampaign\022(.ondewo.vtsi.AddC" +
-      "allersToCampaignRequest\032).ondewo.vtsi.Ad" +
-      "dCallersToCampaignResponse\022\206\001\n\035AddSchedu" +
-      "ledCallersToCampaign\0221.ondewo.vtsi.AddSc" +
-      "heduledCallersToCampaignRequest\0322.ondewo" +
-      ".vtsi.AddScheduledCallersToCampaignRespo" +
-      "nse\022Z\n\022GetScheduledCaller\022&.ondewo.vtsi." +
-      "GetScheduledCallerRequest\032\034.ondewo.vtsi." +
-      "ScheduledCaller\022k\n\024ListScheduledCallers\022" +
-      "(.ondewo.vtsi.ListScheduledCallersReques" +
-      "t\032).ondewo.vtsi.ListScheduledCallersResp" +
-      "onse\022`\n\025UpdateScheduledCaller\022).ondewo.v" +
-      "tsi.UpdateScheduledCallerRequest\032\034.ondew" +
-      "o.vtsi.ScheduledCaller\022n\n\025CancelSchedule" +
-      "dCaller\022).ondewo.vtsi.CancelScheduledCal" +
-      "lerRequest\032*.ondewo.vtsi.CancelScheduled" +
-      "CallerResponse\022q\n\026CancelScheduledCallers" +
-      "\022*.ondewo.vtsi.CancelScheduledCallersReq" +
-      "uest\032+.ondewo.vtsi.CancelScheduledCaller" +
-      "sResponse\022^\n\024RetryScheduledCaller\022(.onde" +
-      "wo.vtsi.RetryScheduledCallerRequest\032\034.on" +
-      "dewo.vtsi.ScheduledCaller\022G\n\010StopCall\022\034." +
-      "ondewo.vtsi.StopCallRequest\032\035.ondewo.vts" +
-      "i.StopCallResponse\022J\n\tStopCalls\022\035.ondewo" +
-      ".vtsi.StopCallsRequest\032\036.ondewo.vtsi.Sto" +
-      "pCallsResponse\022P\n\014StopAllCalls\022 .ondewo." +
-      "vtsi.StopAllCallsRequest\032\036.ondewo.vtsi.S" +
-      "topCallsResponse\022S\n\014TransferCall\022 .ondew" +
-      "o.vtsi.TransferCallRequest\032!.ondewo.vtsi" +
-      ".TransferCallResponse\022V\n\rTransferCalls\022!" +
-      ".ondewo.vtsi.TransferCallsRequest\032\".onde" +
-      "wo.vtsi.TransferCallsResponse\0229\n\007GetCall" +
-      "\022\033.ondewo.vtsi.GetCallRequest\032\021.ondewo.v" +
-      "tsi.Call\022J\n\tListCalls\022\035.ondewo.vtsi.List" +
-      "CallsRequest\032\036.ondewo.vtsi.ListCallsResp" +
-      "onse\022W\n\021GetCallStatistics\022%.ondewo.vtsi." +
-      "GetCallStatisticsRequest\032\033.ondewo.vtsi.C" +
-      "allStatistics\022M\n\nUpdateCall\022\036.ondewo.vts" +
-      "i.UpdateCallRequest\032\037.ondewo.vtsi.Update" +
-      "CallResponse\022P\n\013UpdateCalls\022\037.ondewo.vts" +
-      "i.UpdateCallsRequest\032 .ondewo.vtsi.Updat" +
-      "eCallsResponse\022m\n\022StreamCallerStatus\022&.o" +
-      "ndewo.vtsi.StreamCallerStatusRequest\032-.o" +
-      "ndewo.vtsi.StreamCallResourceStatusRespo" +
-      "nse0\001\022q\n\024StreamListenerStatus\022(.ondewo.v" +
-      "tsi.StreamListenerStatusRequest\032-.ondewo" +
-      ".vtsi.StreamCallResourceStatusResponse0\001" +
-      "\022\177\n\033StreamScheduledCallerStatus\022/.ondewo" +
-      ".vtsi.StreamScheduledCallerStatusRequest" +
-      "\032-.ondewo.vtsi.StreamCallResourceStatusR" +
-      "esponse0\001\022S\n\014InviteToCall\022 .ondewo.vtsi." +
-      "InviteToCallRequest\032!.ondewo.vtsi.Invite" +
-      "ToCallResponse\022n\n\025RemoveCallParticipant\022" +
-      ").ondewo.vtsi.RemoveCallParticipantReque" +
-      "st\032*.ondewo.vtsi.RemoveCallParticipantRe" +
-      "sponse\022h\n\023SetCallMediaControl\022\'.ondewo.v" +
-      "tsi.SetCallMediaControlRequest\032(.ondewo." +
-      "vtsi.SetCallMediaControlResponse\022S\n\014Send" +
-      "CallDtmf\022 .ondewo.vtsi.SendCallDtmfReque" +
-      "st\032!.ondewo.vtsi.SendCallDtmfResponse\022`\n" +
-      "\017StreamCallAudio\022#.ondewo.vtsi.StreamCal" +
-      "lAudioRequest\032$.ondewo.vtsi.StreamCallAu" +
-      "dioResponse(\0010\001\022^\n\017ListenCallAudio\022#.ond" +
-      "ewo.vtsi.ListenCallAudioRequest\032$.ondewo" +
-      ".vtsi.StreamCallAudioResponse0\001P\004b\006proto" +
-      "3"
+      "\rivr_menu_name\030\035 \001(\t\022\025\n\rdialed_number\030\036 " +
+      "\001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
+      "\030\002 \001(\t:\0028\001B\r\n\013_sip_statusB\025\n\023_sip_status" +
+      "_historyB\024\n\022_services_statusesB\031\n\027_commo" +
+      "n_services_configB\013\n\t_sip_portB\013\n\t_csi_p" +
+      "ortB\023\n\021_nlu_session_nameB\014\n\n_platformsB\025" +
+      "\n\023_redial_recommendedB\020\n\016_redial_reasonB" +
+      ".\n,_answering_machine_detection_end_desc" +
+      "ription\"\376\007\n\nCallFilter\022\022\n\ncall_names\030\001 \003" +
+      "(\t\022\031\n\021nlu_session_names\030\002 \003(\t\022\024\n\014sip_acc" +
+      "ounts\030\003 \003(\t\022\025\n\rphone_numbers\030\004 \003(\t\022\027\n\017co" +
+      "ntainer_names\030\005 \003(\t\022\025\n\tsip_ports\030\006 \003(\tB\002" +
+      "\030\001\022\025\n\tcsi_ports\030\007 \003(\tB\002\030\001\022)\n\ncall_types\030" +
+      "\010 \003(\0162\025.ondewo.vtsi.CallType\022:\n\020sip_stat" +
+      "us_types\030\t \003(\0162 .ondewo.sip.SipStatus.St" +
+      "atusType\0221\n\013call_status\030\n \001(\0162\027.ondewo.v" +
+      "tsi.CallStatusH\001\210\001\001\0223\n\nstart_time\030\013 \001(\0132" +
+      "\032.google.protobuf.TimestampH\002\210\001\001\0221\n\010end_" +
+      "time\030\014 \001(\0132\032.google.protobuf.TimestampH\003" +
+      "\210\001\001\022\036\n\021duration_in_s_min\030\r \001(\002H\004\210\001\001\022\036\n\021d" +
+      "uration_in_s_max\030\016 \001(\002H\005\210\001\001\0226\n\tplatforms" +
+      "\030\017 \003(\0162#.ondewo.nlu.Intent.Message.Platf" +
+      "orm\022\027\n\rcampaign_name\030\020 \001(\tH\000\022\037\n\025campaign" +
+      "_display_name\030\021 \001(\tH\000\0223\n\006labels\030\022 \003(\0132#." +
+      "ondewo.vtsi.CallFilter.LabelsEntry\022\024\n\014ca" +
+      "ller_names\030\023 \003(\t\022\026\n\016listener_names\030\024 \003(\t" +
+      "\022\037\n\022redial_recommended\030\025 \001(\010H\006\210\001\001\0227\n\021tra" +
+      "nsfer_outcomes\030\026 \003(\0162\034.ondewo.vtsi.Trans" +
+      "ferOutcome\022\030\n\020sip_port_numbers\030\027 \003(\005\022\030\n\020" +
+      "csi_port_numbers\030\030 \003(\005\032-\n\013LabelsEntry\022\013\n" +
+      "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001B\n\n\010campaig" +
+      "nB\016\n\014_call_statusB\r\n\013_start_timeB\013\n\t_end" +
+      "_timeB\024\n\022_duration_in_s_minB\024\n\022_duration" +
+      "_in_s_maxB\025\n\023_redial_recommended\"\320\001\n\013Cal" +
+      "lSorting\022@\n\rsorting_field\030\001 \001(\0162).ondewo" +
+      ".vtsi.CallSorting.CallSortingField\0229\n\014so" +
+      "rting_mode\030\002 \001(\0162#.ondewo.vtsi.VtsiProje" +
+      "ctSortingMode\"D\n\020CallSortingField\022\023\n\017NO_" +
+      "CALL_SORTING\020\000\022\033\n\027SORT_CALL_BY_START_TIM" +
+      "E\020\001\"\310\002\n\020ListCallsRequest\022\031\n\021vtsi_project" +
+      "_name\030\001 \001(\t\022-\n\tcall_view\030\002 \001(\0162\025.ondewo." +
+      "vtsi.CallViewH\000\210\001\001\0221\n\013call_filter\030\003 \001(\0132" +
+      "\027.ondewo.vtsi.CallFilterH\001\210\001\001\022\027\n\npage_to" +
+      "ken\030\004 \001(\tH\002\210\001\001\022.\n\nfield_mask\030\005 \001(\0132\032.goo" +
+      "gle.protobuf.FieldMask\022\021\n\tpage_size\030\006 \001(" +
+      "\005\022.\n\014call_sorting\030\007 \001(\0132\030.ondewo.vtsi.Ca" +
+      "llSortingB\014\n\n_call_viewB\016\n\014_call_filterB" +
+      "\r\n\013_page_token\"b\n\021ListCallsResponse\022 \n\005c" +
+      "alls\030\001 \003(\0132\021.ondewo.vtsi.Call\022\027\n\017next_pa" +
+      "ge_token\030\002 \001(\t\022\022\n\ntotal_size\030\003 \001(\005\"\225\001\n\021U" +
+      "pdateCallRequest\022\037\n\004call\030\001 \001(\0132\021.ondewo." +
+      "vtsi.Call\022/\n\013update_mask\030\002 \001(\0132\032.google." +
+      "protobuf.FieldMask\022.\n\nfield_mask\030\003 \001(\0132\032" +
+      ".google.protobuf.FieldMask\"Z\n\022UpdateCall" +
+      "Response\022\014\n\004name\030\001 \001(\t\022\037\n\004call\030\002 \001(\0132\021.o" +
+      "ndewo.vtsi.Call\022\025\n\rerror_message\030\003 \001(\t\"\235" +
+      "\001\n\022UpdateCallsRequest\022\031\n\021vtsi_project_na" +
+      "me\030\001 \001(\t\022<\n\024update_call_requests\030\002 \003(\0132\036" +
+      ".ondewo.vtsi.UpdateCallRequest\022.\n\nfield_" +
+      "mask\030\003 \001(\0132\032.google.protobuf.FieldMask\"\207" +
+      "\001\n\023UpdateCallsResponse\022\031\n\021vtsi_project_n" +
+      "ame\030\001 \001(\t\022>\n\025update_call_responses\030\002 \003(\013" +
+      "2\037.ondewo.vtsi.UpdateCallResponse\022\025\n\rerr" +
+      "or_message\030\003 \001(\t\"c\n\030GetCallStatisticsReq" +
+      "uest\022\031\n\021vtsi_project_name\030\001 \001(\t\022,\n\013call_" +
+      "filter\030\002 \001(\0132\027.ondewo.vtsi.CallFilter\"^\n" +
+      "\022SipStatusTypeCount\0229\n\017sip_status_type\030\001" +
+      " \001(\0162 .ondewo.sip.SipStatus.StatusType\022\r" +
+      "\n\005count\030\002 \001(\005\"H\n\rCallTypeCount\022(\n\tcall_t" +
+      "ype\030\001 \001(\0162\025.ondewo.vtsi.CallType\022\r\n\005coun" +
+      "t\030\002 \001(\005\"f\n\017AmdVerdictCount\022D\n\007verdict\030\001 " +
+      "\001(\01623.ondewo.sip.AnsweringMachineDetecti" +
+      "onResult.Verdict\022\r\n\005count\030\002 \001(\005\"T\n\024Trans" +
+      "ferOutcomeCount\022-\n\007outcome\030\001 \001(\0162\034.ondew" +
+      "o.vtsi.TransferOutcome\022\r\n\005count\030\002 \001(\005\"\246\003" +
+      "\n\016CallStatistics\022\031\n\021vtsi_project_name\030\001 " +
+      "\001(\t\022\r\n\005total\030\002 \001(\005\022\016\n\006active\030\003 \001(\005\022?\n\026si" +
+      "p_status_type_counts\030\004 \003(\0132\037.ondewo.vtsi" +
+      ".SipStatusTypeCount\0224\n\020call_type_counts\030" +
+      "\005 \003(\0132\032.ondewo.vtsi.CallTypeCount\022\023\n\013end" +
+      "ed_calls\030\006 \001(\005\022\030\n\020total_duration_s\030\007 \001(\001" +
+      "\022\032\n\022average_duration_s\030\010 \001(\001\022\032\n\022redial_r" +
+      "ecommended\030\t \001(\005\0228\n\022amd_verdict_counts\030\n" +
+      " \003(\0132\034.ondewo.vtsi.AmdVerdictCount\022B\n\027tr" +
+      "ansfer_outcome_counts\030\013 \003(\0132!.ondewo.vts" +
+      "i.TransferOutcomeCount\"\212\002\n\023AllServicesSt" +
+      "atuses\022.\n\nstatus_sip\030\001 \001(\0132\032.ondewo.vtsi" +
+      ".ServiceStatus\0223\n\017status_asterisk\030\002 \001(\0132" +
+      "\032.ondewo.vtsi.ServiceStatus\022.\n\nstatus_nl" +
+      "u\030\003 \001(\0132\032.ondewo.vtsi.ServiceStatus\022.\n\ns" +
+      "tatus_stt\030\004 \001(\0132\032.ondewo.vtsi.ServiceSta" +
+      "tus\022.\n\nstatus_tts\030\005 \001(\0132\032.ondewo.vtsi.Se" +
+      "rviceStatus\"7\n\rServiceStatus\022\017\n\007healthy\030" +
+      "\001 \001(\010\022\025\n\rerror_message\030\002 \001(\t\"\356\003\n\022CallRes" +
+      "ourceStatus\022\025\n\rresource_name\030\001 \001(\t\022(\n\tca" +
+      "ll_type\030\002 \001(\0162\025.ondewo.vtsi.CallType\022\021\n\t" +
+      "call_name\030\003 \001(\t\022\016\n\006active\030\004 \001(\010\0229\n\017sip_s" +
+      "tatus_type\030\005 \001(\0162 .ondewo.sip.SipStatus." +
+      "StatusType\022\036\n\026sip_status_description\030\006 \001" +
+      "(\t\022.\n\nstart_time\030\007 \001(\0132\032.google.protobuf" +
+      ".Timestamp\022,\n\010end_time\030\010 \001(\0132\032.google.pr" +
+      "otobuf.Timestamp\022\024\n\014phone_number\030\t \001(\t\022C" +
+      "\n\027scheduled_caller_status\030\n \001(\0162\".ondewo" +
+      ".vtsi.ScheduledCallerStatus\0222\n\016scheduled" +
+      "_time\030\013 \001(\0132\032.google.protobuf.Timestamp\022" +
+      "\025\n\rcampaign_name\030\014 \001(\t\022\025\n\rerror_message\030" +
+      "\r \001(\t\"a\n\031StreamCallerStatusRequest\022\031\n\021vt" +
+      "si_project_name\030\001 \001(\t\022\024\n\014caller_names\030\002 " +
+      "\003(\t\022\023\n\013active_only\030\003 \001(\010\"e\n\033StreamListen" +
+      "erStatusRequest\022\031\n\021vtsi_project_name\030\001 \001" +
+      "(\t\022\026\n\016listener_names\030\002 \003(\t\022\023\n\013active_onl" +
+      "y\030\003 \001(\010\"\254\001\n\"StreamScheduledCallerStatusR" +
+      "equest\022\031\n\021vtsi_project_name\030\001 \001(\t\022\036\n\026sch" +
+      "eduled_caller_names\030\002 \003(\t\0224\n\010statuses\030\003 " +
+      "\003(\0162\".ondewo.vtsi.ScheduledCallerStatus\022" +
+      "\025\n\rcampaign_name\030\004 \001(\t\"\267\001\n StreamCallRes" +
+      "ourceStatusResponse\0221\n\010statuses\030\001 \003(\0132\037." +
+      "ondewo.vtsi.CallResourceStatus\022\036\n\026remove" +
+      "d_resource_names\030\002 \003(\t\022\020\n\010snapshot\030\003 \001(\010" +
+      "\022\032\n\022snapshot_truncated\030\004 \001(\010\022\022\n\nend_reas" +
+      "on\030\005 \001(\t*\366\001\n\025ScheduledCallerStatus\022\'\n#SC" +
+      "HEDULED_CALLER_STATUS_UNSPECIFIED\020\000\022#\n\037S" +
+      "CHEDULED_CALLER_STATUS_PENDING\020\001\022\"\n\036SCHE" +
+      "DULED_CALLER_STATUS_FIRING\020\002\022 \n\034SCHEDULE" +
+      "D_CALLER_STATUS_DONE\020\003\022\"\n\036SCHEDULED_CALL" +
+      "ER_STATUS_FAILED\020\004\022%\n!SCHEDULED_CALLER_S" +
+      "TATUS_CANCELLED\020\005*^\n\014TransferMode\022\035\n\031TRA" +
+      "NSFER_MODE_UNSPECIFIED\020\000\022\027\n\023TRANSFER_MOD" +
+      "E_BLIND\020\001\022\026\n\022TRANSFER_MODE_WARM\020\002*\333\003\n\017Tr" +
+      "ansferOutcome\022 \n\034TRANSFER_OUTCOME_UNSPEC" +
+      "IFIED\020\000\022\035\n\031TRANSFER_OUTCOME_ACCEPTED\020\001\022\034" +
+      "\n\030TRANSFER_OUTCOME_PENDING\020\002\022#\n\037TRANSFER" +
+      "_OUTCOME_TARGET_INVALID\020\003\022#\n\037TRANSFER_OU" +
+      "TCOME_REFER_REJECTED\020\004\022\034\n\030TRANSFER_OUTCO" +
+      "ME_TIMEOUT\020\005\022\037\n\033TRANSFER_OUTCOME_CALL_EN" +
+      "DED\020\006\022(\n$TRANSFER_OUTCOME_CALL_SCOPE_MIS" +
+      "MATCH\020\007\022$\n TRANSFER_OUTCOME_SIP_UNREACHA" +
+      "BLE\020\010\022\035\n\031TRANSFER_OUTCOME_DECLINED\020\t\022 \n\034" +
+      "TRANSFER_OUTCOME_NO_DECISION\020\n\022\'\n#TRANSF" +
+      "ER_OUTCOME_TARGET_UNAVAILABLE\020\013\022&\n\"TRANS" +
+      "FER_OUTCOME_INTRO_UNAVAILABLE\020\014*k\n\020CallM" +
+      "ediaSetting\022 \n\034CALL_MEDIA_SETTING_UNCHAN" +
+      "GED\020\000\022\031\n\025CALL_MEDIA_SETTING_ON\020\001\022\032\n\026CALL" +
+      "_MEDIA_SETTING_OFF\020\002*r\n\017ParticipantMode\022" +
+      " \n\034PARTICIPANT_MODE_UNSPECIFIED\020\000\022\037\n\033PAR" +
+      "TICIPANT_MODE_CONFERENCE\020\001\022\034\n\030PARTICIPAN" +
+      "T_MODE_MONITOR\020\002*\230\001\n\017BotPolicyOnJoin\022\"\n\036" +
+      "BOT_POLICY_ON_JOIN_UNSPECIFIED\020\000\022\034\n\030BOT_" +
+      "POLICY_ON_JOIN_PAUSE\020\001\022&\n\"BOT_POLICY_ON_" +
+      "JOIN_PAUSE_LISTENING\020\002\022\033\n\027BOT_POLICY_ON_" +
+      "JOIN_KEEP\020\003*\254\001\n\020ParticipantState\022!\n\035PART" +
+      "ICIPANT_STATE_UNSPECIFIED\020\000\022\035\n\031PARTICIPA" +
+      "NT_STATE_RINGING\020\001\022\034\n\030PARTICIPANT_STATE_" +
+      "JOINED\020\002\022\034\n\030PARTICIPANT_STATE_FAILED\020\003\022\032" +
+      "\n\026PARTICIPANT_STATE_LEFT\020\004*\227\003\n\024Participa" +
+      "ntEndReason\022&\n\"PARTICIPANT_END_REASON_UN" +
+      "SPECIFIED\020\000\022$\n PARTICIPANT_END_REASON_NO" +
+      "_ANSWER\020\001\022\037\n\033PARTICIPANT_END_REASON_BUSY" +
+      "\020\002\022.\n*PARTICIPANT_END_REASON_CHANNEL_UNA" +
+      "VAILABLE\020\003\022%\n!PARTICIPANT_END_REASON_CAL" +
+      "L_ENDED\020\004\022\"\n\036PARTICIPANT_END_REASON_REMO" +
+      "VED\020\005\022!\n\035PARTICIPANT_END_REASON_HANGUP\020\006" +
+      "\022&\n\"PARTICIPANT_END_REASON_HANDED_OVER\020\007" +
+      "\022&\n\"PARTICIPANT_END_REASON_JOIN_FAILED\020\010" +
+      "\022\"\n\036PARTICIPANT_END_REASON_TIMEOUT\020\t*f\n\r" +
+      "CallAudioMode\022\037\n\033CALL_AUDIO_MODE_UNSPECI" +
+      "FIED\020\000\022\032\n\026CALL_AUDIO_MODE_LISTEN\020\001\022\030\n\024CA" +
+      "LL_AUDIO_MODE_TALK\020\002*\245\002\n\022CallAudioEndRea" +
+      "son\022%\n!CALL_AUDIO_END_REASON_UNSPECIFIED" +
+      "\020\000\022\'\n#CALL_AUDIO_END_REASON_CLIENT_CLOSE" +
+      "D\020\001\022$\n CALL_AUDIO_END_REASON_CALL_ENDED\020" +
+      "\002\022*\n&CALL_AUDIO_END_REASON_CALL_TRANSFER" +
+      "RED\020\003\022&\n\"CALL_AUDIO_END_REASON_MAX_DURAT" +
+      "ION\020\004\022!\n\035CALL_AUDIO_END_REASON_STALLED\020\005" +
+      "\022\"\n\036CALL_AUDIO_END_REASON_INTERNAL\020\006*.\n\010" +
+      "CallView\022\013\n\007MINIMUM\020\000\022\013\n\007SHALLOW\020\001\022\010\n\004FU" +
+      "LL\020\002*[\n\nCallStatus\022\033\n\027CALL_STATUS_UNSPEC" +
+      "IFIED\020\000\022\026\n\022CALL_STATUS_ACTIVE\020\001\022\030\n\024CALL_" +
+      "STATUS_INACTIVE\020\002*D\n\010CallType\022\010\n\004BOTH\020\000\022" +
+      "\014\n\010LISTENER\020\001\022\n\n\006CALLER\020\002\022\024\n\020SCHEDULED_C" +
+      "ALLER\020\0032\254#\n\005Calls\022P\n\013StartCaller\022\037.ondew" +
+      "o.vtsi.StartCallerRequest\032 .ondewo.vtsi." +
+      "StartCallerResponse\022S\n\014StartCallers\022 .on" +
+      "dewo.vtsi.StartCallersRequest\032!.ondewo.v" +
+      "tsi.StartCallersResponse\022P\n\013ListCallers\022" +
+      "\037.ondewo.vtsi.ListCallersRequest\032 .ondew" +
+      "o.vtsi.ListCallersResponse\022?\n\tGetCaller\022" +
+      "\035.ondewo.vtsi.GetCallerRequest\032\023.ondewo." +
+      "vtsi.Caller\022S\n\014UpdateCaller\022 .ondewo.vts" +
+      "i.UpdateCallerRequest\032!.ondewo.vtsi.Upda" +
+      "teCallerResponse\022V\n\rUpdateCallers\022!.onde" +
+      "wo.vtsi.UpdateCallersRequest\032\".ondewo.vt" +
+      "si.UpdateCallersResponse\022S\n\014DeleteCaller" +
+      "\022 .ondewo.vtsi.DeleteCallerRequest\032!.ond" +
+      "ewo.vtsi.DeleteCallerResponse\022V\n\rDeleteC" +
+      "allers\022!.ondewo.vtsi.DeleteCallersReques" +
+      "t\032\".ondewo.vtsi.DeleteCallersResponse\022M\n" +
+      "\nStopCaller\022\036.ondewo.vtsi.StopCallerRequ" +
+      "est\032\037.ondewo.vtsi.StopCallerResponse\022P\n\013" +
+      "StopCallers\022\037.ondewo.vtsi.StopCallersReq" +
+      "uest\032 .ondewo.vtsi.StopCallersResponse\022V" +
+      "\n\rStartListener\022!.ondewo.vtsi.StartListe" +
+      "nerRequest\032\".ondewo.vtsi.StartListenerRe" +
+      "sponse\022Y\n\016StartListeners\022\".ondewo.vtsi.S" +
+      "tartListenersRequest\032#.ondewo.vtsi.Start" +
+      "ListenersResponse\022S\n\014StopListener\022 .onde" +
+      "wo.vtsi.StopListenerRequest\032!.ondewo.vts" +
+      "i.StopListenerResponse\022V\n\rStopListeners\022" +
+      "!.ondewo.vtsi.StopListenersRequest\032\".ond" +
+      "ewo.vtsi.StopListenersResponse\022V\n\rListLi" +
+      "steners\022!.ondewo.vtsi.ListListenersReque" +
+      "st\032\".ondewo.vtsi.ListListenersResponse\022E" +
+      "\n\013GetListener\022\037.ondewo.vtsi.GetListenerR" +
+      "equest\032\025.ondewo.vtsi.Listener\022Y\n\016UpdateL" +
+      "istener\022\".ondewo.vtsi.UpdateListenerRequ" +
+      "est\032#.ondewo.vtsi.UpdateListenerResponse" +
+      "\022\\\n\017UpdateListeners\022#.ondewo.vtsi.Update" +
+      "ListenersRequest\032$.ondewo.vtsi.UpdateLis" +
+      "tenersResponse\022Y\n\016DeleteListener\022\".ondew" +
+      "o.vtsi.DeleteListenerRequest\032#.ondewo.vt" +
+      "si.DeleteListenerResponse\022\\\n\017DeleteListe" +
+      "ners\022#.ondewo.vtsi.DeleteListenersReques" +
+      "t\032$.ondewo.vtsi.DeleteListenersResponse\022" +
+      "k\n\024StartScheduledCaller\022(.ondewo.vtsi.St" +
+      "artScheduledCallerRequest\032).ondewo.vtsi." +
+      "StartScheduledCallerResponse\022n\n\025StartSch" +
+      "eduledCallers\022).ondewo.vtsi.StartSchedul" +
+      "edCallersRequest\032*.ondewo.vtsi.StartSche" +
+      "duledCallersResponse\022k\n\024AddCallersToCamp" +
+      "aign\022(.ondewo.vtsi.AddCallersToCampaignR" +
+      "equest\032).ondewo.vtsi.AddCallersToCampaig" +
+      "nResponse\022\206\001\n\035AddScheduledCallersToCampa" +
+      "ign\0221.ondewo.vtsi.AddScheduledCallersToC" +
+      "ampaignRequest\0322.ondewo.vtsi.AddSchedule" +
+      "dCallersToCampaignResponse\022Z\n\022GetSchedul" +
+      "edCaller\022&.ondewo.vtsi.GetScheduledCalle" +
+      "rRequest\032\034.ondewo.vtsi.ScheduledCaller\022k" +
+      "\n\024ListScheduledCallers\022(.ondewo.vtsi.Lis" +
+      "tScheduledCallersRequest\032).ondewo.vtsi.L" +
+      "istScheduledCallersResponse\022`\n\025UpdateSch" +
+      "eduledCaller\022).ondewo.vtsi.UpdateSchedul" +
+      "edCallerRequest\032\034.ondewo.vtsi.ScheduledC" +
+      "aller\022n\n\025CancelScheduledCaller\022).ondewo." +
+      "vtsi.CancelScheduledCallerRequest\032*.onde" +
+      "wo.vtsi.CancelScheduledCallerResponse\022q\n" +
+      "\026CancelScheduledCallers\022*.ondewo.vtsi.Ca" +
+      "ncelScheduledCallersRequest\032+.ondewo.vts" +
+      "i.CancelScheduledCallersResponse\022^\n\024Retr" +
+      "yScheduledCaller\022(.ondewo.vtsi.RetrySche" +
+      "duledCallerRequest\032\034.ondewo.vtsi.Schedul" +
+      "edCaller\022G\n\010StopCall\022\034.ondewo.vtsi.StopC" +
+      "allRequest\032\035.ondewo.vtsi.StopCallRespons" +
+      "e\022J\n\tStopCalls\022\035.ondewo.vtsi.StopCallsRe" +
+      "quest\032\036.ondewo.vtsi.StopCallsResponse\022P\n" +
+      "\014StopAllCalls\022 .ondewo.vtsi.StopAllCalls" +
+      "Request\032\036.ondewo.vtsi.StopCallsResponse\022" +
+      "S\n\014TransferCall\022 .ondewo.vtsi.TransferCa" +
+      "llRequest\032!.ondewo.vtsi.TransferCallResp" +
+      "onse\022V\n\rTransferCalls\022!.ondewo.vtsi.Tran" +
+      "sferCallsRequest\032\".ondewo.vtsi.TransferC" +
+      "allsResponse\0229\n\007GetCall\022\033.ondewo.vtsi.Ge" +
+      "tCallRequest\032\021.ondewo.vtsi.Call\022J\n\tListC" +
+      "alls\022\035.ondewo.vtsi.ListCallsRequest\032\036.on" +
+      "dewo.vtsi.ListCallsResponse\022W\n\021GetCallSt" +
+      "atistics\022%.ondewo.vtsi.GetCallStatistics" +
+      "Request\032\033.ondewo.vtsi.CallStatistics\022M\n\n" +
+      "UpdateCall\022\036.ondewo.vtsi.UpdateCallReque" +
+      "st\032\037.ondewo.vtsi.UpdateCallResponse\022P\n\013U" +
+      "pdateCalls\022\037.ondewo.vtsi.UpdateCallsRequ" +
+      "est\032 .ondewo.vtsi.UpdateCallsResponse\022m\n" +
+      "\022StreamCallerStatus\022&.ondewo.vtsi.Stream" +
+      "CallerStatusRequest\032-.ondewo.vtsi.Stream" +
+      "CallResourceStatusResponse0\001\022q\n\024StreamLi" +
+      "stenerStatus\022(.ondewo.vtsi.StreamListene" +
+      "rStatusRequest\032-.ondewo.vtsi.StreamCallR" +
+      "esourceStatusResponse0\001\022\177\n\033StreamSchedul" +
+      "edCallerStatus\022/.ondewo.vtsi.StreamSched" +
+      "uledCallerStatusRequest\032-.ondewo.vtsi.St" +
+      "reamCallResourceStatusResponse0\001\022S\n\014Invi" +
+      "teToCall\022 .ondewo.vtsi.InviteToCallReque" +
+      "st\032!.ondewo.vtsi.InviteToCallResponse\022n\n" +
+      "\025RemoveCallParticipant\022).ondewo.vtsi.Rem" +
+      "oveCallParticipantRequest\032*.ondewo.vtsi." +
+      "RemoveCallParticipantResponse\022h\n\023SetCall" +
+      "MediaControl\022\'.ondewo.vtsi.SetCallMediaC" +
+      "ontrolRequest\032(.ondewo.vtsi.SetCallMedia" +
+      "ControlResponse\022S\n\014SendCallDtmf\022 .ondewo" +
+      ".vtsi.SendCallDtmfRequest\032!.ondewo.vtsi." +
+      "SendCallDtmfResponse\022`\n\017StreamCallAudio\022" +
+      "#.ondewo.vtsi.StreamCallAudioRequest\032$.o" +
+      "ndewo.vtsi.StreamCallAudioResponse(\0010\001\022^" +
+      "\n\017ListenCallAudio\022#.ondewo.vtsi.ListenCa" +
+      "llAudioRequest\032$.ondewo.vtsi.StreamCallA" +
+      "udioResponse0\001P\004b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -164846,7 +167650,7 @@ java.lang.String defaultValue) {
     internal_static_ondewo_vtsi_Call_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ondewo_vtsi_Call_descriptor,
-        new java.lang.String[] { "Name", "SipAccount", "ContainerName", "CallType", "PhoneNumber", "StartTime", "EndTime", "SipStatusType", "SipStatus", "SipStatusHistory", "ServicesStatuses", "Active", "VtsiProjectName", "CommonServicesConfig", "SipPort", "CsiPort", "NluSessionName", "Platforms", "RedialRecommended", "RedialReason", "AnsweringMachineDetectionEndDescription", "MediaControl", "Participants", "LastTransfer", "SipCallId", "Labels", "IvrMenuDisplayName", "IvrPath", "IvrMenuName", });
+        new java.lang.String[] { "Name", "SipAccount", "ContainerName", "CallType", "PhoneNumber", "StartTime", "EndTime", "SipStatusType", "SipStatus", "SipStatusHistory", "ServicesStatuses", "Active", "VtsiProjectName", "CommonServicesConfig", "SipPort", "CsiPort", "NluSessionName", "Platforms", "RedialRecommended", "RedialReason", "AnsweringMachineDetectionEndDescription", "MediaControl", "Participants", "LastTransfer", "SipCallId", "Labels", "IvrMenuDisplayName", "IvrPath", "IvrMenuName", "DialedNumber", });
     internal_static_ondewo_vtsi_Call_LabelsEntry_descriptor =
       internal_static_ondewo_vtsi_Call_descriptor.getNestedType(0);
     internal_static_ondewo_vtsi_Call_LabelsEntry_fieldAccessorTable = new

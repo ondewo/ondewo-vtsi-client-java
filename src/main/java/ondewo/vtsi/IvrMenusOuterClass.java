@@ -28,7 +28,7 @@ public final class IvrMenusOuterClass extends com.google.protobuf.GeneratedFile 
   }
   /**
    * <pre>
-   * &lt;p&gt;The kind of an IVR node&lt;/p&gt;
+   * The kind of an IVR node
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.IvrNodeType}
@@ -250,7 +250,7 @@ public final class IvrMenusOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * &lt;p&gt;Publication state of an IVR menu&lt;/p&gt;
+   * Publication state of an IVR menu
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.IvrMenuState}
@@ -729,7 +729,7 @@ public final class IvrMenusOuterClass extends com.google.protobuf.GeneratedFile 
 
   /**
    * <pre>
-   * &lt;p&gt;State of a test call of an IVR menu&lt;/p&gt;
+   * State of a test call of an IVR menu
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.IvrMenuTestState}
@@ -1509,10 +1509,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue);
   }
   /**
    * <pre>
-   * &lt;p&gt;An IVR menu of a VTSI project. The graph fields (&lt;code&gt;entry_node_id&lt;/code&gt;, &lt;code&gt;nodes&lt;/code&gt;,
-   * &lt;code&gt;language_code&lt;/code&gt;, &lt;code&gt;t2s_pipeline_id&lt;/code&gt;) are versioned by &lt;code&gt;revision&lt;/code&gt;; the routing
-   * fields (&lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;, &lt;code&gt;disabled&lt;/code&gt;) take effect on the
-   * next publish.&lt;/p&gt;
+   * An IVR menu of a VTSI project. The graph fields (&lt;code&gt;entry_node_id&lt;/code&gt;, &lt;code&gt;nodes&lt;/code&gt;, &lt;code&gt;language_code&lt;/code&gt;, &lt;code&gt;t2s_pipeline_id&lt;/code&gt;) are versioned by &lt;code&gt;revision&lt;/code&gt;; the routing fields (&lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;, &lt;code&gt;disabled&lt;/code&gt;) take effect on the next publish.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrMenu}
@@ -3075,10 +3072,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;An IVR menu of a VTSI project. The graph fields (&lt;code&gt;entry_node_id&lt;/code&gt;, &lt;code&gt;nodes&lt;/code&gt;,
-     * &lt;code&gt;language_code&lt;/code&gt;, &lt;code&gt;t2s_pipeline_id&lt;/code&gt;) are versioned by &lt;code&gt;revision&lt;/code&gt;; the routing
-     * fields (&lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;, &lt;code&gt;disabled&lt;/code&gt;) take effect on the
-     * next publish.&lt;/p&gt;
+     * An IVR menu of a VTSI project. The graph fields (&lt;code&gt;entry_node_id&lt;/code&gt;, &lt;code&gt;nodes&lt;/code&gt;, &lt;code&gt;language_code&lt;/code&gt;, &lt;code&gt;t2s_pipeline_id&lt;/code&gt;) are versioned by &lt;code&gt;revision&lt;/code&gt;; the routing fields (&lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;, &lt;code&gt;disabled&lt;/code&gt;) take effect on the next publish.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrMenu}
@@ -6751,8 +6745,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One node of an IVR menu. Which fields apply depends on &lt;code&gt;type&lt;/code&gt;; a field set on a node type it does not
-   * apply to is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+   * One node of an IVR menu. Which fields apply depends on &lt;code&gt;type&lt;/code&gt;; a field set on a node type it does not apply to is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrNode}
@@ -7813,8 +7806,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One node of an IVR menu. Which fields apply depends on &lt;code&gt;type&lt;/code&gt;; a field set on a node type it does not
-     * apply to is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.&lt;/p&gt;
+     * One node of an IVR menu. Which fields apply depends on &lt;code&gt;type&lt;/code&gt;; a field set on a node type it does not apply to is refused with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrNode}
@@ -10239,7 +10231,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One key of a MENU node&lt;/p&gt;
+   * One key of a MENU node
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrOption}
@@ -10611,7 +10603,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One key of a MENU node&lt;/p&gt;
+     * One key of a MENU node
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrOption}
@@ -11218,7 +11210,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;An audio prompt. Exactly one source must be set.&lt;/p&gt;
+   * An audio prompt. Exactly one source must be set.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrPrompt}
@@ -11721,7 +11713,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;An audio prompt. Exactly one source must be set.&lt;/p&gt;
+     * An audio prompt. Exactly one source must be set.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrPrompt}
@@ -12377,7 +12369,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Position of a node on the editor canvas&lt;/p&gt;
+   * Position of a node on the editor canvas
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrNodePosition}
@@ -12629,7 +12621,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Position of a node on the editor canvas&lt;/p&gt;
+     * Position of a node on the editor canvas
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrNodePosition}
@@ -12944,7 +12936,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;Traffic counters of one node, in &lt;code&gt;IvrMenu.node_stats&lt;/code&gt;. Approximate.&lt;/p&gt;
+   * Traffic counters of one node, in &lt;code&gt;IvrMenu.node_stats&lt;/code&gt;. Approximate.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrNodeStats}
@@ -13194,7 +13186,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;Traffic counters of one node, in &lt;code&gt;IvrMenu.node_stats&lt;/code&gt;. Approximate.&lt;/p&gt;
+     * Traffic counters of one node, in &lt;code&gt;IvrMenu.node_stats&lt;/code&gt;. Approximate.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrNodeStats}
@@ -23920,7 +23912,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One problem of an IVR menu draft&lt;/p&gt;
+   * One problem of an IVR menu draft
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrMenuIssue}
@@ -24395,7 +24387,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One problem of an IVR menu draft&lt;/p&gt;
+     * One problem of an IVR menu draft
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrMenuIssue}
@@ -26809,8 +26801,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * Request to clone an IVR menu. The clone has no &lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;
-   * &lt;code&gt;false&lt;/code&gt; and the state DRAFT.
+   * Request to clone an IVR menu. The clone has no &lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt; &lt;code&gt;false&lt;/code&gt; and the state DRAFT.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CloneIvrMenuRequest}
@@ -27207,8 +27198,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * Request to clone an IVR menu. The clone has no &lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt;
-     * &lt;code&gt;false&lt;/code&gt; and the state DRAFT.
+     * Request to clone an IVR menu. The clone has no &lt;code&gt;inbound_phone_numbers&lt;/code&gt;, &lt;code&gt;default_inbound&lt;/code&gt; &lt;code&gt;false&lt;/code&gt; and the state DRAFT.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CloneIvrMenuRequest}
@@ -28752,7 +28742,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One saved revision of an IVR menu&lt;/p&gt;
+   * One saved revision of an IVR menu
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrMenuRevision}
@@ -29199,7 +29189,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One saved revision of an IVR menu&lt;/p&gt;
+     * One saved revision of an IVR menu
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrMenuRevision}
@@ -31122,7 +31112,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One step of the key script of a test call&lt;/p&gt;
+   * One step of the key script of a test call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrTestStep}
@@ -31406,7 +31396,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One step of the key script of a test call&lt;/p&gt;
+     * One step of the key script of a test call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrTestStep}
@@ -33596,7 +33586,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;One node entry of a test call&lt;/p&gt;
+   * One node entry of a test call
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrTraversalStep}
@@ -34083,7 +34073,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;One node entry of a test call&lt;/p&gt;
+     * One node entry of a test call
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrTraversalStep}
@@ -35121,7 +35111,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
   }
   /**
    * <pre>
-   * &lt;p&gt;A test call of an IVR menu, started by &lt;code&gt;TestIvrMenu&lt;/code&gt;. Leaves no call record and no NLU session.&lt;/p&gt;
+   * A test call of an IVR menu, started by &lt;code&gt;TestIvrMenu&lt;/code&gt;. Leaves no call record and no NLU session.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.IvrMenuTest}
@@ -35868,7 +35858,7 @@ ondewo.vtsi.IvrMenusOuterClass.IvrNodeStats defaultValue) {
     }
     /**
      * <pre>
-     * &lt;p&gt;A test call of an IVR menu, started by &lt;code&gt;TestIvrMenu&lt;/code&gt;. Leaves no call record and no NLU session.&lt;/p&gt;
+     * A test call of an IVR menu, started by &lt;code&gt;TestIvrMenu&lt;/code&gt;. Leaves no call record and no NLU session.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.IvrMenuTest}

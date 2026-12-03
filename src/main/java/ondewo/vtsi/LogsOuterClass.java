@@ -28,8 +28,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * Which process inside the container emitted a log entry. All of these share a single docker log
-   * stream, because ondewo-csi runs as a child process of the ondewo-sip container.
+   * Which process inside the container emitted a log entry. All of these share a single docker log stream, because ondewo-csi runs as a child process of the ondewo-sip container.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.LogSource}
@@ -392,9 +391,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * The state of VTSI&amp;apos;s capture of one log stream. This describes the CAPTURE, not the container:
-   * a healthy container whose capture lease was lost is &lt;code&gt;DETACHED&lt;/code&gt;, and a container that no
-   * longer exists but whose capture completed cleanly is &lt;code&gt;STOPPED&lt;/code&gt;.
+   * The state of VTSI&amp;apos;s capture of one log stream. This describes the CAPTURE, not the container: a healthy container whose capture lease was lost is &lt;code&gt;DETACHED&lt;/code&gt;, and a container that no longer exists but whose capture completed cleanly is &lt;code&gt;STOPPED&lt;/code&gt;.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.LogCaptureState}
@@ -582,9 +579,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * Identifies a field of &lt;a href="index.html#ondewo.vtsi.CallLogFilter"&gt;CallLogFilter&lt;/a&gt;. Used by
-   * &lt;a href="index.html#ondewo.vtsi.ListCallLogsResponse"&gt;ListCallLogsResponse.scope_limited_filters&lt;/a&gt;
-   * to declare which filters could only be applied inside the returned window.
+   * Identifies a field of &lt;a href="index.html#ondewo.vtsi.CallLogFilter"&gt;CallLogFilter&lt;/a&gt;. Used by &lt;a href="index.html#ondewo.vtsi.ListCallLogsResponse"&gt;ListCallLogsResponse.scope_limited_filters&lt;/a&gt; to declare which filters could only be applied inside the returned window.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.CallLogFilterField}
@@ -823,9 +818,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * Why the SERVER ended a &lt;code&gt;StreamCallLogs&lt;/code&gt; stream. Carried by the final
-   * &lt;a href="index.html#ondewo.vtsi.StreamCallLogsResponse"&gt;StreamCallLogsResponse&lt;/a&gt; beside the
-   * human-readable &lt;code&gt;end_reason&lt;/code&gt;. A stream ended by the client has no final message.
+   * Why the SERVER ended a &lt;code&gt;StreamCallLogs&lt;/code&gt; stream. Carried by the final &lt;a href="index.html#ondewo.vtsi.StreamCallLogsResponse"&gt;StreamCallLogsResponse&lt;/a&gt; beside the human-readable &lt;code&gt;end_reason&lt;/code&gt;. A stream ended by the client has no final message.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.LogStreamEndReason}
@@ -1042,9 +1035,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * File format of an &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;ExportCallLogs&lt;/a&gt; export. Every
-   * format is UTF-8 with &lt;code&gt;&#92;n&lt;/code&gt; line endings and one entry per record; a multi-line entry stays one
-   * record.
+   * File format of an &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;ExportCallLogs&lt;/a&gt; export. Every format is UTF-8 with &lt;code&gt;&#92;n&lt;/code&gt; line endings and one entry per record; a multi-line entry stays one record.
    * </pre>
    *
    * Protobuf enum {@code ondewo.vtsi.LogExportFormat}
@@ -1550,9 +1541,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * A single captured container log record. One record may span several physical docker log lines: a
-   * Python traceback, a protobuf &lt;code&gt;str()&lt;/code&gt; dump and a multi-line configuration banner are all
-   * one record, and are stored and returned as one entry.
+   * A single captured container log record. One record may span several physical docker log lines: a Python traceback, a protobuf &lt;code&gt;str()&lt;/code&gt; dump and a multi-line configuration banner are all one record, and are stored and returned as one entry.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallLogEntry}
@@ -2493,9 +2482,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * A single captured container log record. One record may span several physical docker log lines: a
-     * Python traceback, a protobuf &lt;code&gt;str()&lt;/code&gt; dump and a multi-line configuration banner are all
-     * one record, and are stored and returned as one entry.
+     * A single captured container log record. One record may span several physical docker log lines: a Python traceback, a protobuf &lt;code&gt;str()&lt;/code&gt; dump and a multi-line configuration banner are all one record, and are stored and returned as one entry.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallLogEntry}
@@ -5398,7 +5385,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @return A list containing the sipPorts.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -5412,7 +5399,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @return The count of sipPorts.
      */
     @java.lang.Deprecated int getSipPortsCount();
@@ -5425,7 +5412,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @param index The index of the element to return.
      * @return The sipPorts at the given index.
      */
@@ -5439,7 +5426,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @param index The index of the value to return.
      * @return The bytes of the sipPorts at the given index.
      */
@@ -5454,7 +5441,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @return A list containing the csiPorts.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -5467,7 +5454,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @return The count of csiPorts.
      */
     @java.lang.Deprecated int getCsiPortsCount();
@@ -5479,7 +5466,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @param index The index of the element to return.
      * @return The csiPorts at the given index.
      */
@@ -5492,7 +5479,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @param index The index of the value to return.
      * @return The bytes of the csiPorts at the given index.
      */
@@ -5507,7 +5494,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @return A list containing the asteriskPorts.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -5520,7 +5507,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @return The count of asteriskPorts.
      */
     @java.lang.Deprecated int getAsteriskPortsCount();
@@ -5532,7 +5519,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @param index The index of the element to return.
      * @return The asteriskPorts at the given index.
      */
@@ -5545,7 +5532,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @param index The index of the value to return.
      * @return The bytes of the asteriskPorts at the given index.
      */
@@ -6360,12 +6347,9 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * Narrows a log query. Every field is optional; an empty repeated field means &amp;quot;do not filter on
-   * this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
+   * Narrows a log query. Every field is optional; an empty repeated field means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
    *
-   * &lt;p&gt;Filters fall into two groups. IDENTITY filters select which containers and which calls are of
-   * interest and are resolved against VTSI&amp;apos;s own call records. CONTENT filters select which
-   * entries of those containers to return.&lt;/p&gt;
+   * Filters fall into two groups. IDENTITY filters select which containers and which calls are of interest and are resolved against VTSI&amp;apos;s own call records. CONTENT filters select which entries of those containers to return.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallLogFilter}
@@ -7012,7 +6996,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @return A list containing the sipPorts.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -7028,7 +7012,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @return The count of sipPorts.
      */
     @java.lang.Deprecated public int getSipPortsCount() {
@@ -7043,7 +7027,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @param index The index of the element to return.
      * @return The sipPorts at the given index.
      */
@@ -7059,7 +7043,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string sip_ports = 11 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=450
+     *     See ondewo/vtsi/logs.proto;l=422
      * @param index The index of the value to return.
      * @return The bytes of the sipPorts at the given index.
      */
@@ -7080,7 +7064,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @return A list containing the csiPorts.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -7095,7 +7079,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @return The count of csiPorts.
      */
     @java.lang.Deprecated public int getCsiPortsCount() {
@@ -7109,7 +7093,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @param index The index of the element to return.
      * @return The csiPorts at the given index.
      */
@@ -7124,7 +7108,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string csi_ports = 12 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=454
+     *     See ondewo/vtsi/logs.proto;l=426
      * @param index The index of the value to return.
      * @return The bytes of the csiPorts at the given index.
      */
@@ -7145,7 +7129,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @return A list containing the asteriskPorts.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -7160,7 +7144,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @return The count of asteriskPorts.
      */
     @java.lang.Deprecated public int getAsteriskPortsCount() {
@@ -7174,7 +7158,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @param index The index of the element to return.
      * @return The asteriskPorts at the given index.
      */
@@ -7189,7 +7173,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
      *
      * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
      * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-     *     See ondewo/vtsi/logs.proto;l=458
+     *     See ondewo/vtsi/logs.proto;l=430
      * @param index The index of the value to return.
      * @return The bytes of the asteriskPorts at the given index.
      */
@@ -9143,12 +9127,9 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * Narrows a log query. Every field is optional; an empty repeated field means &amp;quot;do not filter on
-     * this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
+     * Narrows a log query. Every field is optional; an empty repeated field means &amp;quot;do not filter on this&amp;quot;. Fields are combined with AND; the values within one repeated field are combined with OR.
      *
-     * &lt;p&gt;Filters fall into two groups. IDENTITY filters select which containers and which calls are of
-     * interest and are resolved against VTSI&amp;apos;s own call records. CONTENT filters select which
-     * entries of those containers to return.&lt;/p&gt;
+     * Filters fall into two groups. IDENTITY filters select which containers and which calls are of interest and are resolved against VTSI&amp;apos;s own call records. CONTENT filters select which entries of those containers to return.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallLogFilter}
@@ -11596,7 +11577,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @return A list containing the sipPorts.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -11613,7 +11594,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @return The count of sipPorts.
        */
       @java.lang.Deprecated public int getSipPortsCount() {
@@ -11628,7 +11609,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param index The index of the element to return.
        * @return The sipPorts at the given index.
        */
@@ -11644,7 +11625,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param index The index of the value to return.
        * @return The bytes of the sipPorts at the given index.
        */
@@ -11661,7 +11642,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param index The index to set the value at.
        * @param value The sipPorts to set.
        * @return This builder for chaining.
@@ -11684,7 +11665,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param value The sipPorts to add.
        * @return This builder for chaining.
        */
@@ -11706,7 +11687,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param values The sipPorts to add.
        * @return This builder for chaining.
        */
@@ -11728,7 +11709,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSipPorts() {
@@ -11747,7 +11728,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string sip_ports = 11 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.sip_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=450
+       *     See ondewo/vtsi/logs.proto;l=422
        * @param value The bytes of the sipPorts to add.
        * @return This builder for chaining.
        */
@@ -11778,7 +11759,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @return A list containing the csiPorts.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -11794,7 +11775,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @return The count of csiPorts.
        */
       @java.lang.Deprecated public int getCsiPortsCount() {
@@ -11808,7 +11789,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param index The index of the element to return.
        * @return The csiPorts at the given index.
        */
@@ -11823,7 +11804,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param index The index of the value to return.
        * @return The bytes of the csiPorts at the given index.
        */
@@ -11839,7 +11820,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param index The index to set the value at.
        * @param value The csiPorts to set.
        * @return This builder for chaining.
@@ -11861,7 +11842,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param value The csiPorts to add.
        * @return This builder for chaining.
        */
@@ -11882,7 +11863,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param values The csiPorts to add.
        * @return This builder for chaining.
        */
@@ -11903,7 +11884,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearCsiPorts() {
@@ -11921,7 +11902,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string csi_ports = 12 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.csi_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=454
+       *     See ondewo/vtsi/logs.proto;l=426
        * @param value The bytes of the csiPorts to add.
        * @return This builder for chaining.
        */
@@ -11952,7 +11933,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @return A list containing the asteriskPorts.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -11968,7 +11949,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @return The count of asteriskPorts.
        */
       @java.lang.Deprecated public int getAsteriskPortsCount() {
@@ -11982,7 +11963,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param index The index of the element to return.
        * @return The asteriskPorts at the given index.
        */
@@ -11997,7 +11978,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param index The index of the value to return.
        * @return The bytes of the asteriskPorts at the given index.
        */
@@ -12013,7 +11994,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param index The index to set the value at.
        * @param value The asteriskPorts to set.
        * @return This builder for chaining.
@@ -12035,7 +12016,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param value The asteriskPorts to add.
        * @return This builder for chaining.
        */
@@ -12056,7 +12037,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param values The asteriskPorts to add.
        * @return This builder for chaining.
        */
@@ -12077,7 +12058,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearAsteriskPorts() {
@@ -12095,7 +12076,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
        *
        * <code>repeated string asterisk_ports = 13 [deprecated = true];</code>
        * @deprecated ondewo.vtsi.CallLogFilter.asterisk_ports is deprecated.
-       *     See ondewo/vtsi/logs.proto;l=458
+       *     See ondewo/vtsi/logs.proto;l=430
        * @param value The bytes of the asteriskPorts to add.
        * @return This builder for chaining.
        */
@@ -15729,9 +15710,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * One capture generation of one container on one docker channel. A container that is recreated
-   * yields a NEW log stream, because a recreated container is a different docker container and the
-   * previous container&amp;apos;s logs no longer exist anywhere except here.
+   * One capture generation of one container on one docker channel. A container that is recreated yields a NEW log stream, because a recreated container is a different docker container and the previous container&amp;apos;s logs no longer exist anywhere except here.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.CallLogStream}
@@ -16905,9 +16884,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * One capture generation of one container on one docker channel. A container that is recreated
-     * yields a NEW log stream, because a recreated container is a different docker container and the
-     * previous container&amp;apos;s logs no longer exist anywhere except here.
+     * One capture generation of one container on one docker channel. A container that is recreated yields a NEW log stream, because a recreated container is a different docker container and the previous container&amp;apos;s logs no longer exist anywhere except here.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.CallLogStream}
@@ -19316,8 +19293,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCallLogsRequest}
@@ -19819,8 +19795,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCallLogsRequest}
@@ -20795,10 +20770,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;. The stream carries an
-   * envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a
-   * capture that has died.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;. The stream carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a capture that has died.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.StreamCallLogsResponse}
@@ -21372,10 +21344,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;. The stream carries an
-     * envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a
-     * capture that has died.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.StreamCallLogs"&gt;Logs.StreamCallLogs&lt;/a&gt;. The stream carries an envelope rather than a bare entry so that a viewer can tell a healthy quiet container from a capture that has died.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.StreamCallLogsResponse}
@@ -22776,8 +22745,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCallLogsRequest}
@@ -23464,8 +23432,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCallLogsRequest}
@@ -24966,8 +24933,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCallLogsResponse}
@@ -25747,8 +25713,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogs"&gt;Logs.ListCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCallLogsResponse}
@@ -27324,8 +27289,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.GetCallLogStream"&gt;Logs.GetCallLogStream&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.GetCallLogStream"&gt;Logs.GetCallLogStream&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.GetCallLogStreamRequest}
@@ -27710,8 +27674,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.GetCallLogStream"&gt;Logs.GetCallLogStream&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.GetCallLogStream"&gt;Logs.GetCallLogStream&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.GetCallLogStreamRequest}
@@ -28558,8 +28521,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCallLogStreamsRequest}
@@ -29181,8 +29143,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCallLogStreamsRequest}
@@ -30437,8 +30398,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ListCallLogStreamsResponse}
@@ -30774,8 +30734,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.ListCallLogStreams"&gt;Logs.ListCallLogStreams&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ListCallLogStreamsResponse}
@@ -31510,8 +31469,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteCallLogsRequest}
@@ -31860,8 +31818,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteCallLogsRequest}
@@ -32451,8 +32408,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The response message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
+   * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.DeleteCallLogsResponse}
@@ -32703,8 +32659,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The response message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
+     * The response message for &lt;a href="index.html#ondewo.vtsi.Logs.DeleteCallLogs"&gt;Logs.DeleteCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.DeleteCallLogsResponse}
@@ -33094,8 +33049,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
   }
   /**
    * <pre>
-   * The request message for
-   * &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;Logs.ExportCallLogs&lt;/a&gt;.
+   * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;Logs.ExportCallLogs&lt;/a&gt;.
    * </pre>
    *
    * Protobuf type {@code ondewo.vtsi.ExportCallLogsRequest}
@@ -33484,8 +33438,7 @@ public final class LogsOuterClass extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * The request message for
-     * &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;Logs.ExportCallLogs&lt;/a&gt;.
+     * The request message for &lt;a href="index.html#ondewo.vtsi.Logs.ExportCallLogs"&gt;Logs.ExportCallLogs&lt;/a&gt;.
      * </pre>
      *
      * Protobuf type {@code ondewo.vtsi.ExportCallLogsRequest}

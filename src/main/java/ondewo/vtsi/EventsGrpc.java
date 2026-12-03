@@ -4,89 +4,20 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
- * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
- * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
- * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
- * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
- * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
- * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
- * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
- * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
- * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
- * live in the memory of the server replica that produced the event and are lost when it restarts.
- * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
- * down. The same event can arrive more than once (a request whose answer was lost is sent again):
- * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
- * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
- * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
- * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
- * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
- * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
- * &lt;ul&gt;
- *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
- *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
- *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
- *       several webhooks&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
- *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
- *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
- *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
- * &lt;/ul&gt;
- * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
- * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
- * never followed) fails the event for that webhook at once.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
- * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
- * closed) or an enabled event subscription, its events are also written to a short-lived journal
- * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
- * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
- * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
- * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
- * subscription were never journaled.&lt;/p&gt;
- * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
- * reconcile.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
- * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
- * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
- * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
- * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
- * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
- * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
- * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
- * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
- * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
- * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
- * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
- * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
- * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
- * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
- * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
- * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
- * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
- * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
- * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
- * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
- * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
- * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
- * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
- * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
- * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
- * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
- * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
- * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
- * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
- * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+ * ONDEWO VTSI API
+ * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+ * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+ * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+ * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+ * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+ * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+ * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+ * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+ * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+ * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+ * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+ * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+ * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -561,89 +492,20 @@ public final class EventsGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public interface AsyncService {
@@ -911,89 +773,20 @@ public final class EventsGrpc {
   /**
    * Base class for the server implementation of the service Events.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public static abstract class EventsImplBase
@@ -1007,89 +800,20 @@ public final class EventsGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Events.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public static final class EventsStub
@@ -1381,89 +1105,20 @@ public final class EventsGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Events.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public static final class EventsBlockingV2Stub
@@ -1744,89 +1399,20 @@ public final class EventsGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Events.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public static final class EventsBlockingStub
@@ -2106,89 +1692,20 @@ public final class EventsGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Events.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers,
-   * campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one
-   * value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a
-   * &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS
-   * (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which
-   * webhooks is configured per project with EVENT SUBSCRIPTIONS.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most
-   * &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between
-   * them; after the last one fails, the event is dropped for that webhook. Pending webhook requests
-   * live in the memory of the server replica that produced the event and are lost when it restarts.
-   * An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls
-   * down. The same event can arrive more than once (a request whose answer was lost is sent again):
-   * de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because
-   * several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per
-   * &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from
-   * the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt;
-   * (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names,
-   * UTF-8) and these headers, set by the server (a custom header can never use these names):&lt;/p&gt;
-   * &lt;ul&gt;
-   *   &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g.
-   *       &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting
-   *       at 1 (a redelivery starts at 1 again)&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve
-   *       several webhooks&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;:
-   *       &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by
-   *       &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt;
-   *   &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt;
-   * &lt;/ul&gt;
-   * &lt;p&gt;then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx
-   * answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are
-   * never followed) fails the event for that webhook at once.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt;
-   * stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one
-   * closed) or an enabled event subscription, its events are also written to a short-lived journal
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last
-   * &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided
-   * they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is
-   * persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled
-   * subscription were never journaled.&lt;/p&gt;
-   * &lt;p&gt;Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to
-   * reconcile.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as
-   * &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects
-   * &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free
-   * text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display
-   * name stays empty (no default is generated). Resources are always addressed by resource name.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a
-   * &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a
-   * &lt;code&gt;field_mask&lt;/code&gt; with the convention of
-   * &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the
-   * returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or
-   * a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking
-   * of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.&lt;/p&gt;
-   * &lt;p&gt;&lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and
-   * &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role
-   * (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound
-   * integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs
-   * &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.&lt;/p&gt;
-   * &lt;p&gt;Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of
-   * another collection), a request field out of range, a resource of another project than the request&amp;apos;s
-   * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or
-   * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook;
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no
-   * sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;);
-   * &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one;
-   * &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written;
-   * retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention;
-   * &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot
-   * (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default);
-   * &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Notifies other systems of VTSI events: calls, callers, listeners, scheduled callers, campaigns, VTSI projects, the project&amp;apos;s Asterisk and softphone accounts. Every event is one value of &lt;a href="index.html#ondewo.vtsi.VtsiEvent"&gt;VtsiEvent&lt;/a&gt; and is delivered as a &lt;a href="index.html#ondewo.vtsi.VtsiEventMessage"&gt;VtsiEventMessage&lt;/a&gt;.
+   * Two delivery paths: the server-streaming &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; RPC, and WEBHOOKS (an HTTP request per event to a URL of the client&amp;apos;s choice). Which events go to which webhooks is configured per project with EVENT SUBSCRIPTIONS.
+   * &lt;b&gt;Webhooks are best effort.&lt;/b&gt; Each event is sent to a webhook as at most &lt;code&gt;ONDEWO_VTSI_WEBHOOK_MAX_ATTEMPTS&lt;/code&gt; HTTP requests (3 by default) with backoff between them; after the last one fails, the event is dropped for that webhook. Pending webhook requests live in the memory of the server replica that produced the event and are lost when it restarts. An overloaded server, or a webhook that keeps timing out, drops events rather than slowing calls down. The same event can arrive more than once (a request whose answer was lost is sent again): de-duplicate by &lt;code&gt;event_id&lt;/code&gt;. Requests of one webhook can arrive out of order, because several server replicas send independently: order by &lt;code&gt;resource_sequence&lt;/code&gt; per &lt;code&gt;resource_name&lt;/code&gt;, then &lt;code&gt;event_time&lt;/code&gt;. Events a webhook missed can be sent again from the journal with &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;.
+   * &lt;b&gt;Webhook requests.&lt;/b&gt; One HTTP request per event, with the webhook&amp;apos;s &lt;code&gt;http_method&lt;/code&gt; (POST by default), the &lt;code&gt;VtsiEventMessage&lt;/code&gt; as the body (proto3 JSON, original field names, UTF-8) and these headers, set by the server (a custom header can never use these names):
+   * &lt;ul&gt; &lt;li&gt;&lt;code&gt;Content-Type: application/json&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;User-Agent: ondewo-vtsi/&amp;lt;server version&amp;gt;&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event&lt;/code&gt;: the &lt;code&gt;VtsiEvent&lt;/code&gt; name, e.g. &lt;code&gt;VTSI_EVENT_CALL_CONNECTED&lt;/code&gt; (the decimal number for a value the server cannot name)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Event-Id&lt;/code&gt;: the &lt;code&gt;event_id&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Delivery-Attempt&lt;/code&gt;: the request&amp;apos;s attempt number for this event, starting at 1 (a redelivery starts at 1 again)&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Webhook&lt;/code&gt;: the webhook&amp;apos;s resource name, so one endpoint can serve several webhooks&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Signature&lt;/code&gt;: only when the webhook has a &lt;code&gt;signing_secret&lt;/code&gt;: &lt;code&gt;t=&amp;lt;unix seconds&amp;gt;,v1=&amp;lt;signature&amp;gt;&lt;/code&gt;, see &lt;code&gt;Webhook.signing_secret&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Redelivery: true&lt;/code&gt;: only on requests sent by &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt;&lt;/li&gt; &lt;li&gt;&lt;code&gt;X-Ondewo-Vtsi-Test: true&lt;/code&gt;: only on requests sent by &lt;code&gt;TestWebhook&lt;/code&gt;&lt;/li&gt; &lt;/ul&gt;
+   * then the webhook&amp;apos;s &lt;code&gt;custom_headers&lt;/code&gt;. A 2xx answer is a delivery; a 408, 425, 429 or 5xx answer, a timeout or a connection failure is retried; any other answer (a 3xx included: redirects are never followed) fails the event for that webhook at once.
+   * &lt;b&gt;Streams can be resumed.&lt;/b&gt; While a project has an open &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; stream (and for &lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_RESUME_WINDOW_S&lt;/code&gt;, 1 h by default, after the last one closed) or an enabled event subscription, its events are also written to a short-lived journal (&lt;code&gt;ONDEWO_VTSI_EVENT_JOURNAL_RETENTION_S&lt;/code&gt;, 24 h by default). A stream that reconnects with its last &lt;code&gt;resume_token&lt;/code&gt;, or opens with a &lt;code&gt;start_time&lt;/code&gt;, receives the events it missed, provided they are still in the journal; &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; reads the same journal. Nothing else is persisted for redelivery, and events of a period in which the project had neither a stream nor an enabled subscription were never journaled.
+   * Use the status RPCs (&lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;ListCalls&lt;/code&gt;, the status streams) to reconcile.
+   * &lt;b&gt;Custom header values and signing secrets are write-only.&lt;/b&gt; They are returned as &lt;code&gt;********&lt;/code&gt; by every RPC and are never logged or put on an event.
+   * &lt;b&gt;Names.&lt;/b&gt; Event subscriptions are named &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/event_subscriptions/&amp;lt;subscription_uuid&amp;gt;&lt;/code&gt;, webhooks &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/webhooks/&amp;lt;webhook_uuid&amp;gt;&lt;/code&gt;, projects &lt;code&gt;projects/&amp;lt;project_uuid&amp;gt;/project&lt;/code&gt;. Display names of webhooks and subscriptions are free text of at most 128 characters, NOT unique (two webhooks may share one) and may be empty; an empty display name stays empty (no default is generated). Resources are always addressed by resource name.
+   * &lt;b&gt;Partial responses.&lt;/b&gt; Every RPC returning a &lt;code&gt;VtsiEventSubscription&lt;/code&gt; or a &lt;code&gt;Webhook&lt;/code&gt;, the listings and the two &lt;code&gt;Delete*&lt;/code&gt; RPCs (paths of their response) accept a &lt;code&gt;field_mask&lt;/code&gt; with the convention of &lt;a href="index.html#ondewo.vtsi.GetCampaignRequest"&gt;GetCampaignRequest.field_mask&lt;/a&gt;: paths relative to the returned message, &lt;code&gt;name&lt;/code&gt; always populated, unset or empty returns every field, an unknown path or a path below a repeated or map field is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it, applied after the masking of secrets so a masked value stays &lt;code&gt;********&lt;/code&gt;. A mask never changes what the RPC does.
+   * &lt;b&gt;Authorization&lt;/b&gt; (when enforced): the subscription and webhook RPCs, &lt;code&gt;TestWebhook&lt;/code&gt; and &lt;code&gt;RedeliverWebhookEvents&lt;/code&gt; need &lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;: a webhook is a standing outbound integration, i.e. administration. &lt;code&gt;SubscribeVtsiEvents&lt;/code&gt; reads the project&amp;apos;s events and needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or higher.
+   * Errors are gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed resource name (also one of another collection), a request field out of range, a resource of another project than the request&amp;apos;s &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an unknown &lt;code&gt;update_mask&lt;/code&gt; or &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, subscription or webhook; &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; with authorization enforced for a project on which the caller holds no sufficient role (an unknown project included, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a disabled subscription or webhook where the RPC needs an enabled one; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change of the same subscription or webhook won (nothing was written; retry); &lt;code&gt;OUT_OF_RANGE&lt;/code&gt; for a &lt;code&gt;start_time&lt;/code&gt; older than the journal&amp;apos;s retention; &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot (&lt;code&gt;ONDEWO_VTSI_EVENT_STREAM_MAX_CONCURRENT&lt;/code&gt;, 16 per replica by default); &lt;code&gt;UNAVAILABLE&lt;/code&gt; when event streams are not available on the replica reached (retry).
    * </pre>
    */
   public static final class EventsFutureStub

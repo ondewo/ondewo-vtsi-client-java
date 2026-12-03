@@ -4,99 +4,23 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
- * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
- * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
- * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
- * at any moment at most 10 of those calls are being set up or are connected; the next one starts
- * when one ends.&lt;/p&gt;
- * &lt;p&gt;Calls are added to a campaign with
- * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
- * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
- * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
- * a free slot.&lt;/p&gt;
- * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
- * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
- * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
- * configuration) is never retried.&lt;/p&gt;
- * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
- * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
- * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
- * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
- * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
- * are unique within a project, so a display name is resolved within the project named by the
- * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
- * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
- * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
- * carried the project and the display name together, was removed in 9.1.0; its field numbers are
- * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
- * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
- * without authorization enforced (also when authorization could resolve no project from it): neither
- * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
- * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
- * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
- * project of the resource name. With authorization enforced, a well-formed request naming a project
- * the caller holds no role on (an unknown project included) is refused with
- * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
- * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
- * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
- * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
- * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
- * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
- * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
- * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
- * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
- * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
- * number its campaign call reports.&lt;/p&gt;
- * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
- * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
- * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
- * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
- * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
- * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
- * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
- * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
- * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
- * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
- * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
- * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
- * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
- * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
- * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
- * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
- * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
- * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
- * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
- * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
- * already running are never ended by a slot ending. See
- * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
- * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
- * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
- * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
- * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
- * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
- * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
- * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
- * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
- * act on at most 1000 calls per request. The status stream is bounded by
- * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
- * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
- * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
- * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
- * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
- * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
- * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
- * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
- * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
- * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
- * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
- * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
- * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
- * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
- * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
- * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
- * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
- * the server has no free stream slot.&lt;/p&gt;
+ * ONDEWO VTSI API
+ * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+ * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+ * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+ * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+ * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+ * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+ * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+ * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+ * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+ * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+ * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+ * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+ * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+ * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+ * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+ * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -664,99 +588,23 @@ public final class CampaignsGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public interface AsyncService {
@@ -772,7 +620,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; if
      * the &lt;code&gt;display_name&lt;/code&gt; is used in the project; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
      * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an out-of-range value, an invalid
-     * &lt;code&gt;calling_window&lt;/code&gt;, a malformed &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
+     * &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, a malformed
+     * &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
      * reused with a different request or an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ABORTED&lt;/code&gt; while
      * a first attempt with the same &lt;code&gt;idempotency_key&lt;/code&gt; is still running.&lt;/p&gt;
      * </pre>
@@ -801,7 +650,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Updates the fields named in &lt;code&gt;update_mask&lt;/code&gt;: &lt;code&gt;display_name&lt;/code&gt;,
      * &lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;,
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and
-     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path). Allowed in every state. A changed
+     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path), and &lt;code&gt;outcome_configurations&lt;/code&gt; (the
+     * whole list only). Allowed in every state. A changed
      * &lt;code&gt;calling_window&lt;/code&gt; applies from the next dispatch decision (within about one second); it never
      * ends a running call. Lowering &lt;code&gt;max_parallel_calls&lt;/code&gt;
      * never ends a running call: the campaign starts no new call until fewer than the new maximum are
@@ -812,8 +662,9 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Emits &lt;code&gt;VTSI_EVENT_CAMPAIGN_UPDATED&lt;/code&gt; (attribute &lt;code&gt;updated_fields&lt;/code&gt;) and, when
      * &lt;code&gt;max_parallel_calls&lt;/code&gt; changed, &lt;code&gt;VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED&lt;/code&gt;.&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt;; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for an empty mask, an unknown,
-     * output-only or immutable path, an out-of-range value, an invalid &lt;code&gt;calling_window&lt;/code&gt; or an
-     * unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
+     * output-only or immutable path, a path below &lt;code&gt;outcome_configurations&lt;/code&gt;, an out-of-range value,
+     * an invalid &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, or an unknown
+     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
      * &lt;code&gt;display_name&lt;/code&gt; used by another campaign of the project; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent
      * update of the same campaign won (nothing was written; retry).&lt;/p&gt;
      * </pre>
@@ -858,8 +709,9 @@ public final class CampaignsGrpc {
      * <pre>
      * &lt;p&gt;Lists the campaigns of a project, filtered, ordered by &lt;code&gt;ListCampaignsRequest.order_by&lt;/code&gt;
      * (newest first by default) and paged, each with its
-     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt; are left empty
-     * unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page that carries them holds at most 20 campaigns (see
+     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are left empty unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page
+     * that carries the callers holds at most 20 campaigns (see
      * &lt;code&gt;ListCampaignsRequest.field_mask&lt;/code&gt;).&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
      * for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, a negative &lt;code&gt;page_size&lt;/code&gt;, a foreign
@@ -1112,7 +964,8 @@ public final class CampaignsGrpc {
      * stored credentials of its call defaults are preserved without ever being returned to the client (a
      * Get-then-Create round trip would copy the REDACTED defaults). Copied: &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt;. Not copied: the state (the
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;. Not copied: the state (the
      * clone is &lt;code&gt;CAMPAIGN_STATE_CREATED&lt;/code&gt;), statistics, callers and every other output-only
      * field.&lt;/p&gt;
      * &lt;p&gt;With &lt;code&gt;include_calls&lt;/code&gt;, the source&amp;apos;s calls whose state is in &lt;code&gt;call_states&lt;/code&gt;
@@ -1148,99 +1001,23 @@ public final class CampaignsGrpc {
   /**
    * Base class for the server implementation of the service Campaigns.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public static abstract class CampaignsImplBase
@@ -1254,99 +1031,23 @@ public final class CampaignsGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Campaigns.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public static final class CampaignsStub
@@ -1373,7 +1074,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; if
      * the &lt;code&gt;display_name&lt;/code&gt; is used in the project; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
      * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an out-of-range value, an invalid
-     * &lt;code&gt;calling_window&lt;/code&gt;, a malformed &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
+     * &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, a malformed
+     * &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
      * reused with a different request or an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ABORTED&lt;/code&gt; while
      * a first attempt with the same &lt;code&gt;idempotency_key&lt;/code&gt; is still running.&lt;/p&gt;
      * </pre>
@@ -1404,7 +1106,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Updates the fields named in &lt;code&gt;update_mask&lt;/code&gt;: &lt;code&gt;display_name&lt;/code&gt;,
      * &lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;,
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and
-     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path). Allowed in every state. A changed
+     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path), and &lt;code&gt;outcome_configurations&lt;/code&gt; (the
+     * whole list only). Allowed in every state. A changed
      * &lt;code&gt;calling_window&lt;/code&gt; applies from the next dispatch decision (within about one second); it never
      * ends a running call. Lowering &lt;code&gt;max_parallel_calls&lt;/code&gt;
      * never ends a running call: the campaign starts no new call until fewer than the new maximum are
@@ -1415,8 +1118,9 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Emits &lt;code&gt;VTSI_EVENT_CAMPAIGN_UPDATED&lt;/code&gt; (attribute &lt;code&gt;updated_fields&lt;/code&gt;) and, when
      * &lt;code&gt;max_parallel_calls&lt;/code&gt; changed, &lt;code&gt;VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED&lt;/code&gt;.&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt;; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for an empty mask, an unknown,
-     * output-only or immutable path, an out-of-range value, an invalid &lt;code&gt;calling_window&lt;/code&gt; or an
-     * unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
+     * output-only or immutable path, a path below &lt;code&gt;outcome_configurations&lt;/code&gt;, an out-of-range value,
+     * an invalid &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, or an unknown
+     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
      * &lt;code&gt;display_name&lt;/code&gt; used by another campaign of the project; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent
      * update of the same campaign won (nothing was written; retry).&lt;/p&gt;
      * </pre>
@@ -1463,8 +1167,9 @@ public final class CampaignsGrpc {
      * <pre>
      * &lt;p&gt;Lists the campaigns of a project, filtered, ordered by &lt;code&gt;ListCampaignsRequest.order_by&lt;/code&gt;
      * (newest first by default) and paged, each with its
-     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt; are left empty
-     * unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page that carries them holds at most 20 campaigns (see
+     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are left empty unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page
+     * that carries the callers holds at most 20 campaigns (see
      * &lt;code&gt;ListCampaignsRequest.field_mask&lt;/code&gt;).&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
      * for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, a negative &lt;code&gt;page_size&lt;/code&gt;, a foreign
@@ -1728,7 +1433,8 @@ public final class CampaignsGrpc {
      * stored credentials of its call defaults are preserved without ever being returned to the client (a
      * Get-then-Create round trip would copy the REDACTED defaults). Copied: &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt;. Not copied: the state (the
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;. Not copied: the state (the
      * clone is &lt;code&gt;CAMPAIGN_STATE_CREATED&lt;/code&gt;), statistics, callers and every other output-only
      * field.&lt;/p&gt;
      * &lt;p&gt;With &lt;code&gt;include_calls&lt;/code&gt;, the source&amp;apos;s calls whose state is in &lt;code&gt;call_states&lt;/code&gt;
@@ -1765,99 +1471,23 @@ public final class CampaignsGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Campaigns.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public static final class CampaignsBlockingV2Stub
@@ -1884,7 +1514,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; if
      * the &lt;code&gt;display_name&lt;/code&gt; is used in the project; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
      * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an out-of-range value, an invalid
-     * &lt;code&gt;calling_window&lt;/code&gt;, a malformed &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
+     * &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, a malformed
+     * &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
      * reused with a different request or an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ABORTED&lt;/code&gt; while
      * a first attempt with the same &lt;code&gt;idempotency_key&lt;/code&gt; is still running.&lt;/p&gt;
      * </pre>
@@ -1913,7 +1544,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Updates the fields named in &lt;code&gt;update_mask&lt;/code&gt;: &lt;code&gt;display_name&lt;/code&gt;,
      * &lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;,
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and
-     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path). Allowed in every state. A changed
+     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path), and &lt;code&gt;outcome_configurations&lt;/code&gt; (the
+     * whole list only). Allowed in every state. A changed
      * &lt;code&gt;calling_window&lt;/code&gt; applies from the next dispatch decision (within about one second); it never
      * ends a running call. Lowering &lt;code&gt;max_parallel_calls&lt;/code&gt;
      * never ends a running call: the campaign starts no new call until fewer than the new maximum are
@@ -1924,8 +1556,9 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Emits &lt;code&gt;VTSI_EVENT_CAMPAIGN_UPDATED&lt;/code&gt; (attribute &lt;code&gt;updated_fields&lt;/code&gt;) and, when
      * &lt;code&gt;max_parallel_calls&lt;/code&gt; changed, &lt;code&gt;VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED&lt;/code&gt;.&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt;; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for an empty mask, an unknown,
-     * output-only or immutable path, an out-of-range value, an invalid &lt;code&gt;calling_window&lt;/code&gt; or an
-     * unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
+     * output-only or immutable path, a path below &lt;code&gt;outcome_configurations&lt;/code&gt;, an out-of-range value,
+     * an invalid &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, or an unknown
+     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
      * &lt;code&gt;display_name&lt;/code&gt; used by another campaign of the project; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent
      * update of the same campaign won (nothing was written; retry).&lt;/p&gt;
      * </pre>
@@ -1970,8 +1603,9 @@ public final class CampaignsGrpc {
      * <pre>
      * &lt;p&gt;Lists the campaigns of a project, filtered, ordered by &lt;code&gt;ListCampaignsRequest.order_by&lt;/code&gt;
      * (newest first by default) and paged, each with its
-     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt; are left empty
-     * unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page that carries them holds at most 20 campaigns (see
+     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are left empty unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page
+     * that carries the callers holds at most 20 campaigns (see
      * &lt;code&gt;ListCampaignsRequest.field_mask&lt;/code&gt;).&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
      * for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, a negative &lt;code&gt;page_size&lt;/code&gt;, a foreign
@@ -2226,7 +1860,8 @@ public final class CampaignsGrpc {
      * stored credentials of its call defaults are preserved without ever being returned to the client (a
      * Get-then-Create round trip would copy the REDACTED defaults). Copied: &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt;. Not copied: the state (the
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;. Not copied: the state (the
      * clone is &lt;code&gt;CAMPAIGN_STATE_CREATED&lt;/code&gt;), statistics, callers and every other output-only
      * field.&lt;/p&gt;
      * &lt;p&gt;With &lt;code&gt;include_calls&lt;/code&gt;, the source&amp;apos;s calls whose state is in &lt;code&gt;call_states&lt;/code&gt;
@@ -2262,99 +1897,23 @@ public final class CampaignsGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Campaigns.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public static final class CampaignsBlockingStub
@@ -2381,7 +1940,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; if
      * the &lt;code&gt;display_name&lt;/code&gt; is used in the project; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
      * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an out-of-range value, an invalid
-     * &lt;code&gt;calling_window&lt;/code&gt;, a malformed &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
+     * &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, a malformed
+     * &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
      * reused with a different request or an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ABORTED&lt;/code&gt; while
      * a first attempt with the same &lt;code&gt;idempotency_key&lt;/code&gt; is still running.&lt;/p&gt;
      * </pre>
@@ -2410,7 +1970,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Updates the fields named in &lt;code&gt;update_mask&lt;/code&gt;: &lt;code&gt;display_name&lt;/code&gt;,
      * &lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;,
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and
-     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path). Allowed in every state. A changed
+     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path), and &lt;code&gt;outcome_configurations&lt;/code&gt; (the
+     * whole list only). Allowed in every state. A changed
      * &lt;code&gt;calling_window&lt;/code&gt; applies from the next dispatch decision (within about one second); it never
      * ends a running call. Lowering &lt;code&gt;max_parallel_calls&lt;/code&gt;
      * never ends a running call: the campaign starts no new call until fewer than the new maximum are
@@ -2421,8 +1982,9 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Emits &lt;code&gt;VTSI_EVENT_CAMPAIGN_UPDATED&lt;/code&gt; (attribute &lt;code&gt;updated_fields&lt;/code&gt;) and, when
      * &lt;code&gt;max_parallel_calls&lt;/code&gt; changed, &lt;code&gt;VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED&lt;/code&gt;.&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt;; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for an empty mask, an unknown,
-     * output-only or immutable path, an out-of-range value, an invalid &lt;code&gt;calling_window&lt;/code&gt; or an
-     * unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
+     * output-only or immutable path, a path below &lt;code&gt;outcome_configurations&lt;/code&gt;, an out-of-range value,
+     * an invalid &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, or an unknown
+     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
      * &lt;code&gt;display_name&lt;/code&gt; used by another campaign of the project; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent
      * update of the same campaign won (nothing was written; retry).&lt;/p&gt;
      * </pre>
@@ -2467,8 +2029,9 @@ public final class CampaignsGrpc {
      * <pre>
      * &lt;p&gt;Lists the campaigns of a project, filtered, ordered by &lt;code&gt;ListCampaignsRequest.order_by&lt;/code&gt;
      * (newest first by default) and paged, each with its
-     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt; are left empty
-     * unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page that carries them holds at most 20 campaigns (see
+     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are left empty unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page
+     * that carries the callers holds at most 20 campaigns (see
      * &lt;code&gt;ListCampaignsRequest.field_mask&lt;/code&gt;).&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
      * for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, a negative &lt;code&gt;page_size&lt;/code&gt;, a foreign
@@ -2722,7 +2285,8 @@ public final class CampaignsGrpc {
      * stored credentials of its call defaults are preserved without ever being returned to the client (a
      * Get-then-Create round trip would copy the REDACTED defaults). Copied: &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt;. Not copied: the state (the
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;. Not copied: the state (the
      * clone is &lt;code&gt;CAMPAIGN_STATE_CREATED&lt;/code&gt;), statistics, callers and every other output-only
      * field.&lt;/p&gt;
      * &lt;p&gt;With &lt;code&gt;include_calls&lt;/code&gt;, the source&amp;apos;s calls whose state is in &lt;code&gt;call_states&lt;/code&gt;
@@ -2758,99 +2322,23 @@ public final class CampaignsGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Campaigns.
    * <pre>
-   * &lt;p&gt;ONDEWO VTSI API&lt;/p&gt;
-   * &lt;p&gt;Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI
-   * places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at
-   * the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;,
-   * at any moment at most 10 of those calls are being set up or are connected; the next one starts
-   * when one ends.&lt;/p&gt;
-   * &lt;p&gt;Calls are added to a campaign with
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or
-   * &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt;
-   * (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has
-   * a free slot.&lt;/p&gt;
-   * &lt;p&gt;A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting
-   * &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt.
-   * A failure that cannot succeed by repetition (for example a rejected credential, an invalid
-   * configuration) is never retried.&lt;/p&gt;
-   * &lt;p&gt;Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets
-   * the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing
-   * calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard
-   * stopped campaign with the calls that have not finished yet.&lt;/p&gt;
-   * &lt;p&gt;Every RPC about ONE campaign accepts either its resource name or its display name. Display names
-   * are unique within a project, so a display name is resolved within the project named by the
-   * request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name
-   * (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign
-   * when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which
-   * carried the project and the display name together, was removed in 9.1.0; its field numbers are
-   * &lt;code&gt;reserved&lt;/code&gt;.)&lt;/p&gt;
-   * &lt;p&gt;A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or
-   * without authorization enforced (also when authorization could resolve no project from it): neither
-   * the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed
-   * &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty
-   * or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the
-   * project of the resource name. With authorization enforced, a well-formed request naming a project
-   * the caller holds no role on (an unknown project included) is refused with
-   * &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and
-   * a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.&lt;/p&gt;
-   * &lt;p&gt;Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and
-   * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of
-   * the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries
-   * included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the
-   * call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf
-   * &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception
-   * is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is
-   * added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the
-   * number its campaign call reports.&lt;/p&gt;
-   * &lt;p&gt;Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;,
-   * &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;,
-   * &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs
-   * &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and
-   * &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional
-   * &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed
-   * element) to populate. A mask never changes what the RPC does. Unset or empty returns every
-   * field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt; and
-   * &lt;code&gt;campaign_callers_truncated&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g.
-   * &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The
-   * mask is applied after any role-based redaction, so it can only narrow what the caller may see.&lt;/p&gt;
-   * &lt;p&gt;Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed
-   * its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and
-   * &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; /
-   * &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.&lt;/p&gt;
-   * &lt;p&gt;Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and
-   * due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone.
-   * Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls
-   * already running are never ended by a slot ending. See
-   * &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.&lt;/p&gt;
-   * &lt;p&gt;Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt;
-   * defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most
-   * &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1
-   * and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults
-   * to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; /
-   * &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit,
-   * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt;
-   * act on at most 1000 calls per request. The status stream is bounded by
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most
-   * &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.&lt;/p&gt;
-   * &lt;p&gt;Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a
-   * higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or
-   * &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at
-   * &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.&lt;/p&gt;
-   * &lt;p&gt;Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name,
-   * filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign
-   * call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds
-   * no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request
-   * without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
-   * &lt;code&gt;display_name&lt;/code&gt; already used in the project;
-   * &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its
-   * cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can
-   * be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not
-   * confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when
-   * the server has no free stream slot.&lt;/p&gt;
+   * ONDEWO VTSI API
+   * Manages the CAMPAIGNS of a VTSI project. A campaign is a named set of outbound calls that VTSI places for the client while keeping at most &lt;code&gt;max_parallel_calls&lt;/code&gt; of them running at the same time. If 100 callers are added to a campaign with &lt;code&gt;max_parallel_calls = 10&lt;/code&gt;, at any moment at most 10 of those calls are being set up or are connected; the next one starts when one ends.
+   * Calls are added to a campaign with &lt;a href="index.html#ondewo.vtsi.Calls.AddCallersToCampaign"&gt;Calls.AddCallersToCampaign&lt;/a&gt; or &lt;a href="index.html#ondewo.vtsi.Calls.AddScheduledCallersToCampaign"&gt;Calls.AddScheduledCallersToCampaign&lt;/a&gt; (a server that predates them answers &lt;code&gt;UNIMPLEMENTED&lt;/code&gt; and starts nothing); a scheduled call of a campaign is started at or after its scheduled time AND when the campaign has a free slot.
+   * A call that fails is retried up to &lt;code&gt;max_attempts&lt;/code&gt; times in total, waiting &lt;code&gt;retry_delay&lt;/code&gt; between attempts. A call counts as failed only after its last attempt. A failure that cannot succeed by repetition (for example a rejected credential, an invalid configuration) is never retried.
+   * Lifecycle: &lt;code&gt;StartCampaign&lt;/code&gt; starts a created campaign; &lt;code&gt;StopCampaign&lt;/code&gt; lets the ongoing calls finish and starts no new ones; &lt;code&gt;HardStopCampaign&lt;/code&gt; ends the ongoing calls immediately and starts no new ones; &lt;code&gt;ResumeCampaign&lt;/code&gt; continues a stopped or hard stopped campaign with the calls that have not finished yet.
+   * Every RPC about ONE campaign accepts either its resource name or its display name. Display names are unique within a project, so a display name is resolved within the project named by the request&amp;apos;s top-level &lt;code&gt;vtsi_project_name&lt;/code&gt;, which is REQUIRED with a display name (&lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; when it is empty or malformed) and checked against the campaign when a resource name is used. (The &lt;code&gt;CampaignDisplayName&lt;/code&gt; message of 9.0.0, which carried the project and the display name together, was removed in 9.1.0; its field numbers are &lt;code&gt;reserved&lt;/code&gt;.)
+   * A malformed selector is &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for every authenticated caller, with or without authorization enforced (also when authorization could resolve no project from it): neither the resource name nor the display name set (also how an old 9.0.0 client&amp;apos;s removed &lt;code&gt;CampaignDisplayName&lt;/code&gt; arrives), a malformed resource name, a display name with an empty or malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, and a &lt;code&gt;vtsi_project_name&lt;/code&gt; that is not the project of the resource name. With authorization enforced, a well-formed request naming a project the caller holds no role on (an unknown project included) is refused with &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; before any lookup, so it is not answered &lt;code&gt;NOT_FOUND&lt;/code&gt;, and a caller without a credential is &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; whatever it sent.
+   * Campaign-level call defaults: &lt;code&gt;campaign_common_services_config&lt;/code&gt; and &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; of a &lt;code&gt;Campaign&lt;/code&gt; are the defaults of EVERY call of the campaign. They are read LIVE when a campaign call is dispatched (every attempt, retries included): the effective configuration of the call is a copy of the campaign&amp;apos;s config with the call&amp;apos;s own &lt;code&gt;StartCallerRequest&lt;/code&gt; config merged over it (protobuf &lt;code&gt;MergeFrom&lt;/code&gt;), see &lt;a href="index.html#ondewo.vtsi.Campaign"&gt;Campaign&lt;/a&gt;. The one exception is the callee: &lt;code&gt;campaign_sip_caller_config.callee_id&lt;/code&gt; is resolved and FIXED when a call is added (it is that call&amp;apos;s &lt;code&gt;CampaignCall.phone_number&lt;/code&gt;), so every attempt of a call dials the number its campaign call reports.
+   * How a campaign call behaves: every setting of the effective configuration acts on that one call exactly as if a &lt;code&gt;StartCallerRequest&lt;/code&gt; had carried it (the call settings are explained at &lt;a href="index.html#ondewo.vtsi.CommonServicesConfig"&gt;CommonServicesConfig&lt;/a&gt;). For each single-valued setting the first of these that is present decides (a list setting combines the campaign&amp;apos;s entries and the call&amp;apos;s, a map such as &lt;code&gt;sip_headers&lt;/code&gt; merges by key, and a deployment-wide limit or master switch applies on top of any value; see &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;):
+   * &lt;ol&gt; &lt;li&gt;the call&amp;apos;s own value (its entry of &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt;); for a warm transfer, the &lt;code&gt;TransferCall&lt;/code&gt; request&amp;apos;s own &lt;code&gt;warm_transfer_config&lt;/code&gt; wins over all of these;&lt;/li&gt; &lt;li&gt;the campaign&amp;apos;s value (&lt;code&gt;campaign_common_services_config&lt;/code&gt; / &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;);&lt;/li&gt; &lt;li&gt;a project default where one exists (e.g. &lt;code&gt;VtsiProject.warm_transfer_defaults&lt;/code&gt; for a warm transfer);&lt;/li&gt; &lt;li&gt;the deployment-wide &lt;code&gt;ONDEWO_VTSI_*&lt;/code&gt; setting of the server, where the operator set one;&lt;/li&gt; &lt;li&gt;the built-in default of the setting.&lt;/li&gt; &lt;/ol&gt;
+   * So a campaign default is a per-call value for every call that does not set its own: it wins over the deployment-wide setting. Example: a campaign whose &lt;code&gt;campaign_common_services_config.voice_interaction_config.interruption_handling_config&lt;/code&gt; sets &lt;code&gt;enabled = true&lt;/code&gt; lets the callee interrupt the bot on every call of the campaign; an entry that sets &lt;code&gt;enabled = false&lt;/code&gt; turns it off for that one call only.
+   * Partial responses: &lt;code&gt;ListCampaigns&lt;/code&gt;, &lt;code&gt;ListCampaignCalls&lt;/code&gt;, &lt;code&gt;CreateCampaign&lt;/code&gt;, &lt;code&gt;GetCampaign&lt;/code&gt;, &lt;code&gt;UpdateCampaign&lt;/code&gt;, &lt;code&gt;DeleteCampaign&lt;/code&gt; (paths of &lt;code&gt;DeleteCampaignResponse&lt;/code&gt;), the four lifecycle RPCs &lt;code&gt;StartCampaign&lt;/code&gt;, &lt;code&gt;StopCampaign&lt;/code&gt;, &lt;code&gt;HardStopCampaign&lt;/code&gt; and &lt;code&gt;ResumeCampaign&lt;/code&gt;, &lt;code&gt;CloneCampaign&lt;/code&gt; and &lt;code&gt;GetCampaignCall&lt;/code&gt; accept an optional &lt;code&gt;field_mask&lt;/code&gt; naming the field paths of the returned resource (for a listing: of each listed element) to populate. A mask never changes what the RPC does. Unset or empty returns every field (one exception: &lt;code&gt;ListCampaigns&lt;/code&gt; returns &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and &lt;code&gt;outcome_configurations&lt;/code&gt; only when its mask names them); the identifying &lt;code&gt;name&lt;/code&gt; is always populated; an unknown path is rejected with &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; naming it; nested paths through singular message fields (e.g. &lt;code&gt;statistics.completed&lt;/code&gt;) are allowed, a path below a repeated or map field is not. The mask is applied after any role-based redaction, so it can only narrow what the caller may see.
+   * Callers and calls of a campaign: &lt;code&gt;Campaign.campaign_callers&lt;/code&gt; names the callers that placed its calls (bounded); &lt;code&gt;Calls.ListCallers&lt;/code&gt; with &lt;code&gt;ListCallersRequest.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists them paginated as &lt;code&gt;Caller&lt;/code&gt; resources, and &lt;code&gt;Calls.ListCalls&lt;/code&gt; with &lt;code&gt;CallFilter.campaign_name&lt;/code&gt; / &lt;code&gt;campaign_display_name&lt;/code&gt; lists the calls they placed as &lt;code&gt;Call&lt;/code&gt; resources.
+   * Calling window: a campaign with a &lt;code&gt;calling_window&lt;/code&gt; starts calls (first attempts, retries and due scheduled calls alike) only inside one of the window&amp;apos;s weekly slots, in the window&amp;apos;s time zone. Outside every slot it stays &lt;code&gt;RUNNING&lt;/code&gt; and reports &lt;code&gt;outside_calling_window = true&lt;/code&gt;; calls already running are never ended by a slot ending. See &lt;a href="index.html#ondewo.vtsi.CampaignCallingWindow"&gt;CampaignCallingWindow&lt;/a&gt;.
+   * Limits and defaults of the server (environment variables of ondewo-vtsi, read at start-up): at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_CALLS&lt;/code&gt; (100000) calls per campaign; &lt;code&gt;max_parallel_calls&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_MAX_PARALLEL_CALLS&lt;/code&gt; (1) and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_PARALLEL_CALLS_LIMIT&lt;/code&gt; (1000); &lt;code&gt;max_attempts&lt;/code&gt; defaults to 1 and is at most &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_MAX_ATTEMPTS_LIMIT&lt;/code&gt; (10); &lt;code&gt;retry_delay&lt;/code&gt; defaults to &lt;code&gt;ONDEWO_VTSI_CAMPAIGN_DEFAULT_RETRY_DELAY_S&lt;/code&gt; (60 s); one &lt;code&gt;AddCallersToCampaign&lt;/code&gt; / &lt;code&gt;AddScheduledCallersToCampaign&lt;/code&gt; request carries at most 1000 entries (a fixed server limit, &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; above it); &lt;code&gt;CancelCampaignCalls&lt;/code&gt; and &lt;code&gt;RetryCampaignCalls&lt;/code&gt; act on at most 1000 calls per request. The status stream is bounded by &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_DURATION_S&lt;/code&gt; (3600 s), sends a keep-alive after &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_KEEPALIVE_S&lt;/code&gt; (15 s) without a change and at most &lt;code&gt;ONDEWO_VTSI_STATUS_STREAM_MAX_CONCURRENT&lt;/code&gt; (16) status streams are open per server replica.
+   * Authorization (when enforced): every RPC of this service needs &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt; or a higher role (&lt;code&gt;PROJECT_DEVELOPER&lt;/code&gt;, &lt;code&gt;PROJECT_ADMIN&lt;/code&gt;) on the campaign&amp;apos;s project, or &lt;code&gt;SERVER_ADMIN&lt;/code&gt;; credential-bearing call defaults are returned only to the roles named at &lt;code&gt;Campaign.campaign_common_services_config&lt;/code&gt;.
+   * Errors are reported as gRPC status codes: &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed name, filter, field mask or value; &lt;code&gt;NOT_FOUND&lt;/code&gt; for an unknown project, campaign or campaign call (with authorization enforced: &lt;code&gt;PERMISSION_DENIED&lt;/code&gt; for a project the caller holds no role on, or a role below &lt;code&gt;PROJECT_EXECUTOR&lt;/code&gt;); &lt;code&gt;UNAUTHENTICATED&lt;/code&gt; for a request without a valid credential while authorization is enforced; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a &lt;code&gt;display_name&lt;/code&gt; already used in the project; &lt;code&gt;FAILED_PRECONDITION&lt;/code&gt; for a state that does not allow the operation (each RPC names its cases); &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent change won, nothing was stored and the request can be retried; &lt;code&gt;DEADLINE_EXCEEDED&lt;/code&gt; for a forced &lt;code&gt;DeleteCampaign&lt;/code&gt; whose hang-ups were not confirmed in time (the hard stop stays in effect, retry the request); &lt;code&gt;RESOURCE_EXHAUSTED&lt;/code&gt; when the server has no free stream slot.
    * </pre>
    */
   public static final class CampaignsFutureStub
@@ -2877,7 +2365,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; if
      * the &lt;code&gt;display_name&lt;/code&gt; is used in the project; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for a malformed
      * &lt;code&gt;vtsi_project_name&lt;/code&gt;, an output-only field that was set, an out-of-range value, an invalid
-     * &lt;code&gt;calling_window&lt;/code&gt;, a malformed &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
+     * &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, a malformed
+     * &lt;code&gt;idempotency_key&lt;/code&gt;, an &lt;code&gt;idempotency_key&lt;/code&gt;
      * reused with a different request or an unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ABORTED&lt;/code&gt; while
      * a first attempt with the same &lt;code&gt;idempotency_key&lt;/code&gt; is still running.&lt;/p&gt;
      * </pre>
@@ -2908,7 +2397,8 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Updates the fields named in &lt;code&gt;update_mask&lt;/code&gt;: &lt;code&gt;display_name&lt;/code&gt;,
      * &lt;code&gt;max_parallel_calls&lt;/code&gt;, &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;,
      * &lt;code&gt;campaign_common_services_config&lt;/code&gt;, &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and
-     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path). Allowed in every state. A changed
+     * &lt;code&gt;calling_window&lt;/code&gt; (each also by a nested sub-path), and &lt;code&gt;outcome_configurations&lt;/code&gt; (the
+     * whole list only). Allowed in every state. A changed
      * &lt;code&gt;calling_window&lt;/code&gt; applies from the next dispatch decision (within about one second); it never
      * ends a running call. Lowering &lt;code&gt;max_parallel_calls&lt;/code&gt;
      * never ends a running call: the campaign starts no new call until fewer than the new maximum are
@@ -2919,8 +2409,9 @@ public final class CampaignsGrpc {
      * &lt;p&gt;Emits &lt;code&gt;VTSI_EVENT_CAMPAIGN_UPDATED&lt;/code&gt; (attribute &lt;code&gt;updated_fields&lt;/code&gt;) and, when
      * &lt;code&gt;max_parallel_calls&lt;/code&gt; changed, &lt;code&gt;VTSI_EVENT_CAMPAIGN_MAX_PARALLEL_CALLS_CHANGED&lt;/code&gt;.&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt;; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt; for an empty mask, an unknown,
-     * output-only or immutable path, an out-of-range value, an invalid &lt;code&gt;calling_window&lt;/code&gt; or an
-     * unknown &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
+     * output-only or immutable path, a path below &lt;code&gt;outcome_configurations&lt;/code&gt;, an out-of-range value,
+     * an invalid &lt;code&gt;calling_window&lt;/code&gt; or &lt;code&gt;outcome_configurations&lt;/code&gt;, or an unknown
+     * &lt;code&gt;field_mask&lt;/code&gt; path; &lt;code&gt;ALREADY_EXISTS&lt;/code&gt; for a
      * &lt;code&gt;display_name&lt;/code&gt; used by another campaign of the project; &lt;code&gt;ABORTED&lt;/code&gt; when a concurrent
      * update of the same campaign won (nothing was written; retry).&lt;/p&gt;
      * </pre>
@@ -2967,8 +2458,9 @@ public final class CampaignsGrpc {
      * <pre>
      * &lt;p&gt;Lists the campaigns of a project, filtered, ordered by &lt;code&gt;ListCampaignsRequest.order_by&lt;/code&gt;
      * (newest first by default) and paged, each with its
-     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt; and &lt;code&gt;campaign_callers_truncated&lt;/code&gt; are left empty
-     * unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page that carries them holds at most 20 campaigns (see
+     * statistics. &lt;code&gt;campaign_callers&lt;/code&gt;, &lt;code&gt;campaign_callers_truncated&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt; are left empty unless &lt;code&gt;field_mask&lt;/code&gt; names them, and a page
+     * that carries the callers holds at most 20 campaigns (see
      * &lt;code&gt;ListCampaignsRequest.field_mask&lt;/code&gt;).&lt;/p&gt;
      * &lt;p&gt;Errors: &lt;code&gt;NOT_FOUND&lt;/code&gt; if the project does not exist; &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;
      * for a malformed &lt;code&gt;vtsi_project_name&lt;/code&gt;, a negative &lt;code&gt;page_size&lt;/code&gt;, a foreign
@@ -3200,7 +2692,8 @@ public final class CampaignsGrpc {
      * stored credentials of its call defaults are preserved without ever being returned to the client (a
      * Get-then-Create round trip would copy the REDACTED defaults). Copied: &lt;code&gt;max_parallel_calls&lt;/code&gt;,
      * &lt;code&gt;max_attempts&lt;/code&gt;, &lt;code&gt;retry_delay&lt;/code&gt;, &lt;code&gt;campaign_common_services_config&lt;/code&gt;,
-     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt; and &lt;code&gt;calling_window&lt;/code&gt;. Not copied: the state (the
+     * &lt;code&gt;campaign_sip_caller_config&lt;/code&gt;, &lt;code&gt;calling_window&lt;/code&gt; and
+     * &lt;code&gt;outcome_configurations&lt;/code&gt;. Not copied: the state (the
      * clone is &lt;code&gt;CAMPAIGN_STATE_CREATED&lt;/code&gt;), statistics, callers and every other output-only
      * field.&lt;/p&gt;
      * &lt;p&gt;With &lt;code&gt;include_calls&lt;/code&gt;, the source&amp;apos;s calls whose state is in &lt;code&gt;call_states&lt;/code&gt;
