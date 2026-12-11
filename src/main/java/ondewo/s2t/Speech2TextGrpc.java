@@ -4,7 +4,7 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
 
 /**
  * <pre>
- * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+ * Speech-to-text service
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -572,7 +572,7 @@ public final class Speech2TextGrpc {
 
   /**
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public interface AsyncService {
@@ -745,7 +745,7 @@ public final class Speech2TextGrpc {
   /**
    * Base class for the server implementation of the service Speech2Text.
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public static abstract class Speech2TextImplBase
@@ -759,7 +759,7 @@ public final class Speech2TextGrpc {
   /**
    * A stub to allow clients to do asynchronous rpc calls to service Speech2Text.
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public static final class Speech2TextStub
@@ -959,7 +959,7 @@ public final class Speech2TextGrpc {
   /**
    * A stub to allow clients to do synchronous rpc calls to service Speech2Text.
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public static final class Speech2TextBlockingV2Stub
@@ -1145,7 +1145,7 @@ public final class Speech2TextGrpc {
   /**
    * A stub to allow clients to do limited synchronous rpc calls to service Speech2Text.
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public static final class Speech2TextBlockingStub
@@ -1319,7 +1319,7 @@ public final class Speech2TextGrpc {
   /**
    * A stub to allow clients to do ListenableFuture-style rpc calls to service Speech2Text.
    * <pre>
-   * &lt;p&gt;Speech-to-text service&lt;/p&gt;
+   * Speech-to-text service
    * </pre>
    */
   public static final class Speech2TextFutureStub

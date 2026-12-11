@@ -10104,9 +10104,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -10124,9 +10127,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -10144,9 +10150,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -10316,9 +10325,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -10339,9 +10351,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -10362,9 +10377,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
      * requested unless this config already says otherwise.
      * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-     * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-     * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-     * log.&lt;/p&gt;
+     * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+     * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+     * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+     * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+     * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+     * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
      * </pre>
      *
      * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11030,9 +11048,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11052,9 +11073,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11078,9 +11102,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11109,9 +11136,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11138,9 +11168,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11174,9 +11207,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11202,9 +11238,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11225,9 +11264,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -11251,9 +11293,12 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;TurnDetectionConfig&lt;/code&gt; present, partial (not final) transcripts and the start-of-speech signal are
        * requested unless this config already says otherwise.
        * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; is applied through the &lt;code&gt;pyannote&lt;/code&gt;
-       * block of this config. Supply a &lt;code&gt;pyannote&lt;/code&gt; block when you set it: without one the delay is applied
-       * only where the deployment supports creating the block, and is otherwise dropped with a warning in the server
-       * log.&lt;/p&gt;
+       * block of this config, or, on a pipeline whose voice activity detection is Silero (e.g. the native nemotron
+       * streaming pipelines), through its &lt;code&gt;silero&lt;/code&gt; block as &lt;code&gt;min_silence_duration_ms&lt;/code&gt; (1000 x the
+       * delay). Supply the block that matches the pipeline when you set it: ondewo-s2t ignores a &lt;code&gt;pyannote&lt;/code&gt;
+       * block on a Silero pipeline and refuses a &lt;code&gt;silero&lt;/code&gt; block on a Pyannote pipeline. Without either block
+       * the delay is applied only where the deployment supports creating a &lt;code&gt;pyannote&lt;/code&gt; block (VTSI never
+       * creates a &lt;code&gt;silero&lt;/code&gt; block), and is otherwise dropped with a warning in the server log.&lt;/p&gt;
        * </pre>
        *
        * <code>.ondewo.s2t.TranscribeRequestConfig s2t_transcribe_request_config = 2;</code>
@@ -29228,7 +29273,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
      * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
      * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+     * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
      * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
      * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
      * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -29247,7 +29293,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
      * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
      * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+     * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
      * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
      * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
      * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -31886,7 +31933,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
      * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
      * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+     * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
      * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
      * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
      * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -31908,7 +31956,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
      * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
      * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+     * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+     * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
      * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
      * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
      * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -33750,7 +33799,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
        * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
        * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+       * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
        * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
        * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
        * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -33772,7 +33822,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
        * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
        * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+       * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
        * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
        * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
        * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -33794,7 +33845,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
        * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
        * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+       * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
        * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
        * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
        * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -33820,7 +33872,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * &lt;code&gt;turn_eagerness&lt;/code&gt; (e.g. 1.0 with &lt;code&gt;PATIENT&lt;/code&gt; becomes 1.7 s, clamped to 10). Unset keeps
        * the minimum silence of the call&amp;apos;s speech-to-text pipeline. It is delivered only where the call&amp;apos;s
        * speech-to-text configuration can carry it: when &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;
-       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or when the deployment declares a pyannote speech-to-text pipeline
+       * contains a &lt;code&gt;pyannote&lt;/code&gt; block, or a &lt;code&gt;silero&lt;/code&gt; block (sent as its
+       * &lt;code&gt;min_silence_duration_ms&lt;/code&gt;, in milliseconds), or when the deployment declares a pyannote speech-to-text pipeline
        * (&lt;code&gt;ONDEWO_VTSI_S2T_PYANNOTE_PARTIAL_BLOCK_SUPPORTED=True&lt;/code&gt;); otherwise the value is not applied and
        * the VTSI server logs a warning naming the call. A larger value lets a hesitant caller pause longer, at the
        * cost of a longer wait before every answer. When both delays are set it must not be larger than
@@ -36047,12 +36100,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
      * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
      * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-     * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-     * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-     * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-     * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-     * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+     * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+     * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+     * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+     * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+     * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+     * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+     * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+     * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
      * </pre>
@@ -36067,12 +36123,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
      * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
      * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-     * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-     * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-     * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-     * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-     * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+     * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+     * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+     * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+     * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+     * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+     * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+     * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+     * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
      * </pre>
@@ -36085,7 +36144,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+     * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
      * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
      * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -36098,7 +36158,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+     * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
      * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
      * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -36535,12 +36596,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
      * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
      * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-     * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-     * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-     * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-     * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-     * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+     * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+     * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+     * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+     * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+     * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+     * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+     * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+     * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
      * </pre>
@@ -36558,12 +36622,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
      * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
      * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
      * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-     * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-     * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-     * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-     * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-     * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+     * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+     * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+     * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+     * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+     * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+     * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+     * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+     * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+     * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
      * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
      * </pre>
@@ -36581,7 +36648,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+     * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
      * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
      * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -36597,7 +36665,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+     * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+     * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
      * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
      * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
      * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -37883,12 +37952,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
        * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
        * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-       * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-       * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-       * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-       * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-       * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+       * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+       * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+       * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+       * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+       * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+       * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+       * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+       * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
        * </pre>
@@ -37906,12 +37978,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
        * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
        * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-       * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-       * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-       * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-       * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-       * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+       * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+       * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+       * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+       * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+       * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+       * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+       * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+       * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
        * </pre>
@@ -37929,12 +38004,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
        * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
        * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-       * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-       * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-       * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-       * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-       * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+       * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+       * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+       * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+       * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+       * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+       * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+       * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+       * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
        * </pre>
@@ -37956,12 +38034,15 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
        * is expected, so that the speech-to-text service itself stops cutting between the groups (valid: 0 = off, or
        * 0.5 - 4; default: 0). Applies while an expected value other than a read-back confirmation is known, so it
        * needs &lt;code&gt;expected_input_enabled&lt;/code&gt; (not &lt;code&gt;hold_enabled&lt;/code&gt;); after the turn the minimum silence
-       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. It only takes effect when the call&amp;apos;s
-       * speech-to-text configuration carries a &lt;code&gt;pyannote&lt;/code&gt; block (supplied in
-       * &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created from
-       * &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it) and
-       * the restore value is known (set, or a minimum silence in that block), and it needs a speech-to-text service
-       * that accepts the change mid-call. A value between 0 and 0.5 is refused with
+       * is set back to &lt;code&gt;s2t_slot_min_duration_off_restore_seconds&lt;/code&gt;. The speech-to-speech service reads the
+       * voice activity detection of the call&amp;apos;s speech-to-text pipeline. On a Pyannote pipeline it sets
+       * &lt;code&gt;pyannote.min_duration_off&lt;/code&gt;, and only when the call&amp;apos;s speech-to-text configuration carries a
+       * &lt;code&gt;pyannote&lt;/code&gt; block (supplied in &lt;code&gt;S2tVtsiConfig.s2t_transcribe_request_config&lt;/code&gt;, or created
+       * from &lt;code&gt;TurnDetectionConfig.min_endpointing_delay_seconds&lt;/code&gt; on a deployment that supports creating it).
+       * On a Silero pipeline (e.g. the native nemotron streaming pipelines) it sets
+       * &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt; (1000 x this value), with or without a &lt;code&gt;silero&lt;/code&gt; block.
+       * It needs the restore value to be known (set, or a minimum silence in that block, or on a Silero pipeline the
+       * pipeline&amp;apos;s own), and a speech-to-text service that accepts the change mid-call. A value between 0 and 0.5 is refused with
        * &lt;code&gt;INVALID_ARGUMENT&lt;/code&gt;. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_SECONDS&lt;/code&gt;
        * </pre>
@@ -37980,7 +38061,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+       * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
        * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
        * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -37996,7 +38078,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+       * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
        * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
        * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -38012,7 +38095,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+       * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
        * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
        * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
@@ -38032,7 +38116,8 @@ public final class CallConfigs extends com.google.protobuf.GeneratedFile {
       /**
        * <pre>
        * Optional: Minimum silence in seconds restored on the speech-to-text service after a turn with an expected value
-       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration). Set it to
+       * (valid range: 0.05 - 4; default: the minimum silence of the call&amp;apos;s speech-to-text configuration, and on a
+       * Silero pipeline else the pipeline&amp;apos;s own &lt;code&gt;silero.min_silence_duration_ms&lt;/code&gt;). Set it to
        * the pipeline&amp;apos;s normal minimum silence when the speech-to-text configuration carries none; without any
        * restore value, &lt;code&gt;s2t_slot_min_duration_off_seconds&lt;/code&gt; stays off. Deployment setting:
        * &lt;code&gt;ONDEWO_VTSI_CSI_DICTATION_S2T_SLOT_MIN_DURATION_OFF_RESTORE_SECONDS&lt;/code&gt;
